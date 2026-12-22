@@ -21,7 +21,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install pytest langchain-core langchain-text-splitters langgraph tiktoken \
             "qdrant-client==1.16.2" "langchain-qdrant==1.1.0" "langchain-openai==1.4.1" \
-            "gradio==5.49.1" "python-dotenv==1.2.2"
+            "gradio==5.49.1" "python-dotenv==1.2.2" "langgraph-checkpoint-sqlite==3.1.1"
 
       - name: Run tests
         env:

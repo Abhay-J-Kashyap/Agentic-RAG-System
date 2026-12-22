@@ -1,6 +1,10 @@
 """FastAPI entry point.
 
     uvicorn api:app --host 0.0.0.0 --port 8000   (run from inside project/)
+
+Run a single worker: the LLM rate limiter and the embedded Qdrant store are
+per process, so several workers would each spend the full provider budget and
+contend for the vector store's file lock.
 """
 
 import logging
@@ -42,6 +46,8 @@ async def lifespan(app: FastAPI):
         app.state.startup_error = str(exc)
     yield
     logger.info("Shutting down")
+    if getattr(app.state, "rag", None) is not None:
+        app.state.rag.close()
 
 
 app = FastAPI(
@@ -88,7 +94,7 @@ class QueryResponse(BaseModel):
 
 
 @app.get("/health")
-async def health_check():
+def health_check():
     if getattr(app.state, "rag", None):
         return {
             "status": "active",
@@ -102,8 +108,11 @@ async def health_check():
     return {"status": "starting", "message": "Models are still loading..."}
 
 
+# Plain `def`, not `async def`: a turn blocks for seconds to minutes, and
+# FastAPI runs sync endpoints in its thread pool. As `async def`, one question
+# froze the event loop and every other request (including /health) waited.
 @app.post("/ask", response_model=QueryResponse)
-async def ask_agent(request: QueryRequest):
+def ask_agent(request: QueryRequest):
     rag = getattr(app.state, "rag", None)
     if rag is None:
         detail = getattr(app.state, "startup_error", None) or "System is still initializing."
@@ -127,7 +136,7 @@ async def ask_agent(request: QueryRequest):
 
 
 @app.post("/sessions/{session_id}/reset")
-async def reset_session(session_id: str):
+def reset_session(session_id: str):
     rag = getattr(app.state, "rag", None)
     if rag is None:
         raise HTTPException(status_code=503, detail="System is still initializing.")

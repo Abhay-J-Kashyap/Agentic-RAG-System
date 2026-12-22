@@ -20,6 +20,10 @@ htmlcov/
 qdrant_db/
 parent_store/
 
+# Conversation state (core/conversations.py)
+conversations.sqlite
+conversations.sqlite-*
+
 # Model caches
 .cache/
 hf_cache/

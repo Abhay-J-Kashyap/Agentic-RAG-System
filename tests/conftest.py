@@ -9,3 +9,5 @@ sys.path.insert(0, str(_ROOT / "project"))
 os.environ.setdefault("GOOGLE_API_KEY", "test-key-not-used")
 # config.py loads .env on import; tests must never see the developer's real one.
 os.environ["RAG_LOAD_DOTENV"] = "0"
+# Conversations stay in memory: tests must never create conversations.sqlite.
+os.environ["CONVERSATIONS_DB"] = "memory"

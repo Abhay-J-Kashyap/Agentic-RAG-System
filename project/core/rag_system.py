@@ -4,11 +4,11 @@ from dataclasses import dataclass, field
 from typing import Iterator, List
 
 import config
+from core.conversations import open_conversations
 from core.knowledge_base import KnowledgeBase
 from core.observability import Observability
 from core.turn_stream import to_events
 from langchain_core.messages import HumanMessage
-from langgraph.checkpoint.memory import InMemorySaver
 from db.parent_store_manager import ParentStoreManager
 from db.vector_db_manager import VectorDbManager
 from core.llm_factory import build_chat_model
@@ -45,6 +45,7 @@ class RAGSystem:
         parent_store: ParentStoreManager = None,
         markdown_dir=config.MARKDOWN_DIR,
         llm=None,
+        conversations: str = None,
     ):
         """Dependencies default to the configured backends; tests pass
         in-memory substitutes."""
@@ -61,7 +62,10 @@ class RAGSystem:
         self.thread_id = str(uuid.uuid4())
         self._llm = llm
         # Outlives graph rebuilds, so refresh_tools() keeps conversations.
-        self._checkpointer = InMemorySaver()
+        # SQLite by default, so conversations also survive restarts.
+        self._checkpointer, self.sessions, self._close_conversations = open_conversations(
+            conversations or config.CONVERSATIONS_DB
+        )
 
     def initialize(self) -> None:
         self.vector_db.create_collection(self.collection_name)
@@ -79,6 +83,10 @@ class RAGSystem:
         if self._llm is None:
             self._llm = build_chat_model(streaming=True)
         self.refresh_tools()
+        if config.SESSION_TTL_DAYS > 0:
+            pruned = self.prune_sessions(config.SESSION_TTL_DAYS)
+            if pruned:
+                logger.info("Deleted %s session(s) unused for %s+ days", len(pruned), config.SESSION_TTL_DAYS)
         logger.info(
             "RAG system ready (llm=%s/%s, embeddings=%s/%s)",
             config.LLM_PROVIDER,
@@ -94,6 +102,7 @@ class RAGSystem:
     def ask(self, question: str, thread_id: str = None) -> TurnResult:
         """Run one turn to completion."""
         cfg = self.get_config(thread_id)
+        self.sessions.touch(cfg["configurable"]["thread_id"])
         result = self.agent_graph.invoke(self._turn_input(cfg, question), config=cfg)
         reports = [a["guardrail"] for a in result.get("agent_answers", []) if a.get("guardrail")]
         return TurnResult(
@@ -106,6 +115,7 @@ class RAGSystem:
         """Run one turn, yielding Analysis / ToolStarted / ToolFinished /
         AnswerText events as they happen."""
         cfg = self.get_config(thread_id)
+        self.sessions.touch(cfg["configurable"]["thread_id"])
         # subgraphs=True: the research agent is a subgraph, and without it only
         # its final state is streamed, after compression may have deleted tool
         # results and with never-run calls left dangling.
@@ -126,6 +136,18 @@ class RAGSystem:
             self.agent_graph.update_state(cfg, {"messages": [message]})
             return None
         return {"messages": [message]}
+
+    def prune_sessions(self, older_than_days: float) -> list:
+        """Delete conversations unused for `older_than_days`; returns their IDs."""
+        stale = self.sessions.stale(older_than_days)
+        for thread_id in stale:
+            self._checkpointer.delete_thread(thread_id)
+            self.sessions.forget(thread_id)
+        return stale
+
+    def close(self) -> None:
+        """Release the conversation store (SQLite connections)."""
+        self._close_conversations()
 
     def refresh_tools(self) -> None:
         """Rebuild the agent around the knowledge base as it is now.
@@ -156,9 +178,10 @@ class RAGSystem:
         """Drop a conversation's checkpoint and return a fresh thread ID."""
         target = thread_id or self.thread_id
         try:
-            self.agent_graph.checkpointer.delete_thread(target)
+            self._checkpointer.delete_thread(target)
         except Exception as exc:
             logger.debug("Could not delete thread %s: %s", target, exc)
+        self.sessions.forget(target)
         if thread_id is None or thread_id == self.thread_id:
             self.thread_id = str(uuid.uuid4())
             return self.thread_id

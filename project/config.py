@@ -170,6 +170,13 @@ REQUIRE_PARENT_RETRIEVAL = (
 )
 MAX_PARENT_GATE_RETRIES = int(os.environ.get("MAX_PARENT_GATE_RETRIES", "2"))
 
+# --- Conversations -----------------------------------------------------------
+# Where conversation state is kept: a SQLite file (survives restarts) or
+# "memory" (lost on restart; the test suite uses this).
+CONVERSATIONS_DB = os.environ.get("CONVERSATIONS_DB") or os.path.join(_BASE_DIR, "conversations.sqlite")
+# Sessions unused for this many days are deleted at startup. 0 disables.
+SESSION_TTL_DAYS = float(os.environ.get("SESSION_TTL_DAYS", "30"))
+
 # --- Observability -----------------------------------------------------------
 LANGFUSE_ENABLED = os.environ.get("LANGFUSE_ENABLED", "false").lower() == "true"
 LANGFUSE_PUBLIC_KEY = os.environ.get("LANGFUSE_PUBLIC_KEY", "")

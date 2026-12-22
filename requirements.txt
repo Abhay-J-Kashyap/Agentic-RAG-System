@@ -40,6 +40,7 @@ langchain-openai==1.4.1
 langgraph==1.2.11
 langgraph-prebuilt==1.1.0
 langgraph-checkpoint==4.2.0
+langgraph-checkpoint-sqlite==3.1.1
 
 # --- Tokenization ---
 tiktoken>=0.7.0,<1.0.0

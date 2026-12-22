@@ -123,7 +123,7 @@ is said to commit theft.
 """
 
 
-def rag_with_fakes(tmp_path, monkeypatch, llm=None):
+def rag_with_fakes(tmp_path, monkeypatch, llm=None, conversations=None, store_dir=None):
     """A real, initialized RAGSystem on in-memory Qdrant, a temp parent store
     and markdown folder holding one IPC section, with a fake embedding and a
     scripted LLM. Every search returns hits (score threshold disabled)."""
@@ -141,17 +141,19 @@ def rag_with_fakes(tmp_path, monkeypatch, llm=None):
     monkeypatch.setattr(config, "REQUIRE_PARENT_RETRIEVAL", False)
 
     uploads = tmp_path / "uploads"
-    uploads.mkdir()
+    uploads.mkdir(exist_ok=True)
     (uploads / "ipc.md").write_text(IPC_DOC, encoding="utf-8")
+    store_dir = store_dir or tmp_path
 
     rag = RAGSystem(
         "t",
         vector_db=VectorDbManager(
             client=QdrantClient(":memory:"), embeddings=DeterministicFakeEmbedding(size=32)
         ),
-        parent_store=ParentStoreManager(store_path=tmp_path / "parent_store"),
-        markdown_dir=tmp_path / "markdown_docs",
+        parent_store=ParentStoreManager(store_path=store_dir / "parent_store"),
+        markdown_dir=store_dir / "markdown_docs",
         llm=llm or streaming_scripted_llm(),
+        conversations=conversations,
     )
     rag.knowledge_base.add_files([str(uploads / "ipc.md")])
     rag.initialize()
