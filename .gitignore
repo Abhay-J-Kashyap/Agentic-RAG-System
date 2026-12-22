@@ -6,11 +6,27 @@ env/
 # Secrets
 .env
 
-# Python Caches
+# Python
 __pycache__/
 *.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
 
-# Local Vector DB
+# --- Generated artefacts ------------------------------------------------------
+# These are rebuilt by `python scripts/ingest.py` and must not be committed.
+# (They previously were: ~2,200 JSON files, ~8 MB, all derivable in minutes.)
 qdrant_db/
+parent_store/
 
-# --- Make sure parent_store is NOT here! ---
+# Model caches
+.cache/
+hf_cache/
+
+# Evaluation output
+evals/results/
+
+# OS
+.DS_Store
+Thumbs.db
