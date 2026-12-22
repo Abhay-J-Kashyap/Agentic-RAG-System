@@ -1,0 +1,123 @@
+"""Provider factory tests.
+
+No network: these check the registry, error messages and rate-limiter wiring.
+Actual provider capability is verified by scripts/check_provider.py, which
+needs a live key.
+"""
+
+import importlib
+
+import pytest
+
+
+@pytest.fixture
+def factory(monkeypatch):
+    def _load(**env):
+        for k, v in env.items():
+            monkeypatch.setenv(k, v)
+        import config
+        importlib.reload(config)
+        from core import llm_factory
+        importlib.reload(llm_factory)
+        return llm_factory, config
+
+    return _load
+
+
+def test_default_provider_is_mistral(factory):
+    monkey_free = {}
+    _, config = factory(**monkey_free)
+    # Only assert the default when the env does not override it.
+    if "LLM_PROVIDER" not in __import__("os").environ:
+        assert config.LLM_PROVIDER == "mistral"
+
+
+def test_each_provider_has_a_default_model(factory):
+    llm_factory, config = factory()
+    for name in llm_factory.CHAT_PROVIDERS:
+        if name == "openai_compatible":
+            continue  # intentionally has no default
+        assert config._DEFAULT_MODELS.get(name), f"{name} lacks a default model"
+
+
+def test_every_provider_spec_is_complete(factory):
+    llm_factory, _ = factory()
+    for name, spec in llm_factory.CHAT_PROVIDERS.items():
+        for field in ("package", "module", "attr", "required_env", "key_arg", "key_env"):
+            assert field in spec, f"{name} spec missing '{field}'"
+
+
+def test_missing_package_error_gives_the_pip_command(factory):
+    llm_factory, _ = factory()
+    with pytest.raises(llm_factory.ProviderError) as exc:
+        llm_factory._load({"module": "definitely_not_installed_xyz", "package": "some-pkg", "attr": "X"})
+    assert "pip install some-pkg" in str(exc.value)
+
+
+def test_unset_model_is_reported_clearly(factory, monkeypatch):
+    monkeypatch.setenv("OPENAI_BASE_URL", "http://localhost:1234/v1")
+    llm_factory, _ = factory(LLM_PROVIDER="openai_compatible", LLM_MODEL="")
+    with pytest.raises(llm_factory.ProviderError) as exc:
+        llm_factory.build_chat_model()
+    assert "LLM_MODEL" in str(exc.value)
+
+
+def test_unknown_provider_names_the_valid_options(factory):
+    llm_factory, _ = factory(LLM_PROVIDER="not-a-provider", LLM_MODEL="x")
+    with pytest.raises(llm_factory.ProviderError) as exc:
+        llm_factory.build_chat_model()
+    message = str(exc.value)
+    assert "not-a-provider" in message
+    for name in ("mistral", "google", "groq"):
+        assert name in message
+
+
+def test_missing_key_error_names_the_variable(factory, monkeypatch):
+    monkeypatch.delenv("MISTRAL_API_KEY", raising=False)
+    llm_factory, _ = factory(LLM_PROVIDER="mistral", LLM_MODEL="mistral-large-latest")
+    with pytest.raises(llm_factory.ProviderError) as exc:
+        llm_factory.build_chat_model()
+    assert "MISTRAL_API_KEY" in str(exc.value)
+
+
+def test_openai_compatible_requires_base_url(factory, monkeypatch):
+    monkeypatch.delenv("OPENAI_BASE_URL", raising=False)
+    llm_factory, _ = factory(LLM_PROVIDER="openai_compatible", LLM_MODEL="some-model")
+    with pytest.raises(llm_factory.ProviderError) as exc:
+        llm_factory.build_chat_model()
+    assert "OPENAI_BASE_URL" in str(exc.value)
+
+
+def test_rate_limiter_built_when_configured(factory):
+    llm_factory, _ = factory(LLM_REQUESTS_PER_SECOND="0.9")
+    limiter = llm_factory._rate_limiter()
+    assert limiter is not None
+    assert limiter.requests_per_second == pytest.approx(0.9)
+
+
+def test_rate_limiter_disabled_at_zero(factory):
+    llm_factory, _ = factory(LLM_REQUESTS_PER_SECOND="0")
+    assert llm_factory._rate_limiter() is None
+
+
+def test_embedding_defaults_pair_model_with_dimension(factory):
+    _, config = factory(EMBEDDING_PROVIDER="local", EMBEDDING_MODEL="", EMBEDDING_DIM="")
+    assert config.EMBEDDING_MODEL == "sentence-transformers/all-mpnet-base-v2"
+    assert config.EMBEDDING_DIM == 768
+
+    _, config = factory(EMBEDDING_PROVIDER="mistral", EMBEDDING_MODEL="", EMBEDDING_DIM="")
+    assert config.EMBEDDING_MODEL == "mistral-embed"
+    assert config.EMBEDDING_DIM == 1024
+
+
+def test_unknown_embedding_provider_rejected(factory):
+    llm_factory, _ = factory(EMBEDDING_PROVIDER="nope", EMBEDDING_MODEL="", EMBEDDING_DIM="")
+    llm_factory.build_embeddings.cache_clear()
+    with pytest.raises(llm_factory.ProviderError):
+        llm_factory.build_embeddings()
+    llm_factory.build_embeddings.cache_clear()
+
+
+def test_embeddings_are_cached(factory):
+    llm_factory, _ = factory()
+    assert hasattr(llm_factory.build_embeddings, "cache_clear")
