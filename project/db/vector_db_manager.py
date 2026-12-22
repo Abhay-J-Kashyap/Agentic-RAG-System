@@ -1,54 +1,152 @@
+import logging
 import os
+
 import config
-from langchain_google_genai import GoogleGenerativeAIEmbeddings  # New Import
+from core.llm_factory import build_embeddings
 from langchain_qdrant import QdrantVectorStore, RetrievalMode
 from qdrant_client import QdrantClient
 from qdrant_client.http import models as qmodels
 
+logger = logging.getLogger(__name__)
+
+
 class VectorDbManager:
-    __client: QdrantClient
-    __dense_embeddings: GoogleGenerativeAIEmbeddings # Updated Type Hint
+    """Thin wrapper over Qdrant plus whichever embedding backend is configured.
+
+    Retrieval mode comes from `config.RETRIEVAL_MODE` ("hybrid" or "dense") and
+    the embedding provider from `config.EMBEDDING_PROVIDER` — see
+    `core/llm_factory.py`.
+    """
 
     def __init__(self):
         qdrant_url = os.getenv("QDRANT_URL")
         qdrant_api_key = os.getenv("QDRANT_API_KEY")
 
-        if qdrant_url and qdrant_api_key:
-            print("Connecting to Qdrant Cloud...")
-            self.__client = QdrantClient(url=qdrant_url, api_key=qdrant_api_key)
+        if qdrant_url:
+            logger.info("Connecting to Qdrant at %s", qdrant_url)
+            self._client = QdrantClient(url=qdrant_url, api_key=qdrant_api_key)
         else:
-            print(f"Connecting to Local Qdrant at: {config.QDRANT_DB_PATH}")
-            self.__client = QdrantClient(path=config.QDRANT_DB_PATH)
+            logger.info("Connecting to local Qdrant at %s", config.QDRANT_DB_PATH)
+            self._client = QdrantClient(path=config.QDRANT_DB_PATH)
 
-        # Offload embedding math to Google's API (Saves ~500MB RAM)
-        self.__dense_embeddings = GoogleGenerativeAIEmbeddings(
-            model="models/embedding-001",
-            google_api_key=os.getenv("GOOGLE_API_KEY")
+        self._dense_embeddings = build_embeddings()
+        self._sparse_embeddings = None  # built lazily; see sparse_embeddings
+
+    @property
+    def client(self) -> QdrantClient:
+        return self._client
+
+    @property
+    def hybrid(self) -> bool:
+        return config.RETRIEVAL_MODE == "hybrid"
+
+    @property
+    def retrieval_mode(self) -> RetrievalMode:
+        return RetrievalMode.HYBRID if self.hybrid else RetrievalMode.DENSE
+
+    @property
+    def sparse_embeddings(self):
+        """BM25 sparse encoder, loaded on first use.
+
+        Downloads the model once (~a few MB) via fastembed. Lazy so that dense
+        mode never pays the cost and offline unit tests can avoid it.
+        """
+        if not self.hybrid:
+            return None
+        if self._sparse_embeddings is None:
+            from langchain_qdrant import FastEmbedSparse
+
+            logger.info("Loading sparse model: %s", config.SPARSE_MODEL)
+            self._sparse_embeddings = FastEmbedSparse(model_name=config.SPARSE_MODEL)
+        return self._sparse_embeddings
+
+    def create_collection(self, collection_name: str) -> None:
+        if self._client.collection_exists(collection_name):
+            logger.info("Collection already exists: %s", collection_name)
+            return
+
+        logger.info(
+            "Creating collection: %s (%s / %s, dim=%s)",
+            collection_name,
+            config.EMBEDDING_PROVIDER,
+            config.EMBEDDING_MODEL,
+            config.EMBEDDING_DIM,
+        )
+        # In hybrid mode the dense vector must be NAMED (langchain-qdrant uses
+        # the empty string) and a sparse config declared up front. A collection
+        # created without sparse_vectors_config cannot be upgraded in place —
+        # switching RETRIEVAL_MODE requires `scripts/ingest.py --rebuild`.
+        create_kwargs = {
+            "collection_name": collection_name,
+            "vectors_config": {
+                "": qmodels.VectorParams(
+                    size=config.EMBEDDING_DIM,
+                    distance=qmodels.Distance.COSINE,
+                )
+            },
+        }
+        if self.hybrid:
+            create_kwargs["sparse_vectors_config"] = {
+                config.SPARSE_VECTOR_NAME: qmodels.SparseVectorParams()
+            }
+
+        self._client.create_collection(**create_kwargs)
+        logger.info(
+            "Created collection: %s (mode=%s)", collection_name, config.RETRIEVAL_MODE
         )
 
-    def create_collection(self, collection_name):
-        if not self.__client.collection_exists(collection_name):
-            print(f"Creating collection: {collection_name}...")
-            
-            # Simplified to Dense-only to ensure stability on Free Tier
-            self.__client.create_collection(
-                collection_name=collection_name,
-                vectors_config=qmodels.VectorParams(
-                    size=768, # Google embedding-001 size
-                    distance=qmodels.Distance.COSINE
-                )
-            )
-            print(f"✓ Collection created: {collection_name}")
-        else:
-            print(f"✓ Collection already exists: {collection_name}")
+    def get_collection(self, collection_name: str) -> QdrantVectorStore:
+        """Return a vector store handle.
 
-    def get_collection(self, collection_name) -> QdrantVectorStore:
+        Raises rather than returning None: a caller that silently receives None
+        fails much later with an unrelated AttributeError.
+        """
         try:
             return QdrantVectorStore(
-                client=self.__client,
+                client=self._client,
                 collection_name=collection_name,
-                embedding=self.__dense_embeddings,
-                retrieval_mode=RetrievalMode.DENSE # Switched from HYBRID to DENSE
+                embedding=self._dense_embeddings,
+                sparse_embedding=self.sparse_embeddings,
+                retrieval_mode=self.retrieval_mode,
+                sparse_vector_name=config.SPARSE_VECTOR_NAME,
             )
-        except Exception as e:
-            print(f"Unable to get collection {collection_name}: {e}")
+        except Exception as exc:
+            raise RuntimeError(
+                f"Unable to open collection '{collection_name}': {exc}"
+            ) from exc
+
+    def delete_collection(self, collection_name: str) -> None:
+        if self._client.collection_exists(collection_name):
+            self._client.delete_collection(collection_name)
+            logger.info("Deleted collection: %s", collection_name)
+
+    def assert_mode_matches(self, collection_name: str) -> None:
+        """Fail loudly if the collection was indexed in a different mode.
+
+        A dense-built collection has no sparse vector, so hybrid search returns
+        wrong or empty results rather than erroring — the worst failure mode.
+        """
+        if not self._client.collection_exists(collection_name):
+            return
+
+        info = self._client.get_collection(collection_name)
+        sparse_cfg = getattr(info.config.params, "sparse_vectors", None) or {}
+        has_sparse = config.SPARSE_VECTOR_NAME in sparse_cfg
+
+        if self.hybrid and not has_sparse:
+            raise RuntimeError(
+                f"RETRIEVAL_MODE=hybrid but collection '{collection_name}' was "
+                "indexed without sparse vectors. Run: "
+                "python scripts/ingest.py --rebuild  (or set RETRIEVAL_MODE=dense)"
+            )
+        if not self.hybrid and has_sparse:
+            logger.warning(
+                "Collection '%s' has sparse vectors but RETRIEVAL_MODE=dense — "
+                "the BM25 index is being ignored.",
+                collection_name,
+            )
+
+    def count(self, collection_name: str) -> int:
+        if not self._client.collection_exists(collection_name):
+            return 0
+        return self._client.count(collection_name, exact=True).count

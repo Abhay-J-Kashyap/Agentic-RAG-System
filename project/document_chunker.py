@@ -1,61 +1,73 @@
-import os
 import glob
-import config
+import os
 from pathlib import Path
-from langchain_text_splitters import MarkdownHeaderTextSplitter, RecursiveCharacterTextSplitter
+from typing import List, Tuple
 
-class DocumentChuncker:
+import config
+from langchain_text_splitters import (
+    MarkdownHeaderTextSplitter,
+    RecursiveCharacterTextSplitter,
+)
+
+
+class DocumentChunker:
+    """Parent-child chunking for structured legal markdown.
+
+    Parents are header-delimited sections (so a proviso is never separated from
+    the clause it modifies). Children are small windows over each parent, used
+    only for retrieval — the agent then pulls the whole parent back.
+    """
+
     def __init__(self):
-        self.headers_to_split_on = [
-            ("#", "Chapter"),
-            ("##", "Section_Title"),
-            ("###", "Subsection")
-        ]
-        self.__parent_splitter = MarkdownHeaderTextSplitter(
-            headers_to_split_on=self.headers_to_split_on, 
-            strip_headers=False
+        self.headers_to_split_on = config.HEADERS_TO_SPLIT_ON
+        self._parent_splitter = MarkdownHeaderTextSplitter(
+            headers_to_split_on=self.headers_to_split_on,
+            strip_headers=False,
         )
-        self.__child_splitter = RecursiveCharacterTextSplitter(
-            chunk_size=config.CHILD_CHUNK_SIZE, 
-            chunk_overlap=config.CHILD_CHUNK_OVERLAP
+        self._child_splitter = RecursiveCharacterTextSplitter(
+            chunk_size=config.CHILD_CHUNK_SIZE,
+            chunk_overlap=config.CHILD_CHUNK_OVERLAP,
         )
-        self.__max_parent_size = config.MAX_PARENT_SIZE
+        self._max_parent_size = config.MAX_PARENT_SIZE
 
-    def create_chunks(self, path_dir=config.MARKDOWN_DIR):
-        all_parent_chunks, all_child_chunks = [], []
+    def create_chunks(self, path_dir: str = config.MARKDOWN_DIR) -> Tuple[List, List]:
+        all_parents, all_children = [], []
         for doc_path_str in sorted(glob.glob(os.path.join(path_dir, "*.md"))):
-            doc_path = Path(doc_path_str)
-            parent_chunks, child_chunks = self.create_chunks_single(doc_path)
-            all_parent_chunks.extend(parent_chunks)
-            all_child_chunks.extend(child_chunks)
-        return all_parent_chunks, all_child_chunks
+            parents, children = self.create_chunks_single(Path(doc_path_str))
+            all_parents.extend(parents)
+            all_children.extend(children)
+        return all_parents, all_children
 
-    def create_chunks_single(self, md_path):
+    def create_chunks_single(self, md_path) -> Tuple[List, List]:
         doc_path = Path(md_path)
-        with open(doc_path, "r", encoding="utf-8") as f:
-            parent_chunks = self.__parent_splitter.split_text(f.read())
-        split_parents = self.__split_large_parents(parent_chunks)
-        all_parent_chunks, all_child_chunks = [], []
-        self.__create_child_chunks(all_parent_chunks, all_child_chunks, split_parents, doc_path)
-        return all_parent_chunks, all_child_chunks
+        text = doc_path.read_text(encoding="utf-8")
+        parent_chunks = self._parent_splitter.split_text(text)
+        split_parents = self._split_large_parents(parent_chunks)
 
-    def __split_large_parents(self, chunks):
+        all_parents, all_children = [], []
+        self._create_child_chunks(all_parents, all_children, split_parents, doc_path)
+        return all_parents, all_children
+
+    def _split_large_parents(self, chunks: List) -> List:
+        """A section longer than MAX_PARENT_SIZE would blow the context window,
+        so oversized parents are sub-split with generous overlap."""
         split_chunks = []
         for chunk in chunks:
-            if len(chunk.page_content) <= self.__max_parent_size:
+            if len(chunk.page_content) <= self._max_parent_size:
                 split_chunks.append(chunk)
             else:
                 splitter = RecursiveCharacterTextSplitter(
-                    chunk_size=self.__max_parent_size,
-                    chunk_overlap=config.CHILD_CHUNK_OVERLAP
+                    chunk_size=self._max_parent_size,
+                    chunk_overlap=config.CHILD_CHUNK_OVERLAP,
                 )
-                sub_chunks = splitter.split_documents([chunk])
-                split_chunks.extend(sub_chunks)
+                split_chunks.extend(splitter.split_documents([chunk]))
         return split_chunks
 
-    def __create_child_chunks(self, all_parent_pairs, all_child_chunks, parent_chunks, doc_path):
+    def _create_child_chunks(self, all_parent_pairs, all_child_chunks, parent_chunks, doc_path):
         for i, p_chunk in enumerate(parent_chunks):
             parent_id = f"{doc_path.stem}_parent_{i}"
-            p_chunk.metadata.update({"source": str(doc_path.stem)+".pdf", "parent_id": parent_id})
+            p_chunk.metadata.update(
+                {"source": f"{doc_path.stem}.pdf", "parent_id": parent_id}
+            )
             all_parent_pairs.append((parent_id, p_chunk))
-            all_child_chunks.extend(self.__child_splitter.split_documents([p_chunk]))
+            all_child_chunks.extend(self._child_splitter.split_documents([p_chunk]))
