@@ -21,7 +21,8 @@ extension points where those features *would* go.
 | `core/rag_system.py` | Composition root, and the one way to run a turn: `ask()` (one result) and `stream()` (typed events). |
 | `core/turn_stream.py` | Maps LangGraph's stream to typed turn events; the only module that knows node names. |
 | `core/chat_interface.py` | Renders turn events as a Markdown transcript; knows nothing about the graph. |
-| `core/knowledge_base.py` | The one way documents get in or out: ingest, upload, clear. Re-indexing replaces, never duplicates. |
+| `core/knowledge_base.py` | The one way documents get in or out: ingest, upload, clear. Re-indexing replaces, never duplicates; `index_manifest.json` records content hashes and the settings that built the index. |
+| `core/conversations.py` | Conversation store: SQLite (`conversations.sqlite`) or memory, plus session expiry (`SESSION_TTL_DAYS`). |
 | `db/vector_db_manager.py` | Qdrant client + Google embeddings. |
 | `db/parent_store_manager.py` | Flat-file parent store with ID validation. |
 | `document_chunker.py` | Header-aware parent chunks, recursive child chunks. |
@@ -31,8 +32,10 @@ extension points where those features *would* go.
 | `rag_agent/ledger.py` | Research ledger: searches run, parents offered, parents retrieved (from tool artifacts). |
 | `rag_agent/review.py` | Draft review: parent-retrieval gate and grounding guardrail, one `Decision`. |
 | `rag_agent/guardrail.py` | NLI grounding check, independently testable. |
+| `rag_agent/sections.py` | Exact section lookup behind the `lookup_section` tool. |
 | `rag_agent/search.py` | `CorpusSearch`: score threshold, statute scoping, widening. Shared with the retrieval eval. |
-| `rag_agent/tools.py` | The two tools exposed to the LLM. |
+| `rag_agent/tools.py` | The three tools exposed to the LLM: search, retrieve parent, look up a section. |
+| `statutes.py` | Which corpus statutes are repealed (IPC, CrPC) and by what; drives the answer notices. |
 
 ---
 

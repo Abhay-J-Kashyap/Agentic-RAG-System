@@ -249,13 +249,15 @@ project/
   api.py                  FastAPI entry point (per-session threads)
   config.py               Single source of truth for all settings
   document_chunker.py     Parent-child markdown chunking
+  statutes.py             Which statutes are repealed, and by what
   utils.py                Token estimation, PDF→markdown, logging setup
   core/
     llm_factory.py        Builds every chat/embedding model from config
     rag_system.py         Wires everything; runs turns: ask() / stream()
     turn_stream.py        Typed turn events mapped from the graph stream
     chat_interface.py     Renders turn events as a Markdown transcript
-    knowledge_base.py     Ingest / upload / clear; idempotent re-indexing
+    knowledge_base.py     Ingest / upload / clear; content hashes + index manifest
+    conversations.py      SQLite conversation store + session expiry
     observability.py      Optional Langfuse tracing
   db/
     vector_db_manager.py  Qdrant + Google embeddings
@@ -269,7 +271,8 @@ project/
     review.py             Draft review: parent-retrieval gate + grounding
     guardrail.py          NLI grounding check
     search.py             CorpusSearch: threshold, statute scoping, widening
-    tools.py              search_child_chunks / retrieve_parent_chunks
+    sections.py           Exact section lookup (lookup_section tool)
+    tools.py              search_child_chunks / retrieve_parent_chunks / lookup_section
     prompts.py            System prompts (all six are used)
   ui/
     gradio_app.py, css.py
