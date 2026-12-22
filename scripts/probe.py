@@ -28,6 +28,7 @@ load_dotenv(_ROOT / ".env")
 
 import config  # noqa: E402
 from db.vector_db_manager import VectorDbManager  # noqa: E402
+from document_chunker import source_name  # noqa: E402
 from utils import configure_logging  # noqa: E402
 
 
@@ -66,7 +67,7 @@ def main():
             must=[
                 qmodels.FieldCondition(
                     key="metadata.source",
-                    match=qmodels.MatchAny(any=[f"{s}.pdf" for s in args.statutes]),
+                    match=qmodels.MatchAny(any=[source_name(s) for s in args.statutes]),
                 )
             ]
         )

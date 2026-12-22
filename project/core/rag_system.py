@@ -2,7 +2,9 @@ import logging
 import uuid
 
 import config
+from core.knowledge_base import KnowledgeBase
 from core.observability import Observability
+from langgraph.checkpoint.memory import InMemorySaver
 from db.parent_store_manager import ParentStoreManager
 from db.vector_db_manager import VectorDbManager
 from core.llm_factory import build_chat_model
@@ -21,21 +23,35 @@ class RAGSystem:
     per-user conversation state.
     """
 
-    def __init__(self, collection_name: str = config.CHILD_COLLECTION):
+    def __init__(
+        self,
+        collection_name: str = config.CHILD_COLLECTION,
+        *,
+        vector_db: VectorDbManager = None,
+        parent_store: ParentStoreManager = None,
+        markdown_dir=config.MARKDOWN_DIR,
+        llm=None,
+    ):
+        """Dependencies default to the configured backends; tests pass
+        in-memory substitutes."""
         self.collection_name = collection_name
-        self.vector_db = VectorDbManager()
-        self.parent_store = ParentStoreManager()
-        self.chunker = DocumentChunker()
+        self.vector_db = vector_db or VectorDbManager()
+        self.parent_store = parent_store or ParentStoreManager()
+        self.knowledge_base = KnowledgeBase(
+            self.vector_db, self.parent_store, DocumentChunker(), collection_name, markdown_dir
+        )
         self.observability = Observability()
         self.agent_graph = None
         self.recursion_limit = config.GRAPH_RECURSION_LIMIT
         # Default thread for single-user surfaces such as the Gradio app.
         self.thread_id = str(uuid.uuid4())
+        self._llm = llm
+        # Outlives graph rebuilds, so refresh_tools() keeps conversations.
+        self._checkpointer = InMemorySaver()
 
     def initialize(self) -> None:
         self.vector_db.create_collection(self.collection_name)
         self.vector_db.assert_mode_matches(self.collection_name)
-        collection = self.vector_db.get_collection(self.collection_name)
 
         indexed = self.vector_db.count(self.collection_name)
         if indexed == 0:
@@ -46,10 +62,9 @@ class RAGSystem:
         else:
             logger.info("Collection '%s' holds %s child chunks", self.collection_name, indexed)
 
-        llm = build_chat_model(streaming=True)
-
-        tools = ToolFactory(collection, parent_store=self.parent_store).create_tools()
-        self.agent_graph = create_agent_graph(llm, tools)
+        if self._llm is None:
+            self._llm = build_chat_model(streaming=True)
+        self.refresh_tools()
         logger.info(
             "RAG system ready (llm=%s/%s, embeddings=%s/%s)",
             config.LLM_PROVIDER,
@@ -57,6 +72,21 @@ class RAGSystem:
             config.EMBEDDING_PROVIDER,
             config.EMBEDDING_MODEL,
         )
+
+    def refresh_tools(self) -> None:
+        """Rebuild the agent around the knowledge base as it is now.
+
+        The search tool's description lists the statutes it can scope to, and
+        that text is fixed when the tools are bound. Call this after documents
+        are added or cleared so new statutes are searchable by name.
+        """
+        collection = self.vector_db.get_collection(self.collection_name)
+        tools = ToolFactory(
+            collection,
+            parent_store=self.parent_store,
+            statutes=self.knowledge_base.statutes(),
+        ).create_tools()
+        self.agent_graph = create_agent_graph(self._llm, tools, checkpointer=self._checkpointer)
 
     def get_config(self, thread_id: str = None) -> dict:
         cfg = {

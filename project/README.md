@@ -20,7 +20,7 @@ extension points where those features *would* go.
 | `api.py` | FastAPI entry point. One conversation thread per `session_id`. |
 | `core/rag_system.py` | Composition root — models, stores, compiled graph. |
 | `core/chat_interface.py` | Turns the LangGraph event stream into a Markdown transcript. |
-| `core/document_manager.py` | Add / list / clear documents at runtime. |
+| `core/knowledge_base.py` | The one way documents get in or out: ingest, upload, clear. Re-indexing replaces, never duplicates. |
 | `db/vector_db_manager.py` | Qdrant client + Google embeddings. |
 | `db/parent_store_manager.py` | Flat-file parent store with ID validation. |
 | `document_chunker.py` | Header-aware parent chunks, recursive child chunks. |

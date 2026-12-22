@@ -253,7 +253,7 @@ project/
     llm_factory.py        Builds every chat/embedding model from config
     rag_system.py         Wires models, stores and the graph together
     chat_interface.py     Streams graph events into a Markdown transcript
-    document_manager.py   Upload / list / clear the knowledge base
+    knowledge_base.py     Ingest / upload / clear; idempotent re-indexing
     observability.py      Optional Langfuse tracing
   db/
     vector_db_manager.py  Qdrant + Google embeddings

@@ -18,19 +18,21 @@ class VectorDbManager:
     `core/llm_factory.py`.
     """
 
-    def __init__(self):
-        qdrant_url = os.getenv("QDRANT_URL")
-        qdrant_api_key = os.getenv("QDRANT_API_KEY")
+    def __init__(self, client: QdrantClient = None, embeddings=None):
+        """Both default to the configured backends; pass them to substitute,
+        e.g. `QdrantClient(":memory:")` and a fake embedding in tests."""
+        self._client = client or self._connect()
+        self._dense_embeddings = embeddings or build_embeddings()
+        self._sparse_embeddings = None  # built lazily; see sparse_embeddings
 
+    @staticmethod
+    def _connect() -> QdrantClient:
+        qdrant_url = os.getenv("QDRANT_URL")
         if qdrant_url:
             logger.info("Connecting to Qdrant at %s", qdrant_url)
-            self._client = QdrantClient(url=qdrant_url, api_key=qdrant_api_key)
-        else:
-            logger.info("Connecting to local Qdrant at %s", config.QDRANT_DB_PATH)
-            self._client = QdrantClient(path=config.QDRANT_DB_PATH)
-
-        self._dense_embeddings = build_embeddings()
-        self._sparse_embeddings = None  # built lazily; see sparse_embeddings
+            return QdrantClient(url=qdrant_url, api_key=os.getenv("QDRANT_API_KEY"))
+        logger.info("Connecting to local Qdrant at %s", config.QDRANT_DB_PATH)
+        return QdrantClient(path=config.QDRANT_DB_PATH)
 
     @property
     def client(self) -> QdrantClient:
@@ -146,7 +148,29 @@ class VectorDbManager:
                 collection_name,
             )
 
-    def count(self, collection_name: str) -> int:
+    def count(self, collection_name: str, source: str = None) -> int:
+        """Vectors in the collection, optionally only those from one source."""
         if not self._client.collection_exists(collection_name):
             return 0
-        return self._client.count(collection_name, exact=True).count
+        query = self._source_filter(source) if source else None
+        return self._client.count(collection_name, count_filter=query, exact=True).count
+
+    def delete_source(self, collection_name: str, source: str) -> None:
+        """Delete every vector whose `metadata.source` equals `source`."""
+        if not self._client.collection_exists(collection_name):
+            return
+        self._client.delete(
+            collection_name,
+            points_selector=qmodels.FilterSelector(filter=self._source_filter(source)),
+            wait=True,
+        )
+
+    @staticmethod
+    def _source_filter(source: str) -> qmodels.Filter:
+        return qmodels.Filter(
+            must=[
+                qmodels.FieldCondition(
+                    key="metadata.source", match=qmodels.MatchValue(value=source)
+                )
+            ]
+        )

@@ -3,7 +3,6 @@ import logging
 import config
 import gradio as gr
 from core.chat_interface import ChatInterface
-from core.document_manager import DocumentManager
 from rag_agent import guardrail
 from ui import compat
 from ui.css import custom_css
@@ -12,11 +11,11 @@ logger = logging.getLogger(__name__)
 
 
 def create_gradio_ui(rag_system):
-    doc_manager = DocumentManager(rag_system)
+    knowledge_base = rag_system.knowledge_base
     chat_interface = ChatInterface(rag_system)
 
     def format_file_list():
-        files = doc_manager.get_markdown_files()
+        files = knowledge_base.document_names()
         if not files:
             return "📭 No documents available in the knowledge base"
         return "\n".join(files)
@@ -25,14 +24,22 @@ def create_gradio_ui(rag_system):
         if not files:
             return None, format_file_list()
 
-        added, skipped = doc_manager.add_documents(
-            files, progress_callback=lambda p, desc: progress(p, desc=desc)
+        report = knowledge_base.add_files(
+            files, progress=lambda p, desc: progress(p, desc=desc)
         )
-        gr.Info(f"✅ Added: {added} | Skipped: {skipped}")
+        if report.indexed:
+            rag_system.refresh_tools()  # make new statutes searchable by name
+        summary = f"✅ Added: {len(report.indexed)} | Skipped: {len(report.skipped)}"
+        if report.failed:
+            summary += f" | ❌ Failed: {', '.join(report.failed)}"
+            gr.Warning(summary)
+        else:
+            gr.Info(summary)
         return None, format_file_list()
 
     def clear_handler():
-        doc_manager.clear_all()
+        knowledge_base.clear()
+        rag_system.refresh_tools()
         gr.Info("🗑️ Removed all documents")
         return format_file_list()
 

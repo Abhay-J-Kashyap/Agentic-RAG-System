@@ -10,6 +10,16 @@ from langchain_text_splitters import (
 )
 
 
+def source_name(doc_stem: str) -> str:
+    """The `source` metadata value for a document, e.g. 'ipc' -> 'ipc.pdf'.
+
+    Written into every chunk, filtered on by statute scoping and shown to users
+    and in citations, so it is defined here, once. Changing it requires a full
+    re-ingest (`python scripts/ingest.py --rebuild`).
+    """
+    return f"{doc_stem}.pdf"
+
+
 class DocumentChunker:
     """Parent-child chunking for structured legal markdown.
 
@@ -67,7 +77,7 @@ class DocumentChunker:
         for i, p_chunk in enumerate(parent_chunks):
             parent_id = f"{doc_path.stem}_parent_{i}"
             p_chunk.metadata.update(
-                {"source": f"{doc_path.stem}.pdf", "parent_id": parent_id}
+                {"source": source_name(doc_path.stem), "parent_id": parent_id}
             )
             all_parent_pairs.append((parent_id, p_chunk))
             all_child_chunks.extend(self._child_splitter.split_documents([p_chunk]))

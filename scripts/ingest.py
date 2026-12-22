@@ -2,13 +2,16 @@
 """Build the knowledge base from source documents.
 
 This replaces committing `parent_store/` (2,200+ generated JSON files) and
-`qdrant_db/` to git — both are derived artefacts and are rebuilt from
+`qdrant_db/` to git: both are derived artefacts and are rebuilt from
 `markdown_docs/` in a few minutes.
 
-    python scripts/ingest.py                  # index anything not yet indexed
-    python scripts/ingest.py --rebuild        # wipe and re-index from scratch
+    python scripts/ingest.py                  # index documents not yet indexed
+    python scripts/ingest.py --rebuild        # wipe the index and re-index everything
     python scripts/ingest.py --pdfs 'docs/*.pdf'
     python scripts/ingest.py --dry-run        # report chunk counts, index nothing
+
+Safe to re-run: a document that is already indexed is skipped, and one that is
+indexed again replaces its old vectors rather than adding duplicates.
 """
 
 import argparse
@@ -25,22 +28,29 @@ from dotenv import load_dotenv  # noqa: E402
 load_dotenv(_ROOT / ".env")
 
 import config  # noqa: E402
-from db.parent_store_manager import ParentStoreManager  # noqa: E402
-from db.vector_db_manager import VectorDbManager  # noqa: E402
 from document_chunker import DocumentChunker  # noqa: E402
 from utils import configure_logging, pdfs_to_markdowns  # noqa: E402
 
 logger = logging.getLogger("ingest")
 
-BATCH_SIZE = 64
+
+def dry_run(md_files) -> int:
+    chunker = DocumentChunker()
+    total_parents = total_children = 0
+    for md_path in md_files:
+        parents, children = chunker.create_chunks_single(md_path)
+        total_parents += len(parents)
+        total_children += len(children)
+        logger.info("  %-24s %5d parents %6d children", md_path.stem, len(parents), len(children))
+    logger.info("Total: %s parents, %s children. Dry run: nothing written.", total_parents, total_children)
+    return 0
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--rebuild", action="store_true", help="Delete the collection and parent store first")
+    parser.add_argument("--rebuild", action="store_true", help="Drop the whole index first, then re-index every document")
     parser.add_argument("--pdfs", help="Glob of PDFs to convert to markdown before indexing")
     parser.add_argument("--dry-run", action="store_true", help="Chunk and report, but do not index")
-    parser.add_argument("--batch-size", type=int, default=BATCH_SIZE)
     args = parser.parse_args()
 
     configure_logging()
@@ -49,55 +59,45 @@ def main():
         written = pdfs_to_markdowns(args.pdfs, overwrite=args.rebuild)
         logger.info("Converted %s PDF(s) to markdown", len(written))
 
-    md_dir = Path(config.MARKDOWN_DIR)
-    md_files = sorted(md_dir.glob("*.md"))
+    md_files = sorted(Path(config.MARKDOWN_DIR).glob("*.md"))
     if not md_files:
-        logger.error("No markdown files in %s — nothing to ingest.", md_dir)
+        logger.error("No markdown files in %s: nothing to ingest.", config.MARKDOWN_DIR)
         return 1
-    logger.info("Found %s source document(s) in %s", len(md_files), md_dir)
-
-    chunker = DocumentChunker()
-    parents, children = chunker.create_chunks(str(md_dir))
-    logger.info("Produced %s parent chunks and %s child chunks", len(parents), len(children))
+    logger.info("Found %s source document(s) in %s", len(md_files), config.MARKDOWN_DIR)
 
     if args.dry_run:
-        by_doc = {}
-        for pid, _ in parents:
-            by_doc[pid.rsplit("_parent_", 1)[0]] = by_doc.get(pid.rsplit("_parent_", 1)[0], 0) + 1
-        for doc, count in sorted(by_doc.items()):
-            logger.info("  %-24s %4d parents", doc, count)
-        logger.info("Dry run — nothing written.")
-        return 0
+        return dry_run(md_files)
 
-    parent_store = ParentStoreManager()
-    vector_db = VectorDbManager()
+    # Imported here so --dry-run never loads the embedding model.
+    from core.knowledge_base import KnowledgeBase
+    from db.parent_store_manager import ParentStoreManager
+    from db.vector_db_manager import VectorDbManager
 
+    kb = KnowledgeBase(VectorDbManager(), ParentStoreManager(), DocumentChunker())
     if args.rebuild:
-        logger.info("Rebuilding from scratch")
-        parent_store.clear_store()
-        vector_db.delete_collection(config.CHILD_COLLECTION)
+        logger.info("Rebuilding the index from scratch")
 
-    vector_db.create_collection(config.CHILD_COLLECTION)
-    collection = vector_db.get_collection(config.CHILD_COLLECTION)
-
-    parent_store.save_many(parents)
-    logger.info("Wrote %s parent chunks to %s", len(parents), config.PARENT_STORE_PATH)
-
-    # Embeddings go through a rate-limited API, so batch and report progress.
     started = time.time()
-    for i in range(0, len(children), args.batch_size):
-        batch = children[i : i + args.batch_size]
-        collection.add_documents(batch)
-        done = min(i + args.batch_size, len(children))
-        logger.info("Embedded %s/%s child chunks (%.0fs elapsed)", done, len(children), time.time() - started)
-
-    logger.info(
-        "Done in %.0fs. Collection '%s' now holds %s vectors.",
-        time.time() - started,
-        config.CHILD_COLLECTION,
-        vector_db.count(config.CHILD_COLLECTION),
+    report = kb.index(
+        rebuild=args.rebuild,
+        progress=lambda frac, msg: logger.info("[%3.0f%%] %s (%.0fs)", frac * 100, msg, time.time() - started),
     )
-    return 0
+
+    stats = kb.stats()
+    logger.info(
+        "Done in %.0fs. Indexed %s, skipped %s (already indexed), failed %s. "
+        "Collection '%s' holds %s vectors; parent store holds %s sections.",
+        time.time() - started,
+        len(report.indexed),
+        len(report.skipped),
+        len(report.failed),
+        config.CHILD_COLLECTION,
+        stats["vectors"],
+        stats["parents"],
+    )
+    for name, error in report.failed.items():
+        logger.error("  %s: %s", name, error)
+    return 1 if report.failed else 0
 
 
 if __name__ == "__main__":

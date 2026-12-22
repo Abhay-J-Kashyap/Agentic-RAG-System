@@ -11,6 +11,7 @@ import config
 # input: validate before they ever touch the filesystem.
 _PARENT_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,120}_parent_\d+$")
 _SORT_KEY_RE = re.compile(r"_parent_(\d+)$")
+_DOC_STEM_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,120}$")
 
 
 class InvalidParentIdError(ValueError):
@@ -102,6 +103,18 @@ class ParentStoreManager:
             except (InvalidParentIdError, FileNotFoundError, KeyError):
                 continue
         return results
+
+    def delete_document(self, doc_stem: str) -> int:
+        """Remove every parent of one document; returns how many were removed."""
+        if not isinstance(doc_stem, str) or not _DOC_STEM_RE.match(doc_stem):
+            raise InvalidParentIdError(f"'{doc_stem}' is not a valid document name")
+        own = re.compile(rf"^{re.escape(doc_stem)}_parent_\d+\.json$")
+        removed = 0
+        for path in self._store_path.glob(f"{doc_stem}_parent_*.json"):
+            if own.match(path.name):
+                path.unlink()
+                removed += 1
+        return removed
 
     def clear_store(self) -> None:
         if self._store_path.exists():

@@ -6,6 +6,7 @@ from typing import Annotated, List, Optional
 
 import config
 from db.parent_store_manager import InvalidParentIdError, ParentStoreManager
+from document_chunker import source_name
 from langchain_core.tools import tool
 from langgraph.prebuilt import InjectedState
 from qdrant_client.http import models as qmodels
@@ -20,7 +21,8 @@ class ToolFactory:
     def __init__(self, collection, parent_store: ParentStoreManager = None, statutes=None):
         self.collection = collection
         self.parent_store_manager = parent_store or ParentStoreManager()
-        self.statutes = sorted(statutes) if statutes else self._discover_statutes()
+        # `is not None`: an empty knowledge base is a real answer, not "unknown".
+        self.statutes = sorted(statutes) if statutes is not None else self._discover_statutes()
 
     @staticmethod
     def _discover_statutes() -> List[str]:
@@ -51,11 +53,10 @@ class ToolFactory:
         return valid, unknown
 
     def _build_filter(self, statutes: List[str]):
-        # `source` metadata is written by DocumentChunker as "<stem>.pdf".
         return qmodels.Filter(
             must=[qmodels.FieldCondition(
                 key="metadata.source",
-                match=qmodels.MatchAny(any=[f"{s}.pdf" for s in statutes]),
+                match=qmodels.MatchAny(any=[source_name(s) for s in statutes]),
             )]
         )
 
