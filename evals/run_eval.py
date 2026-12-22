@@ -123,13 +123,18 @@ def _write_results(mode, payload):
 
 
 # --- Mode: retrieval ---------------------------------------------------------
-def eval_retrieval(rows, k, overlap_threshold):
+def eval_retrieval(rows, k, overlap_threshold, search=None):
+    """Recall@k through CorpusSearch, the same path the agent's search tool
+    uses (score threshold included). Pass `search` to substitute a corpus."""
     import config
-    from db.vector_db_manager import VectorDbManager
 
-    vector_db = VectorDbManager()
-    vector_db.assert_mode_matches(config.CHILD_COLLECTION)
-    collection = vector_db.get_collection(config.CHILD_COLLECTION)
+    if search is None:
+        from db.vector_db_manager import VectorDbManager
+        from rag_agent.search import CorpusSearch
+
+        vector_db = VectorDbManager()
+        vector_db.assert_mode_matches(config.CHILD_COLLECTION)
+        search = CorpusSearch(vector_db.get_collection(config.CHILD_COLLECTION))
 
     hits, ranks, per_row = 0, [], []
     exact_total = exact_hits = 0
@@ -139,7 +144,7 @@ def eval_retrieval(rows, k, overlap_threshold):
         if not gold_tokens:
             continue
 
-        docs = collection.similarity_search(row["question"], k=k)
+        docs = search.search(row["question"], limit=k).hits
 
         rank = None
         for idx, doc in enumerate(docs):
@@ -204,6 +209,7 @@ def eval_retrieval(rows, k, overlap_threshold):
         "k": k,
         "overlap_threshold": overlap_threshold,
         "retrieval_mode": config.RETRIEVAL_MODE,
+        "score_threshold": config.active_score_threshold(),
         f"recall_at_{k}": round(observed, 4),
         "mean_rank_when_found": round(statistics.mean(ranks), 2) if ranks else None,
         "mrr": round(sum(1 / r for r in ranks) / total, 4) if total else 0.0,

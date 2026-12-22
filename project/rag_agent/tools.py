@@ -1,16 +1,15 @@
 import glob
 import logging
 import os
-import re
 from typing import Annotated, List, Optional
 
 import config
 from db.parent_store_manager import InvalidParentIdError, ParentStoreManager
-from document_chunker import source_name
-from rag_agent.ledger import ResearchLedger, fetch_artifact, search_artifact
 from langchain_core.tools import tool
 from langgraph.prebuilt import InjectedState
-from qdrant_client.http import models as qmodels
+from rag_agent.ledger import ResearchLedger, fetch_artifact, search_artifact
+from rag_agent.search import CorpusSearch
+
 logger = logging.getLogger(__name__)
 
 MAX_SEARCH_LIMIT = 10
@@ -24,6 +23,7 @@ class ToolFactory:
         self.parent_store_manager = parent_store or ParentStoreManager()
         # `is not None`: an empty knowledge base is a real answer, not "unknown".
         self.statutes = sorted(statutes) if statutes is not None else self._discover_statutes()
+        self._search = CorpusSearch(collection, self.statutes)
 
     @staticmethod
     def _discover_statutes() -> List[str]:
@@ -36,31 +36,6 @@ class ToolFactory:
         except Exception:  # pragma: no cover - unreadable dir
             return []
 
-    def _normalise_statutes(self, statutes) -> (List[str], List[str]):
-        """Return (valid, unknown). Case-insensitive, tolerates a '.pdf'/'.md' suffix."""
-        if not statutes:
-            return [], []
-        if isinstance(statutes, str):
-            statutes = [statutes]
-
-        known = {s.lower(): s for s in self.statutes}
-        valid, unknown = [], []
-        for raw in statutes:
-            key = re.sub(r"\.(pdf|md)$", "", str(raw).strip(), flags=re.I).lower()
-            if key in known:
-                valid.append(known[key])
-            else:
-                unknown.append(str(raw))
-        return valid, unknown
-
-    def _build_filter(self, statutes: List[str]):
-        return qmodels.Filter(
-            must=[qmodels.FieldCondition(
-                key="metadata.source",
-                match=qmodels.MatchAny(any=[source_name(s) for s in statutes]),
-            )]
-        )
-
     def _format_hits(self, docs) -> str:
         return "\n\n".join(
             f"Parent ID: {doc.metadata.get('parent_id', '')}\n"
@@ -69,54 +44,21 @@ class ToolFactory:
             for doc in docs
         )
 
-    def _run_search(self, query: str, limit: int, qfilter=None):
-        kwargs = {"k": limit}
-        if qfilter is not None:
-            kwargs["filter"] = qfilter
-        scored = self.collection.similarity_search_with_relevance_scores(query, **kwargs)
-        return [doc for doc, score in scored if score >= config.active_score_threshold()]
-
     def _search_child_chunks(
         self, query: str, limit: int = 5, statutes: Optional[List[str]] = None):
         """Returns (text for the model, artifact for the research ledger)."""
         limit = max(1, min(int(limit or 5), MAX_SEARCH_LIMIT))
-
-        selected, unknown = self._normalise_statutes(statutes)
-        notes = []
-        if unknown:
-            notes.append(
-                f"IGNORED_UNKNOWN_STATUTES: {', '.join(unknown)} "
-                f"(available: {', '.join(self.statutes)})"
-            )
-
         try:
-            qfilter = self._build_filter(selected) if selected else None
-            results = self._run_search(query, limit, qfilter)
-
-            # A narrowed search that finds nothing must not dead-end the agent:
-            # the scope may simply have been guessed wrong. Widen automatically
-            # and say so, so the model can see what happened.
-            if not results and selected:
-                logger.info(
-                    "Scoped search (%s) empty — retrying across the full corpus.",
-                    ", ".join(selected),
-                )
-                results = self._run_search(query, limit, None)
-                if results:
-                    notes.append(
-                        f"NOTE: nothing matched in {', '.join(selected)}; "
-                        "these results come from the full corpus instead."
-                    )
-
-            if not results:
-                return "\n".join(notes + ["NO_RELEVANT_CHUNKS"]), search_artifact(query, [])
-
-            text = "\n".join(notes + [self._format_hits(results)])
-            offered = [doc.metadata.get("parent_id") for doc in results if doc.metadata.get("parent_id")]
-            return text, search_artifact(query, offered)
+            result = self._search.search(query, limit, statutes)
         except Exception as exc:
             logger.exception("Child chunk search failed")
             return f"RETRIEVAL_ERROR: {exc}", search_artifact(query, [])
+
+        if not result.hits:
+            return "\n".join(result.notes + ["NO_RELEVANT_CHUNKS"]), search_artifact(query, [])
+        text = "\n".join(result.notes + [self._format_hits(result.hits)])
+        offered = [d.metadata.get("parent_id") for d in result.hits if d.metadata.get("parent_id")]
+        return text, search_artifact(query, offered)
 
     def _retrieve_parent_chunks(self, parent_id: str, state: Annotated[dict, InjectedState]):
         """Retrieve the full parent section for a parent ID returned by search.
