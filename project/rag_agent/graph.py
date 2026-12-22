@@ -1,7 +1,6 @@
 import logging
 from functools import partial
 
-from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.prebuilt import ToolNode
@@ -27,27 +26,13 @@ from .nodes import (
 
 logger = logging.getLogger(__name__)
 
-CITATION_SYSTEM_MESSAGE = """You are an expert Indian legal research assistant.
-Answer the user's question using ONLY the provided retrieved context.
-
-CRITICAL CITATION RULES:
-1. Cite the source for every claim you make.
-2. Use ONLY the file names given in the context metadata (e.g. 'ipc.pdf', 'cpc.pdf').
-3. Never generate, invent or guess web URLs, hyperlinks or external sources.
-4. If the answer is not contained in the context, say
-   "I cannot answer this based on the provided documents."
-5. This is research assistance, not legal advice.
-"""
-
 
 def create_agent_graph(llm, tools_list, checkpointer=None):
-    prompt = ChatPromptTemplate.from_messages(
-        [
-            ("system", CITATION_SYSTEM_MESSAGE),
-            MessagesPlaceholder(variable_name="messages"),
-        ]
-    )
-    llm_with_tools = prompt | llm.bind_tools(tools_list)
+    # The orchestrator supplies its own single system prompt (research rules
+    # plus citation rules, see prompts.get_orchestrator_prompt). A second one
+    # used to be prepended here; models then saw two system messages, the
+    # second not first, which some providers reject and others weigh oddly.
+    llm_with_tools = llm.bind_tools(tools_list)
 
     # --- Per-question research subgraph ---
     agent_builder = StateGraph(AgentState)
