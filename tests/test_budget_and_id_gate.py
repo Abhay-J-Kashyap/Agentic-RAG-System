@@ -28,38 +28,45 @@ def _calls(n):
 
 
 # --- 2: the budget must bind before dispatch --------------------------------
+class _Model:
+    """Stands in for the tool-bound model: always asks for `n` tool calls."""
+
+    def __init__(self, n):
+        self.n = n
+
+    def invoke(self, messages):
+        return AIMessage(content="", tool_calls=_calls(self.n))
+
+
+def _orchestrate(n_requested, spent):
+    return nodes.orchestrator(
+        {"question": "q", "messages": [AIMessage(content="earlier")], "tool_call_count": spent},
+        llm_with_tools=_Model(n_requested),
+    )
+
+
 def test_parallel_batches_cannot_exceed_the_cap():
-    total, spent = 0, 0
+    spent = 0
     for _ in range(4):
-        msg = AIMessage(content="", tool_calls=_calls(8))
-        _, executed, _ = nodes._enforce_tool_budget(msg, {"tool_call_count": spent})
-        spent += executed
-        total += executed
-    assert total <= config.MAX_TOOL_CALLS
+        spent += _orchestrate(8, spent)["tool_call_count"]
+    assert spent <= config.MAX_TOOL_CALLS
 
 
 def test_batch_is_trimmed_not_dropped_entirely():
-    msg = AIMessage(content="", tool_calls=_calls(5))
-    trimmed, executed, exhausted = nodes._enforce_tool_budget(
-        msg, {"tool_call_count": config.MAX_TOOL_CALLS - 2}
-    )
-    assert executed == 2
-    assert len(trimmed.tool_calls) == 2
-    assert exhausted is False
+    out = _orchestrate(5, config.MAX_TOOL_CALLS - 2)
+    assert out["tool_call_count"] == 2
+    assert len(out["messages"][-1].tool_calls) == 2
+    assert out["tool_budget_exhausted"] is False
 
 
 def test_trimming_to_zero_flags_exhaustion():
-    msg = AIMessage(content="", tool_calls=_calls(3))
-    _, executed, exhausted = nodes._enforce_tool_budget(
-        msg, {"tool_call_count": config.MAX_TOOL_CALLS}
-    )
-    assert executed == 0 and exhausted is True
+    out = _orchestrate(3, config.MAX_TOOL_CALLS)
+    assert out["tool_call_count"] == 0 and out["tool_budget_exhausted"] is True
 
 
 def test_batch_within_budget_is_untouched():
-    msg = AIMessage(content="", tool_calls=_calls(3))
-    same, executed, exhausted = nodes._enforce_tool_budget(msg, {"tool_call_count": 0})
-    assert same is msg and executed == 3 and exhausted is False
+    out = _orchestrate(3, 0)
+    assert out["tool_call_count"] == 3 and len(out["messages"][-1].tool_calls) == 3
 
 
 def test_exhaustion_flag_routes_to_fallback():
@@ -88,8 +95,7 @@ def _spent(**over):
 def test_budget_exhausted_answer_is_released_not_looped():
     out = nodes.integrity_check(_spent())
     assert "messages" not in out, "retry feedback with no budget to act on it would loop"
-    merged = {**_spent(), **out}
-    assert route_after_integrity_check(merged) == "collect_answer"
+    assert route_after_integrity_check({**_spent(), **out}) == "collect_answer"
 
 
 def test_but_the_failure_is_still_recorded():
@@ -103,20 +109,7 @@ def test_gate_still_enforces_when_budget_remains():
     state = _spent(tool_call_count=1, iteration_count=1)
     out = nodes.integrity_check(state)
     assert "messages" in out
-    merged = {**state, "messages": out["messages"]}
-    assert route_after_integrity_check(merged) == "orchestrator"
-
-
-@pytest.mark.parametrize(
-    "state,expected",
-    [
-        ({"iteration_count": 0, "tool_call_count": 0}, False),
-        ({"tool_call_count": config.MAX_TOOL_CALLS}, True),
-        ({"iteration_count": config.MAX_ITERATIONS}, True),
-    ],
-)
-def test_budget_exhausted_predicate(state, expected):
-    assert nodes._budget_exhausted(state) is expected
+    assert route_after_integrity_check({**state, **out}) == "orchestrator"
 
 
 # --- 3: parent IDs may not be guessed ---------------------------------------

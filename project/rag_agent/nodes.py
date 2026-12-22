@@ -1,5 +1,5 @@
 import logging
-from typing import List, Literal
+from typing import Literal
 
 import config
 from langchain_core.messages import (
@@ -12,9 +12,9 @@ from langchain_core.messages import (
 from langgraph.types import Command
 from utils import estimate_context_tokens
 
-from . import guardrail
 from .graph_state import AgentState, State
 from .ledger import ResearchLedger
+from .review import RETRY_COUNTERS, review, unique_tool_contents
 from .prompts import (
     get_aggregation_prompt,
     get_context_compression_prompt,
@@ -27,10 +27,6 @@ from .schemas import QueryAnalysis
 
 logger = logging.getLogger(__name__)
 
-GUARDRAIL_MARKER = "SYSTEM GUARDRAIL TRIGGERED"
-PARENT_GATE_MARKER = "SYSTEM RETRIEVAL GATE TRIGGERED"
-# Any of these appended as a HumanMessage sends the draft back for a rewrite.
-RETRY_MARKERS = (GUARDRAIL_MARKER, PARENT_GATE_MARKER)
 
 
 # --- Top-level nodes ---------------------------------------------------------
@@ -171,7 +167,7 @@ def orchestrator(state: AgentState, llm_with_tools):
 
 
 def fallback_response(state: AgentState, llm):
-    unique_contents = _unique_tool_contents(state["messages"])
+    unique_contents = unique_tool_contents(state["messages"])
     context_summary = state.get("context_summary", "").strip()
 
     context_parts = []
@@ -267,7 +263,7 @@ def compress_context(state: AgentState, llm):
     # are dropped — checking a summary against a summary would hide exactly the
     # omissions the guardrail exists to catch.
     preserved = state.get("raw_evidence", []) or []
-    preserved = list(preserved) + _unique_tool_contents(messages)
+    preserved = list(preserved) + unique_tool_contents(messages)
 
     return {
         "context_summary": new_summary,
@@ -277,71 +273,19 @@ def compress_context(state: AgentState, llm):
 
 
 def integrity_check(state: AgentState):
-    """Verify the draft answer is grounded in what was actually retrieved.
+    """Review the draft (rag_agent/review.py) and record the decision.
 
-    Premises are the raw tool outputs still in the message list, plus any raw
-    evidence preserved across a compression step. The compressed summary is
-    only a last resort — it is lossy, and comparing a summary against a summary
-    defeats the purpose of the check.
+    The router reads `review_action`; retry feedback goes to the model as a
+    HumanMessage, and the retrying gate's counter is bumped.
     """
-    if not config.GUARDRAIL_ENABLED:
-        return {}
-
-    last_message = state["messages"][-1]
-    draft = getattr(last_message, "content", "") or ""
-    if not isinstance(last_message, AIMessage) or not draft.strip():
-        return {}
-
-    # --- Gate 1: was this answered from parent sections, or from fragments? --
-    # Cheaper than the NLI pass and a structural precondition, so it runs
-    # first: there is no point scoring the groundedness of an answer we
-    # already know is under-sourced.
-    gate = _parent_retrieval_gate(state)
-    if gate is not None:
-        return gate
-
-    # --- Gate 2: is the draft grounded in the retrieved text? ----------------
-    retries = state.get("guardrail_retries", 0)
-    report_only = retries >= config.MAX_GUARDRAIL_RETRIES or _budget_exhausted(state)
-
-    premises: List[str] = list(state.get("raw_evidence", []) or [])
-    premises.extend(_unique_tool_contents(state["messages"]))
-    if not premises:
-        summary = state.get("context_summary", "").strip()
-        if summary:
-            premises = [summary]
-
-    try:
-        verdict = guardrail.evaluate(premises, draft)
-    except Exception as exc:  # model download failure, OOM, etc.
-        logger.warning("Guardrail could not run (%s) — passing draft through.", exc)
-        return {"guardrail_report": {"passed": None, "reason": f"guardrail error: {exc}"}}
-
-    if verdict.passed:
-        logger.info("Guardrail PASS — %s", verdict.reason)
-        return {"guardrail_report": verdict.as_dict()}
-
-    if report_only:
-        # Still scored and reported, but no retry: either the retry budget or
-        # the research budget is gone, so feedback cannot be acted on.
-        logger.warning("Guardrail FAIL (report-only) — %s", verdict.reason)
-        return {"guardrail_report": verdict.as_dict()}
-
-    logger.warning("Guardrail FAIL — %s (retry %s)", verdict.reason, retries + 1)
-    feedback = (
-        f"{GUARDRAIL_MARKER}: your draft answer was checked against the retrieved "
-        f"source text and rejected — {verdict.reason}.\n\n"
-        "Rewrite the answer so that every statement is directly supported by the "
-        "retrieved passages. Preserve all obligations, conditions, time limits, "
-        "provisos and penalties verbatim. Do not add anything the sources do not "
-        "state. If the sources genuinely do not answer the question, say so "
-        "explicitly instead of inferring."
-    )
-    return {
-        "messages": [HumanMessage(content=feedback)],
-        "guardrail_retries": 1,
-        "guardrail_report": verdict.as_dict(),
-    }
+    decision = review(state)
+    update = {"review_action": "retry" if decision.retry else "release"}
+    if decision.report is not None:
+        update["guardrail_report"] = decision.report
+    if decision.retry:
+        update["messages"] = [HumanMessage(content=decision.feedback)]
+        update[RETRY_COUNTERS[decision.gate]] = 1
+    return update
 
 
 def collect_answer(state: AgentState):
@@ -392,91 +336,3 @@ def aggregate_answers(state: State, llm):
             "answer": synthesis_response.content,
         },
     }
-
-
-# --- Helpers -----------------------------------------------------------------
-def _budget_exhausted(state: AgentState) -> bool:
-    """True once the agent can no longer act on rejection feedback.
-
-    When this holds, both gates run in report-only mode: they still record a
-    verdict (useful for the API response and evals) but never emit retry
-    feedback, because there is no budget left to satisfy it. Without this,
-    routing fallback_response through integrity_check would loop.
-    """
-    return (
-        state.get("iteration_count", 0) >= config.MAX_ITERATIONS
-        or state.get("tool_call_count", 0) >= config.MAX_TOOL_CALLS
-    )
-
-def _parent_retrieval_gate(state: AgentState):
-    """Reject a draft written from child chunks alone.
-
-    Returns a state update to send the answer back for more retrieval, or None
-    to let it proceed.
-
-    Fires only when search results actually offered parent IDs. If every search
-    came back empty there is nothing to retrieve, and a legitimate "I cannot
-    answer this based on the provided documents" must not be blocked — gating
-    that case would loop until the retry cap and then emit a worse answer.
-    """
-    if not config.REQUIRE_PARENT_RETRIEVAL:
-        return None
-
-    ledger = ResearchLedger.from_state(state)
-    offered = ledger.offered
-    if not offered:
-        return None  # nothing was found; abstention is a valid answer
-    if ledger.retrieved:
-        return None  # at least one full section was pulled successfully
-
-    retries = state.get("parent_gate_retries", 0)
-    if retries >= config.MAX_PARENT_GATE_RETRIES or _budget_exhausted(state):
-        reason = (
-            "budget exhausted; answer built from child chunks only"
-            if _budget_exhausted(state)
-            else "parent gate exhausted; answer built from child chunks only"
-        )
-        logger.warning(
-            "Parent-retrieval gate releasing unverified (%s). "
-            "Offered but never retrieved: %s",
-            reason,
-            ", ".join(sorted(offered)[:5]),
-        )
-        return {
-            "guardrail_report": {
-                "passed": False,
-                "reason": reason,
-                "offered_parent_ids": sorted(offered)[:10],
-            }
-        }
-
-    shortlist = sorted(offered)[:8]
-    logger.warning(
-        "Parent-retrieval gate FAIL (attempt %s) — %s parent(s) offered, none retrieved.",
-        retries + 1,
-        len(offered),
-    )
-    feedback = (
-        f"{PARENT_GATE_MARKER}: you drafted an answer from search excerpts only. "
-        "Those excerpts are ~500-character windows cut out of the middle of a "
-        "section; a proviso, exception or time limit sitting just outside the "
-        "window will be missing, and an answer built on them can be confidently "
-        "wrong.\n\n"
-        "Before answering, call 'retrieve_parent_chunks' on the most relevant "
-        "IDs below, ONE AT A TIME, and read the full sections:\n"
-        + "\n".join(f"- {pid}" for pid in shortlist)
-        + "\n\nThen rewrite the answer from the full section text. If the full "
-        "sections turn out not to answer the question, say so explicitly."
-    )
-    return {"messages": [HumanMessage(content=feedback)], "parent_gate_retries": 1}
-
-
-def _unique_tool_contents(messages) -> List[str]:
-    seen, out = set(), []
-    for m in messages:
-        if isinstance(m, ToolMessage):
-            content = str(m.content)
-            if content and content not in seen:
-                out.append(content)
-                seen.add(content)
-    return out

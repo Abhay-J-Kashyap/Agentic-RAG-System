@@ -56,6 +56,8 @@ class AgentState(MessagesState):
     guardrail_retries: Annotated[int, operator.add] = 0
     parent_gate_retries: Annotated[int, operator.add] = 0
     guardrail_report: dict = {}
+    # "retry" or "release": set by integrity_check, read by the router.
+    review_action: str = ""
     # Set when a tool batch had to be trimmed to nothing: the model still wants
     # tools but the budget is spent, so routing goes straight to the fallback.
     tool_budget_exhausted: bool = False
