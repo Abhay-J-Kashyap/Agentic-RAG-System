@@ -16,10 +16,11 @@ extension points where those features *would* go.
 |---|---|
 | `config.py` | Every tunable value. Nothing configurable lives elsewhere. |
 | `core/llm_factory.py` | Builds every chat and embedding model. The only place a provider is instantiated. |
-| `app.py` | Gradio entry point. Loads `.env`, builds `RAGSystem`, launches. |
+| `app.py` | Gradio entry point. Builds `RAGSystem`, launches. (`config.py` loads `.env`.) |
 | `api.py` | FastAPI entry point. One conversation thread per `session_id`. |
-| `core/rag_system.py` | Composition root — models, stores, compiled graph. |
-| `core/chat_interface.py` | Turns the LangGraph event stream into a Markdown transcript. |
+| `core/rag_system.py` | Composition root, and the one way to run a turn: `ask()` (one result) and `stream()` (typed events). |
+| `core/turn_stream.py` | Maps LangGraph's stream to typed turn events; the only module that knows node names. |
+| `core/chat_interface.py` | Renders turn events as a Markdown transcript; knows nothing about the graph. |
 | `core/knowledge_base.py` | The one way documents get in or out: ingest, upload, clear. Re-indexing replaces, never duplicates. |
 | `db/vector_db_manager.py` | Qdrant client + Google embeddings. |
 | `db/parent_store_manager.py` | Flat-file parent store with ID validation. |
@@ -27,7 +28,10 @@ extension points where those features *would* go.
 | `rag_agent/graph.py` | Graph wiring only — no business logic. |
 | `rag_agent/nodes.py` | Node implementations. |
 | `rag_agent/edges.py` | Routing predicates. |
+| `rag_agent/ledger.py` | Research ledger: searches run, parents offered, parents retrieved (from tool artifacts). |
+| `rag_agent/review.py` | Draft review: parent-retrieval gate and grounding guardrail, one `Decision`. |
 | `rag_agent/guardrail.py` | NLI grounding check, independently testable. |
+| `rag_agent/search.py` | `CorpusSearch`: score threshold, statute scoping, widening. Shared with the retrieval eval. |
 | `rag_agent/tools.py` | The two tools exposed to the LLM. |
 
 ---
@@ -105,8 +109,9 @@ def create_tools(self):
 
 Two things to update alongside it:
 
-1. `should_compress_context` in `nodes.py` reads tool-call args to build the
-   do-not-repeat ledger. A retrieval tool absent from that block will be
+1. The do-not-repeat ledger (`rag_agent/ledger.py`) is fed by tool
+   artifacts. A retrieval tool should use `response_format="content_and_artifact"`
+   and `ResearchLedger.record()` should read its artifact; otherwise it will be
    re-invoked with identical arguments after compression.
 2. `get_orchestrator_prompt()` in `prompts.py` describes the workflow. The model
    follows that description far more reliably than it infers usage from the

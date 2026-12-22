@@ -252,8 +252,9 @@ project/
   utils.py                Token estimation, PDF→markdown, logging setup
   core/
     llm_factory.py        Builds every chat/embedding model from config
-    rag_system.py         Wires models, stores and the graph together
-    chat_interface.py     Streams graph events into a Markdown transcript
+    rag_system.py         Wires everything; runs turns: ask() / stream()
+    turn_stream.py        Typed turn events mapped from the graph stream
+    chat_interface.py     Renders turn events as a Markdown transcript
     knowledge_base.py     Ingest / upload / clear; idempotent re-indexing
     observability.py      Optional Langfuse tracing
   db/
@@ -264,7 +265,10 @@ project/
     graph_state.py        State schemas and reducers
     nodes.py              Node implementations
     edges.py              Routing functions
+    ledger.py             What was searched, offered and retrieved
+    review.py             Draft review: parent-retrieval gate + grounding
     guardrail.py          NLI grounding check
+    search.py             CorpusSearch: threshold, statute scoping, widening
     tools.py              search_child_chunks / retrieve_parent_chunks
     prompts.py            System prompts (all six are used)
   ui/
