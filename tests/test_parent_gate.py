@@ -10,19 +10,9 @@ import importlib
 
 import config
 import pytest
-from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
+from langchain_core.messages import AIMessage, HumanMessage
 from rag_agent import nodes
 from rag_agent.edges import route_after_integrity_check
-
-SEARCH_RESULT = (
-    "Parent ID: ida_parent_15\n"
-    "File Name: ida.pdf\n"
-    "Content: [Omitted by the Indian Divorce (Amendment) Act, 2001]\n\n"
-    "Parent ID: ida_parent_16\n"
-    "File Name: ida.pdf\n"
-    "Content: Every decree for a dissolution of marriage shall in the first instance"
-)
-
 
 @pytest.fixture(autouse=True)
 def _restore_config():
@@ -39,7 +29,7 @@ def gate(**state):
 def test_fragments_only_answer_is_rejected():
     out = gate(
         offered_parent_ids={"ida_parent_15", "ida_parent_16"},
-        retrieval_keys={"search::decree absolute dissolution"},
+        searches_run={"decree absolute dissolution"},
     )
     assert out is not None
     assert out["parent_gate_retries"] == 1
@@ -53,7 +43,7 @@ def test_fragments_only_answer_is_rejected():
 def test_one_parent_retrieved_is_enough_to_pass():
     assert gate(
         offered_parent_ids={"ida_parent_15", "ida_parent_16"},
-        retrieval_keys={"search::x", "parent::ida_parent_16"},
+        searches_run={"x"}, parents_retrieved={"ida_parent_16"},
     ) is None
 
 
@@ -61,7 +51,7 @@ def test_one_parent_retrieved_is_enough_to_pass():
 def test_no_search_hits_allows_abstention():
     """Nothing was offered, so nothing can be retrieved. Blocking here would
     loop to the cap and suppress a correct 'I cannot answer this'."""
-    assert gate(offered_parent_ids=set(), retrieval_keys={"search::obscure query"}) is None
+    assert gate(offered_parent_ids=set(), searches_run={"obscure query"}) is None
 
 
 def test_empty_state_passes():
@@ -72,7 +62,7 @@ def test_empty_state_passes():
 def test_gate_gives_up_after_cap_and_reports_why():
     out = gate(
         offered_parent_ids={"ida_parent_16"},
-        retrieval_keys={"search::x"},
+        searches_run={"x"},
         parent_gate_retries=config.MAX_PARENT_GATE_RETRIES,
     )
     assert out is not None
@@ -86,35 +76,8 @@ def test_gate_can_be_disabled(monkeypatch):
     monkeypatch.setattr(config, "REQUIRE_PARENT_RETRIEVAL", False)
     importlib.reload(nodes)
     assert nodes._parent_retrieval_gate(
-        {"offered_parent_ids": {"ida_parent_16"}, "retrieval_keys": set()}
+        {"offered_parent_ids": {"ida_parent_16"}, "parents_retrieved": set()}
     ) is None
-
-
-# --- Offered-ID extraction ---------------------------------------------------
-def test_offered_ids_parsed_from_search_output():
-    found = set(nodes._OFFERED_PARENT_RE.findall(SEARCH_RESULT))
-    assert found == {"ida_parent_15", "ida_parent_16"}
-
-
-def test_error_strings_yield_no_offered_ids():
-    for text in ("NO_RELEVANT_CHUNKS", "RETRIEVAL_ERROR: boom", ""):
-        assert nodes._OFFERED_PARENT_RE.findall(text) == []
-
-
-def test_tracking_node_records_offered_ids():
-    messages = [
-        HumanMessage(content="q"),
-        AIMessage(
-            content="",
-            tool_calls=[
-                {"name": "search_child_chunks", "args": {"query": "theft"}, "id": "1"}
-            ],
-        ),
-        ToolMessage(content=SEARCH_RESULT, tool_call_id="1"),
-    ]
-    cmd = nodes.should_compress_context({"messages": messages, "retrieval_keys": set()})
-    assert cmd.update["offered_parent_ids"] == {"ida_parent_15", "ida_parent_16"}
-    assert "search::theft" in cmd.update["retrieval_keys"]
 
 
 # --- Routing -----------------------------------------------------------------
@@ -151,7 +114,7 @@ def test_parent_gate_runs_before_the_nli_model_loads(monkeypatch):
         {
             "messages": [AIMessage(content="The decree is immediately absolute.")],
             "offered_parent_ids": {"ida_parent_16"},
-            "retrieval_keys": {"search::x"},
+            "searches_run": {"x"},
         }
     )
     assert nodes.PARENT_GATE_MARKER in out["messages"][0].content

@@ -77,7 +77,7 @@ def _spent(**over):
     base = {
         "messages": [AIMessage(content="Section 24 is wrongful loss.")],
         "offered_parent_ids": {"ipc_parent_23"},
-        "retrieval_keys": {"search::definitions"},
+        "searches_run": {"definitions"},
         "tool_call_count": config.MAX_TOOL_CALLS,
         "iteration_count": config.MAX_ITERATIONS,
     }

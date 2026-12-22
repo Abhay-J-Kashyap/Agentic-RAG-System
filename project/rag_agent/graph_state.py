@@ -42,12 +42,11 @@ class AgentState(MessagesState):
     # Raw tool output carried across a compression step, so the guardrail can
     # still check the draft against source text rather than a lossy summary.
     raw_evidence: List[str] = []
-    retrieval_keys: Annotated[Set[str], set_union] = set()
-    # Parent IDs that search results actually offered. Tracked separately from
-    # retrieval_keys so the gate can distinguish "no parents retrieved because
-    # none were found" (legitimate) from "no parents retrieved because the
-    # agent skipped the step" (the failure this gate exists to catch).
+    # The research ledger (rag_agent/ledger.py owns these three keys): queries
+    # searched, parent IDs search offered, and parents fetched successfully.
+    searches_run: Annotated[Set[str], set_union] = set()
     offered_parent_ids: Annotated[Set[str], set_union] = set()
+    parents_retrieved: Annotated[Set[str], set_union] = set()
     final_answer: str = ""
     agent_answers: List[dict] = []
     tool_call_count: Annotated[int, operator.add] = 0

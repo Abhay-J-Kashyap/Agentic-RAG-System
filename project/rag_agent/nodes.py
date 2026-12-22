@@ -1,6 +1,5 @@
 import logging
-import re
-from typing import List, Literal, Set
+from typing import List, Literal
 
 import config
 from langchain_core.messages import (
@@ -15,6 +14,7 @@ from utils import estimate_context_tokens
 
 from . import guardrail
 from .graph_state import AgentState, State
+from .ledger import ResearchLedger
 from .prompts import (
     get_aggregation_prompt,
     get_context_compression_prompt,
@@ -31,10 +31,6 @@ GUARDRAIL_MARKER = "SYSTEM GUARDRAIL TRIGGERED"
 PARENT_GATE_MARKER = "SYSTEM RETRIEVAL GATE TRIGGERED"
 # Any of these appended as a HumanMessage sends the draft back for a rewrite.
 RETRY_MARKERS = (GUARDRAIL_MARKER, PARENT_GATE_MARKER)
-
-# search_child_chunks formats each hit as "Parent ID: <id>". This is how the
-# gate learns which parents were on offer.
-_OFFERED_PARENT_RE = re.compile(r"Parent ID:\s*(\S+)")
 
 
 # --- Top-level nodes ---------------------------------------------------------
@@ -136,43 +132,6 @@ def _enforce_tool_budget(response, state: AgentState):
     trimmed = response.model_copy(update={"tool_calls": kept})
     return trimmed, len(kept), len(kept) == 0
 
-def format_retrieval_ledger(state: AgentState) -> str:
-    """Render what this agent has already done, for injection into the prompt.
-
-    Previously this block was only appended to the compressed summary, so it
-    reached the model ONLY when the token budget was exceeded. Short
-    conversations never compress, so the model never learned what it had
-    already run and re-issued identical searches and parent fetches — observed
-    burning ~30% of the tool budget on exact duplicates.
-
-    Also lists parents that search offered but the agent has not yet fetched,
-    which doubles as a nudge toward the step it most often skips (and supplies
-    IDs that are guaranteed to pass the retrieve_parent_chunks gate).
-    """
-    keys = state.get("retrieval_keys", set()) or set()
-    searches = sorted(k[len("search::") :] for k in keys if k.startswith("search::"))
-    retrieved = {k[len("parent::") :] for k in keys if k.startswith("parent::")}
-    offered = set(state.get("offered_parent_ids", set()) or set())
-    pending = sorted(offered - retrieved)
-
-    if not (searches or retrieved or pending):
-        return ""
-
-    lines = ["[ALREADY EXECUTED — DO NOT REPEAT]"]
-    if searches:
-        lines.append("\nSearch queries already run:")
-        lines += [f"- {q}" for q in searches]
-    if retrieved:
-        lines.append("\nParent sections already retrieved:")
-        lines += [f"- {p}" for p in sorted(retrieved)]
-    if pending:
-        lines.append(
-            "\nParent IDs offered by search but NOT yet retrieved "
-            "(fetch these before answering):"
-        )
-        lines += [f"- {p}" for p in pending[:12]]
-    return "\n".join(lines)
-
 def orchestrator(state: AgentState, llm_with_tools):
     context_summary = state.get("context_summary", "").strip()
     sys_msg = SystemMessage(content=get_orchestrator_prompt())
@@ -183,8 +142,8 @@ def orchestrator(state: AgentState, llm_with_tools):
     )
 
     # Injected on EVERY turn, not just after compression — see
-    # format_retrieval_ledger for why.
-    ledger = format_retrieval_ledger(state)
+    # ResearchLedger.render for why.
+    ledger = ResearchLedger.from_state(state).render()
     ledger_injection = [HumanMessage(content=ledger)] if ledger else []
     preamble = summary_injection + ledger_injection
 
@@ -248,30 +207,9 @@ def fallback_response(state: AgentState, llm):
 def should_compress_context(state: AgentState) -> Command[Literal["compress_context", "orchestrator"]]:
     messages = state["messages"]
 
-    new_ids: Set[str] = set()
-    for msg in reversed(messages):
-        if isinstance(msg, AIMessage) and getattr(msg, "tool_calls", None):
-            for tc in msg.tool_calls:
-                if tc["name"] == "retrieve_parent_chunks":
-                    raw = tc["args"].get("parent_id") or []
-                    if isinstance(raw, str):
-                        new_ids.add(f"parent::{raw}")
-                    else:
-                        new_ids.update(f"parent::{r}" for r in raw)
-                elif tc["name"] == "search_child_chunks":
-                    query = tc["args"].get("query", "")
-                    if query:
-                        new_ids.add(f"search::{query}")
-            break
-
-    updated_ids = state.get("retrieval_keys", set()) | new_ids
-
-    # Record which parents the search results put on the table. Collected here
-    # because compress_context deletes the raw ToolMessages afterwards.
-    offered: Set[str] = set(state.get("offered_parent_ids", set()))
-    for msg in messages:
-        if isinstance(msg, ToolMessage):
-            offered.update(_OFFERED_PARENT_RE.findall(str(msg.content)))
+    # Record tool results in the research ledger here, before compress_context
+    # can delete the ToolMessages.
+    ledger_update = ResearchLedger.record(messages)
 
     tokens_messages = estimate_context_tokens(messages)
     tokens_summary = estimate_context_tokens(
@@ -283,7 +221,7 @@ def should_compress_context(state: AgentState) -> Command[Literal["compress_cont
 
     goto = "compress_context" if current_tokens > max_allowed else "orchestrator"
     return Command(
-        update={"retrieval_keys": updated_ids, "offered_parent_ids": offered},
+        update=ledger_update,
         goto=goto,
     )
 
@@ -422,11 +360,7 @@ def collect_answer(state: AgentState):
                 "question": state["question"],
                 "answer": answer,
                 "guardrail": state.get("guardrail_report", {}),
-                "parents_retrieved": sorted(
-                    key[len("parent::") :]
-                    for key in state.get("retrieval_keys", set()) or set()
-                    if key.startswith("parent::")
-                ),
+                "parents_retrieved": sorted(ResearchLedger.from_state(state).retrieved),
             }
         ],
     }
@@ -488,17 +422,12 @@ def _parent_retrieval_gate(state: AgentState):
     if not config.REQUIRE_PARENT_RETRIEVAL:
         return None
 
-    offered = state.get("offered_parent_ids", set()) or set()
+    ledger = ResearchLedger.from_state(state)
+    offered = ledger.offered
     if not offered:
         return None  # nothing was found; abstention is a valid answer
-
-    retrieved = {
-        key[len("parent::") :]
-        for key in state.get("retrieval_keys", set()) or set()
-        if key.startswith("parent::")
-    }
-    if retrieved:
-        return None  # at least one full section was pulled
+    if ledger.retrieved:
+        return None  # at least one full section was pulled successfully
 
     retries = state.get("parent_gate_retries", 0)
     if retries >= config.MAX_PARENT_GATE_RETRIES or _budget_exhausted(state):

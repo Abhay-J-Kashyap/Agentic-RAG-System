@@ -7,6 +7,7 @@ from typing import Annotated, List, Optional
 import config
 from db.parent_store_manager import InvalidParentIdError, ParentStoreManager
 from document_chunker import source_name
+from rag_agent.ledger import ResearchLedger, fetch_artifact, search_artifact
 from langchain_core.tools import tool
 from langgraph.prebuilt import InjectedState
 from qdrant_client.http import models as qmodels
@@ -76,7 +77,8 @@ class ToolFactory:
         return [doc for doc, score in scored if score >= config.active_score_threshold()]
 
     def _search_child_chunks(
-        self, query: str, limit: int = 5, statutes: Optional[List[str]] = None) -> str:
+        self, query: str, limit: int = 5, statutes: Optional[List[str]] = None):
+        """Returns (text for the model, artifact for the research ledger)."""
         limit = max(1, min(int(limit or 5), MAX_SEARCH_LIMIT))
 
         selected, unknown = self._normalise_statutes(statutes)
@@ -107,58 +109,45 @@ class ToolFactory:
                     )
 
             if not results:
-                return "\n".join(notes + ["NO_RELEVANT_CHUNKS"])
+                return "\n".join(notes + ["NO_RELEVANT_CHUNKS"]), search_artifact(query, [])
 
-            return "\n".join(notes + [self._format_hits(results)]) if notes else self._format_hits(results)
+            text = "\n".join(notes + [self._format_hits(results)])
+            offered = [doc.metadata.get("parent_id") for doc in results if doc.metadata.get("parent_id")]
+            return text, search_artifact(query, offered)
         except Exception as exc:
             logger.exception("Child chunk search failed")
-            return f"RETRIEVAL_ERROR: {exc}"
+            return f"RETRIEVAL_ERROR: {exc}", search_artifact(query, [])
 
-    def _retrieve_parent_chunks(self, parent_id: str, state: Annotated[dict, InjectedState]) -> str:
+    def _retrieve_parent_chunks(self, parent_id: str, state: Annotated[dict, InjectedState]):
         """Retrieve the full parent section for a parent ID returned by search.
 
         Args:
             parent_id: A parent chunk ID, e.g. 'ipc_parent_312'.
         """
-        # Parent IDs are predictable by construction ("<doc>_parent_<n>"), which
-        # lets a model enumerate the corpus by counting instead of searching —
-        # bypassing relevance ranking entirely and burning the tool budget. Only
-        # IDs a search actually surfaced may be fetched.
-        #
-        # `state` is injected by LangGraph and is hidden from the model's tool
-        # schema, so this cannot be argued around by the model.
-        offered = (state or {}).get("offered_parent_ids") or set()
-        if not offered:
-            return (
-                "SEARCH_REQUIRED: no search results yet, so there are no valid "
-                "Parent IDs to retrieve. Call 'search_child_chunks' first and "
-                "use only the Parent IDs it returns."
-            )
-        if parent_id not in offered:
-            sample = ", ".join(sorted(offered)[:8])
-            return (
-                f"UNVERIFIED_PARENT_ID: '{parent_id}' was not returned by any "
-                "search, so it must not be guessed. Retrieve only IDs that "
-                f"appeared in search results. Available now: {sample}"
-            )
+        # `state` is injected by LangGraph and hidden from the model's tool
+        # schema, so the fetch rule cannot be argued around by the model.
+        refusal = ResearchLedger.from_state(state).check_fetch(parent_id)
+        if refusal:
+            return refusal, fetch_artifact(None)
         try:
             parent = self.parent_store_manager.load_content(parent_id)
         except InvalidParentIdError:
             return (
                 f"INVALID_PARENT_ID: '{parent_id}' is not a valid ID. "
                 "Use a Parent ID exactly as returned by search_child_chunks."
-            )
+            ), fetch_artifact(None)
         except FileNotFoundError:
-            return f"NO_PARENT_DOCUMENT: no stored section for '{parent_id}'."
+            return f"NO_PARENT_DOCUMENT: no stored section for '{parent_id}'.", fetch_artifact(None)
         except Exception as exc:
             logger.exception("Parent retrieval failed")
-            return f"PARENT_RETRIEVAL_ERROR: {exc}"
+            return f"PARENT_RETRIEVAL_ERROR: {exc}", fetch_artifact(None)
 
-        return (
+        text = (
             f"Parent ID: {parent.get('parent_id', 'n/a')}\n"
             f"File Name: {parent.get('metadata', {}).get('source', 'unknown')}\n"
             f"Content: {parent.get('content', '').strip()}"
         )
+        return text, fetch_artifact(parent.get("parent_id") or parent_id)
 
     def _search_description(self) -> str:
         available = ", ".join(self.statutes) if self.statutes else "(none indexed)"
@@ -190,10 +179,14 @@ class ToolFactory:
         # The description is built at runtime so the available statute names
         # come from the actual corpus, not a hardcoded list that goes stale
         # when a document is added through the UI.
+        # content_and_artifact: the model sees the text; the research ledger
+        # reads the structured artifact (rag_agent/ledger.py).
         search_tool = tool(
-            "search_child_chunks", description=self._search_description()
+            "search_child_chunks",
+            description=self._search_description(),
+            response_format="content_and_artifact",
         )(self._search_child_chunks)
-        return [
-            search_tool,
-            tool("retrieve_parent_chunks")(self._retrieve_parent_chunks),
-        ]
+        retrieve_tool = tool(
+            "retrieve_parent_chunks", response_format="content_and_artifact"
+        )(self._retrieve_parent_chunks)
+        return [search_tool, retrieve_tool]
