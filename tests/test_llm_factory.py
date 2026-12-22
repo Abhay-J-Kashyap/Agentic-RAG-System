@@ -151,3 +151,42 @@ def test_free_models_get_the_free_tier_throttle_by_default(factory, monkeypatch,
     monkeypatch.delenv("LLM_REQUESTS_PER_SECOND", raising=False)
     _, config = factory(LLM_PROVIDER="openrouter", LLM_MODEL=model)
     assert config.LLM_REQUESTS_PER_SECOND == expected_rps
+
+
+class _StatusError(Exception):
+    """Shaped like openai.APIStatusError: carries .status_code."""
+
+    def __init__(self, status_code, message="boom"):
+        super().__init__(message)
+        self.status_code = status_code
+
+
+class _Response:
+    def __init__(self, status_code):
+        self.status_code = status_code
+
+
+class _HttpxStyleError(Exception):
+    """Shaped like httpx.HTTPStatusError: carries .response.status_code."""
+
+    def __init__(self, status_code):
+        super().__init__("Error response")
+        self.response = _Response(status_code)
+
+
+@pytest.mark.parametrize(
+    "exc, expected",
+    [
+        (_StatusError(429), "rate_limited"),
+        (_HttpxStyleError(429), "rate_limited"),
+        (Exception("Error code: 429 - temporarily rate-limited upstream"), "rate_limited"),
+        (_HttpxStyleError(402), "account"),
+        (_StatusError(401), "account"),
+        (Exception('{"type":"tier_not_allowed","raw_status_code":403}'), "account"),
+        (Exception("model returned malformed tool call"), "failed"),
+        (_StatusError(500), "failed"),
+    ],
+)
+def test_provider_errors_are_classified(factory, exc, expected):
+    llm_factory, _ = factory()
+    assert llm_factory.classify_provider_error(exc) == expected

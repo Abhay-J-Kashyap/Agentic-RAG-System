@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import logging
 import os
+import re
 from functools import lru_cache
 
 import config
@@ -38,6 +39,31 @@ def _require_key(env_var: str, provider: str) -> str:
             "Copy .env.example to .env and fill it in."
         )
     return key
+
+
+_RATE_LIMITED_CODES = {429}
+_ACCOUNT_CODES = {401, 402, 403}
+
+
+def classify_provider_error(exc: Exception) -> str:
+    """Sort a provider error into 'rate_limited', 'account' or 'failed'.
+
+    'rate_limited' (429) and 'account' (401/402/403: bad key, no plan, model
+    not in tier) say nothing about whether a model can run the agent; only
+    'failed' does. Reads the HTTP status the way openai (`.status_code`) and
+    httpx (`.response.status_code`) errors carry it, else from the message.
+    """
+    status = getattr(exc, "status_code", None)
+    if status is None:
+        status = getattr(getattr(exc, "response", None), "status_code", None)
+    if status is None:
+        match = re.search(r"\b(401|402|403|429)\b", str(exc))
+        status = int(match.group(1)) if match else None
+    if status in _RATE_LIMITED_CODES:
+        return "rate_limited"
+    if status in _ACCOUNT_CODES:
+        return "account"
+    return "failed"
 
 
 def _rate_limiter():

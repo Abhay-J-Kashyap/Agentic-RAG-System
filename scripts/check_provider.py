@@ -12,6 +12,10 @@ confusing graph error mid-conversation:
 This script exercises all three plus embeddings, and prints a verdict. Run it
 once after changing LLM_PROVIDER, before wiring anything else up.
 
+Exit codes: 0 all passed; 1 a real failure, or an account problem (401/402/403:
+bad key, no API plan, model outside your tier); 2 inconclusive because the
+provider rate-limited a check (429), so re-run later.
+
     python scripts/check_provider.py
     LLM_PROVIDER=groq LLM_MODEL=llama-3.3-70b-versatile python scripts/check_provider.py
 """
@@ -30,13 +34,24 @@ load_dotenv(_ROOT / ".env")
 import config  # noqa: E402
 
 PASS, FAIL, SKIP = "PASS", "FAIL", "SKIP"
+# Not capability verdicts: the provider refused for a temporary or account reason.
+RATE_LIMITED, ACCOUNT = "RATE-LIMITED", "ACCOUNT"
 results = []
 
 
 def record(name, status, detail=""):
-    icon = {PASS: "\u2713", FAIL: "\u2717", SKIP: "-"}[status]
+    icon = {PASS: "\u2713", FAIL: "\u2717", SKIP: "-", RATE_LIMITED: "~", ACCOUNT: "!"}[status]
     print(f"  {icon} {name}: {status}" + (f" — {detail}" if detail else ""))
     results.append((name, status))
+
+
+def record_error(name, exc):
+    """Record an exception as FAIL only if it says something about the model."""
+    from core.llm_factory import classify_provider_error
+
+    kind = classify_provider_error(exc)
+    status = {"rate_limited": RATE_LIMITED, "account": ACCOUNT}.get(kind, FAIL)
+    record(name, status, str(exc)[:200])
 
 
 def check_config():
@@ -66,7 +81,7 @@ def check_basic(llm):
             print("      note: a single chunk may mean streaming is emulated, not native.")
         return True
     except Exception as exc:
-        record("streaming", FAIL, str(exc)[:200])
+        record_error("streaming", exc)
         return False
 
 
@@ -115,7 +130,7 @@ def check_tools(llm):
         record("tool round-trip", PASS, "continued after tool result")
         return True
     except Exception as exc:
-        record("bind_tools", FAIL, str(exc)[:200])
+        record_error("bind_tools", exc)
         return False
 
 
@@ -142,7 +157,7 @@ def check_structured(llm):
             print(f"      - {q}")
         return True
     except Exception as exc:
-        record("with_structured_output", FAIL, str(exc)[:200])
+        record_error("with_structured_output", exc)
         return False
 
 
@@ -232,13 +247,28 @@ def main():
     check_dim_matches_collection()
 
     failed = [n for n, s in results if s == FAIL]
+    limited = [n for n, s in results if s == RATE_LIMITED]
+    refused = [n for n, s in results if s == ACCOUNT]
     print("\n" + "=" * 66)
+    if refused:
+        print(f"ACCOUNT PROBLEM: {', '.join(refused)}")
+        print("\nThe provider refused the request (401/402/403): wrong key, no plan")
+        print("that includes API access, or a model outside your tier. This says")
+        print("nothing about the model itself. Fix the key or plan, or pick another model.")
+        return 1
     if failed:
         print(f"FAILED: {', '.join(failed)}")
         print("\nThis provider/model combination cannot run the agent as-is.")
         print("Tool calling and structured output are both hard requirements.")
         print("Try a larger model from the same provider, or switch LLM_PROVIDER.")
         return 1
+
+    if limited:
+        print(f"INCONCLUSIVE: {', '.join(limited)} rate-limited (429)")
+        print("\nThe provider is throttling requests, which says nothing about whether")
+        print("the model can run the agent. Wait a minute and re-run. Free models are")
+        print("often busy at peak times; another ':free' model may have capacity.")
+        return 2
 
     print("All checks passed. This provider can run the agent.")
     print("=" * 66)
