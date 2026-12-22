@@ -1,14 +1,21 @@
 import json
+import logging
 import re
-from langchain_core.messages import HumanMessage, AIMessageChunk, ToolMessage
+
+from langchain_core.messages import AIMessageChunk, HumanMessage, ToolMessage
+
+logger = logging.getLogger(__name__)
 
 SILENT_NODES = {"rewrite_query"}
 SYSTEM_NODES = {"summarize_history", "rewrite_query"}
 
 SYSTEM_NODE_CONFIG = {
-    "rewrite_query":     {"title": "🔍 Query Analysis & Rewriting"},
+    "rewrite_query": {"title": "🔍 Query Analysis & Rewriting"},
     "summarize_history": {"title": "📋 Chat History Summary"},
 }
+
+TOOL_PREVIEW_CHARS = 300
+
 
 def make_message(content, *, title=None, node=None):
     msg = {"role": "assistant", "content": content}
@@ -16,11 +23,13 @@ def make_message(content, *, title=None, node=None):
         msg["metadata"] = {k: v for k, v in {"title": title, "node": node}.items() if v}
     return msg
 
+
 def find_msg_idx(messages, node):
     return next(
         (i for i, m in enumerate(messages) if m.get("metadata", {}).get("node") == node),
         None,
     )
+
 
 def parse_rewrite_json(buffer):
     match = re.search(r"\{.*\}", buffer, re.DOTALL)
@@ -28,8 +37,9 @@ def parse_rewrite_json(buffer):
         return None
     try:
         return json.loads(match.group())
-    except Exception:
+    except (json.JSONDecodeError, ValueError):
         return None
+
 
 def format_rewrite_content(buffer):
     data = parse_rewrite_json(buffer)
@@ -46,15 +56,52 @@ def format_rewrite_content(buffer):
             lines.append(f"\nClarification needed: *{clarification}*")
     return "\n".join(lines)
 
-class ChatInterface:
 
-    def __init__(self, rag_system):
+def render(response_messages) -> str:
+    parts = []
+    for m in response_messages:
+        title = m.get("metadata", {}).get("title")
+        content = m.get("content", "")
+        parts.append(f"### {title}\n{content}\n\n---\n" if title else content)
+    return "\n".join(parts).strip()
+
+
+class ChatInterface:
+    """Streams the agent's progress into a single Markdown transcript."""
+
+    def __init__(self, rag_system, thread_id: str = None):
         self.rag_system = rag_system
+        self.thread_id = thread_id
+
+    @staticmethod
+    def _system_fragment(chunk) -> str:
+        """Text for a system node, from either streaming style.
+
+        Providers differ: some stream structured output as JSON text in
+        `content`, others (Mistral, OpenAI) emit it as tool-call argument
+        deltas. Both are handled so the analysis panel populates either way.
+        """
+        content = getattr(chunk, "content", None)
+        if content:
+            return str(content)
+
+        for tc in getattr(chunk, "tool_call_chunks", None) or []:
+            if tc.get("args"):
+                return str(tc["args"])
+
+        for tc in getattr(chunk, "tool_calls", None) or []:
+            args = tc.get("args")
+            if isinstance(args, dict) and args:
+                return json.dumps(args)
+        return ""
 
     def _handle_system_node(self, chunk, node, response_messages, system_node_buffer):
-        system_node_buffer[node] = system_node_buffer.get(node, "") + chunk.content
+        fragment = self._system_fragment(chunk)
+        if not fragment:
+            return
+        system_node_buffer[node] = system_node_buffer.get(node, "") + fragment
         buffer = system_node_buffer[node]
-        title  = SYSTEM_NODE_CONFIG[node]["title"]
+        title = SYSTEM_NODE_CONFIG[node]["title"]
         content = format_rewrite_content(buffer) if node == "rewrite_query" else buffer
 
         idx = find_msg_idx(response_messages, node)
@@ -68,7 +115,7 @@ class ChatInterface:
 
     def _surface_clarification(self, buffer, response_messages):
         data = parse_rewrite_json(buffer) or {}
-        clarification = data.get("clarification_needed", "")
+        clarification = data.get("clarification_needed", "") or ""
         if not data.get("is_clear") and clarification.strip().lower() not in ("", "no"):
             cidx = find_msg_idx(response_messages, "clarification")
             if cidx is None:
@@ -87,11 +134,12 @@ class ChatInterface:
     def _handle_tool_result(self, chunk, response_messages, active_tool_calls):
         idx = active_tool_calls.get(chunk.tool_call_id)
         if idx is not None:
-            preview = str(chunk.content)[:300]
-            suffix  = "\n..." if len(str(chunk.content)) > 300 else ""
+            text = str(chunk.content)
+            preview = text[:TOOL_PREVIEW_CHARS]
+            suffix = "\n..." if len(text) > TOOL_PREVIEW_CHARS else ""
             response_messages[idx]["content"] = f"```\n{preview}{suffix}\n```"
 
-    def _handle_llm_token(self, chunk, node, response_messages):
+    def _handle_llm_token(self, chunk, response_messages):
         last = response_messages[-1] if response_messages else None
         if not (last and last.get("role") == "assistant" and "metadata" not in last):
             response_messages.append(make_message(""))
@@ -99,54 +147,64 @@ class ChatInterface:
 
     def chat(self, message, history):
         if not self.rag_system.agent_graph:
-            yield "⚠️ System not initialized!"
+            yield "⚠️ System not initialized."
             return
 
-        config        = self.rag_system.get_config()
-        current_state = self.rag_system.agent_graph.get_state(config)
+        cfg = self.rag_system.get_config(self.thread_id)
 
         try:
+            current_state = self.rag_system.agent_graph.get_state(cfg)
+
+            # If the graph is paused awaiting clarification, feed the reply in
+            # as a state update rather than starting a fresh run.
             if current_state.next:
-                self.rag_system.agent_graph.update_state(config, {"messages": [HumanMessage(content=message.strip())]})
+                self.rag_system.agent_graph.update_state(
+                    cfg, {"messages": [HumanMessage(content=message.strip())]}
+                )
                 stream_input = None
             else:
                 stream_input = {"messages": [HumanMessage(content=message.strip())]}
 
-            response_messages  = []
-            active_tool_calls  = {}
-            system_node_buffer = {}
+            response_messages, active_tool_calls, system_node_buffer = [], {}, {}
 
-            for chunk, metadata in self.rag_system.agent_graph.stream(stream_input, config=config, stream_mode="messages"):
+            for chunk, metadata in self.rag_system.agent_graph.stream(
+                stream_input, config=cfg, stream_mode="messages"
+            ):
                 node = metadata.get("langgraph_node", "")
+                dirty = True
 
-                if node in SYSTEM_NODES and isinstance(chunk, AIMessageChunk) and chunk.content:
+                if node in SYSTEM_NODES:
+                    # Claim system-node chunks BEFORE the tool branch.
+                    # with_structured_output is implemented as function calling,
+                    # so these arrive as tool_calls named after the schema
+                    # ("QueryAnalysis") with empty content. Checking content
+                    # first let them fall through and render as a user-facing
+                    # tool, while the analysis panel never populated.
                     self._handle_system_node(chunk, node, response_messages, system_node_buffer)
-
-                elif hasattr(chunk, "tool_calls") and chunk.tool_calls:
+                elif getattr(chunk, "tool_calls", None):
                     self._handle_tool_call(chunk, response_messages, active_tool_calls)
-
                 elif isinstance(chunk, ToolMessage):
                     self._handle_tool_result(chunk, response_messages, active_tool_calls)
+                elif (
+                    isinstance(chunk, AIMessageChunk)
+                    and chunk.content
+                    and node not in SILENT_NODES
+                ):
+                    self._handle_llm_token(chunk, response_messages)
+                else:
+                    dirty = False
 
-                elif isinstance(chunk, AIMessageChunk) and chunk.content and node not in SILENT_NODES:
-                    self._handle_llm_token(chunk, node, response_messages)
+                if dirty:
+                    text = render(response_messages)
+                    if text:
+                        yield text
 
-                # BUILD AND YIELD THE FORMATTED STRING DIRECTLY
-                display_text = ""
-                for m in response_messages:
-                    title = m.get("metadata", {}).get("title")
-                    content = m.get("content", "")
-                    if title:
-                        display_text += f"### {title}\n{content}\n\n---\n\n"
-                    else:
-                        display_text += f"{content}\n"
-                
-                if display_text.strip():
-                    yield display_text.strip()
-
-        except Exception as e:
-            yield f"❌ Error: {str(e)}"
+        except Exception as exc:
+            logger.exception("Chat turn failed")
+            yield f"❌ Error: {exc}"
 
     def clear_session(self):
-        self.rag_system.reset_thread()
+        new_id = self.rag_system.reset_thread(self.thread_id)
+        if self.thread_id is not None:
+            self.thread_id = new_id
         self.rag_system.observability.flush()
