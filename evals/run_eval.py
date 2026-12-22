@@ -314,12 +314,11 @@ def eval_answers(rows, judge_model):
     for i, row in enumerate(rows, 1):
         started = time.time()
         try:
-            cfg = rag.get_config(thread_id=str(uuid.uuid4()))
-            result = rag.agent_graph.invoke({"messages": [("user", row["question"])]}, config=cfg)
-            answer = result["messages"][-1].content
-            guardrail_reports = [
-                a.get("guardrail", {}) for a in result.get("agent_answers", []) if a.get("guardrail")
-            ]
+            # A fresh session per question, through the same turn runner the
+            # API and UI use.
+            result = rag.ask(row["question"], thread_id=str(uuid.uuid4()))
+            answer = result.answer
+            guardrail_reports = result.guardrail
         except Exception as exc:
             logger.warning("Query failed: %s", exc)
             per_row.append({"question": row["question"], "error": str(exc)})

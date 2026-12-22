@@ -7,30 +7,20 @@ may have deleted them, and calls left over when the budget ran out never run.
 
 import config
 import pytest
-from core.chat_interface import ChatInterface
-from fakes import DRAFT_PREFIX, search_child_chunks, streaming_scripted_llm
-from langgraph.checkpoint.memory import InMemorySaver
-from rag_agent.graph import create_agent_graph
+
+pytest.importorskip("qdrant_client")
+pytest.importorskip("langchain_qdrant")
+
+from core.chat_interface import ChatInterface  # noqa: E402
+from fakes import DRAFT_PREFIX, rag_with_fakes  # noqa: E402
 
 
 @pytest.fixture
-def transcript(monkeypatch):
-    monkeypatch.setattr(config, "GUARDRAIL_ENABLED", False)
-    monkeypatch.setattr(config, "REQUIRE_PARENT_RETRIEVAL", False)
-
+def transcript(tmp_path, monkeypatch):
     def run(question="What is theft?"):
-        graph = create_agent_graph(
-            streaming_scripted_llm(), [search_child_chunks], checkpointer=InMemorySaver()
-        )
-
-        class Rag:
-            agent_graph = graph
-
-            def get_config(self, thread_id=None):
-                return {"configurable": {"thread_id": "t"}, "recursion_limit": 50}
-
+        rag = rag_with_fakes(tmp_path, monkeypatch)
         last = ""
-        for text in ChatInterface(Rag()).chat(question, []):
+        for text in ChatInterface(rag).chat(question, []):
             last = text
         return last
 
@@ -46,7 +36,7 @@ def test_tool_results_show_even_when_compression_later_drops_them(transcript, mo
     _compress_after_every_tool_call(monkeypatch)
     text = transcript()
     assert "search_child_chunks" in text
-    assert "Parent ID: ipc_parent_1" in text  # the tool result itself
+    assert "Parent ID: ipc_parent_" in text  # the tool result itself
 
 
 def test_research_drafts_never_appear_as_the_answer(transcript):

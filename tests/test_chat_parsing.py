@@ -56,55 +56,47 @@ def test_render_titles_sections_and_leaves_plain_content():
 
 
 # --- structured output must not render as a phantom tool ---------------------
-def test_structured_output_deltas_populate_the_analysis_panel():
-    """Regression: with_structured_output is function calling under the hood,
-    so Mistral streams QueryAnalysis as tool-call arg deltas with empty content.
-    The old dispatch checked content first, so these fell through to the tool
-    branch and rendered as a '🛠️ QueryAnalysis' card while the panel stayed empty.
-    """
-    from langchain_core.messages import AIMessageChunk
-
+def _render_events(*events):
     from core.chat_interface import ChatInterface
 
-    ci = ChatInterface.__new__(ChatInterface)
-    messages, buffer = [], {}
-    for fragment in ['{"is_clear": true, "questions": ', '["what is wrongful gain"]}']:
-        chunk = AIMessageChunk(
-            content="",
-            tool_call_chunks=[
-                {"name": "QueryAnalysis", "args": fragment, "id": "1", "index": 0,
-                 "type": "tool_call_chunk"}
-            ],
-        )
-        ci._handle_system_node(chunk, "rewrite_query", messages, buffer)
+    class FakeRag:
+        ready = True
 
-    idx = find_msg_idx(messages, "rewrite_query")
-    assert idx is not None, "analysis panel never rendered"
-    assert "what is wrongful gain" in messages[idx]["content"]
-    assert "QueryAnalysis" not in str(messages), "schema name leaked to the user as a tool"
+        def stream(self, question, thread_id=None):
+            yield from events
+
+    last = ""
+    for text in ChatInterface(FakeRag()).chat("q", []):
+        last = text
+    return last
 
 
-def test_content_style_structured_output_still_works():
-    """Providers that stream JSON as content must keep working."""
-    from langchain_core.messages import AIMessageChunk
+def test_rewrite_analysis_fragments_build_one_panel():
+    from core.turn_stream import Analysis
 
-    from core.chat_interface import ChatInterface
-
-    ci = ChatInterface.__new__(ChatInterface)
-    messages, buffer = [], {}
-    ci._handle_system_node(
-        AIMessageChunk(content='{"is_clear": false, "clarification_needed": "Which statute?"}'),
-        "rewrite_query", messages, buffer,
+    text = _render_events(
+        Analysis("rewrite", '{"is_clear": true, "questions": '),
+        Analysis("rewrite", '["what is wrongful gain"]}'),
     )
-    assert "Which statute" in messages[find_msg_idx(messages, "rewrite_query")]["content"]
+    assert text.count("Query Analysis") == 1
+    assert "what is wrongful gain" in text
+    assert "QueryAnalysis" not in text
 
 
-def test_empty_chunk_is_ignored():
-    from langchain_core.messages import AIMessageChunk
+def test_unclear_query_surfaces_the_clarification():
+    from core.turn_stream import Analysis
 
-    from core.chat_interface import ChatInterface
+    text = _render_events(Analysis("rewrite", '{"is_clear": false, "clarification_needed": "Which statute?"}'))
+    assert "Which statute" in text
 
-    ci = ChatInterface.__new__(ChatInterface)
-    messages, buffer = [], {}
-    ci._handle_system_node(AIMessageChunk(content=""), "rewrite_query", messages, buffer)
-    assert messages == []
+
+def test_tool_events_render_running_then_result():
+    from core.turn_stream import AnswerText, ToolFinished, ToolStarted
+
+    text = _render_events(
+        ToolStarted("c1", "search_child_chunks"),
+        ToolFinished("c1", "Parent ID: ipc_parent_1"),
+        AnswerText("Theft is defined in s.378."),
+    )
+    assert "Parent ID: ipc_parent_1" in text and "Running" not in text
+    assert text.rstrip().endswith("Theft is defined in s.378.")

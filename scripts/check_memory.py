@@ -26,7 +26,6 @@ from dotenv import load_dotenv  # noqa: E402
 load_dotenv(_ROOT / ".env")
 
 from core.rag_system import RAGSystem  # noqa: E402
-from langchain_core.messages import HumanMessage  # noqa: E402
 from utils import configure_logging  # noqa: E402
 
 DEFAULT_TURNS = [
@@ -42,11 +41,12 @@ def main(turns):
 
     rag = RAGSystem()
     rag.initialize()
-    cfg = rag.get_config(thread_id=str(uuid.uuid4()))
+    session = str(uuid.uuid4())
 
     for n, question in enumerate(turns, 1):
-        result = rag.agent_graph.invoke({"messages": [HumanMessage(content=question)]}, config=cfg)
-        state = rag.agent_graph.get_state(cfg).values
+        result = rag.ask(question, thread_id=session)
+        # Diagnostic only: peek at graph state for what was carried forward.
+        state = rag.agent_graph.get_state(rag.get_config(session)).values
 
         print(f"\n{'=' * 78}\nTURN {n}: {question}")
         print(f"\nSummary the agent received:\n  {state.get('conversation_summary') or '(none)'}")
@@ -56,7 +56,7 @@ def main(turns):
                 print(f"  - {q}")
         else:
             print("\nAgent asked for clarification instead of answering.")
-        answer = result["messages"][-1].content
+        answer = result.answer
         print(f"\nAnswer (first 400 chars):\n  {answer[:400]}{'...' if len(answer) > 400 else ''}")
 
     return 0

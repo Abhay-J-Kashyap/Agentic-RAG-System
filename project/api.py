@@ -82,6 +82,13 @@ class QueryResponse(BaseModel):
     answer: str
     session_id: str
     guardrail: list = []
+    awaiting_clarification: bool = Field(
+        default=False,
+        description=(
+            "True when `answer` is a clarifying question. Send the reply as the "
+            "next query with the same session_id to continue."
+        ),
+    )
 
 
 @app.get("/health")
@@ -111,13 +118,13 @@ async def ask_agent(request: QueryRequest):
     session_id = request.session_id or str(uuid.uuid4())
 
     try:
-        cfg = rag.get_config(thread_id=session_id)
-        result = rag.agent_graph.invoke({"messages": [("user", request.query)]}, config=cfg)
-        answer = result["messages"][-1].content
-        guardrail_reports = [
-            a.get("guardrail", {}) for a in result.get("agent_answers", []) if a.get("guardrail")
-        ]
-        return QueryResponse(answer=answer, session_id=session_id, guardrail=guardrail_reports)
+        result = rag.ask(request.query, thread_id=session_id)
+        return QueryResponse(
+            answer=result.answer,
+            session_id=session_id,
+            guardrail=result.guardrail,
+            awaiting_clarification=result.awaiting_clarification,
+        )
     except Exception as exc:
         logger.exception("Request failed for session %s", session_id)
         raise HTTPException(status_code=500, detail=str(exc)) from exc

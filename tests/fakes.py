@@ -27,6 +27,8 @@ class ScriptedLLM(BaseChatModel):
     rewrite_inputs: List[str] = []
     summary_inputs: List[str] = []
     research_calls: List[list] = []
+    # Ask one clarifying question before treating queries as clear.
+    clarify_first: bool = False
 
     @property
     def _llm_type(self) -> str:
@@ -39,6 +41,10 @@ class ScriptedLLM(BaseChatModel):
         def analyse(messages):
             text = messages[-1].content
             self.rewrite_inputs.append(text)
+            if self.clarify_first and len(self.rewrite_inputs) == 1:
+                return QueryAnalysis(
+                    is_clear=False, questions=[], clarification_needed="Which statute do you mean?"
+                )
             return QueryAnalysis(is_clear=True, questions=[text.split("User Query:")[-1].strip()])
 
         return RunnableLambda(analyse)
@@ -65,8 +71,8 @@ class ScriptedLLM(BaseChatModel):
         return ChatResult(generations=[ChatGeneration(message=msg)])
 
 
-def scripted_llm() -> ScriptedLLM:
-    return ScriptedLLM(rewrite_inputs=[], summary_inputs=[], research_calls=[])
+def scripted_llm(**kwargs) -> ScriptedLLM:
+    return ScriptedLLM(rewrite_inputs=[], summary_inputs=[], research_calls=[], **kwargs)
 
 
 @tool
@@ -104,5 +110,49 @@ class StreamingScriptedLLM(ScriptedLLM):
             yield chunk
 
 
-def streaming_scripted_llm() -> StreamingScriptedLLM:
-    return StreamingScriptedLLM(rewrite_inputs=[], summary_inputs=[], research_calls=[])
+def streaming_scripted_llm(**kwargs) -> StreamingScriptedLLM:
+    return StreamingScriptedLLM(rewrite_inputs=[], summary_inputs=[], research_calls=[], **kwargs)
+
+
+IPC_DOC = """# Chapter XVII
+
+## 378. Theft
+Whoever, intending to take dishonestly any movable property out of the
+possession of any person without that person's consent, moves that property
+is said to commit theft.
+"""
+
+
+def rag_with_fakes(tmp_path, monkeypatch, llm=None):
+    """A real, initialized RAGSystem on in-memory Qdrant, a temp parent store
+    and markdown folder holding one IPC section, with a fake embedding and a
+    scripted LLM. Every search returns hits (score threshold disabled)."""
+    import config
+    from core.rag_system import RAGSystem
+    from db.parent_store_manager import ParentStoreManager
+    from db.vector_db_manager import VectorDbManager
+    from langchain_core.embeddings import DeterministicFakeEmbedding
+    from qdrant_client import QdrantClient
+
+    monkeypatch.setattr(config, "RETRIEVAL_MODE", "dense")
+    monkeypatch.setattr(config, "EMBEDDING_DIM", 32)
+    monkeypatch.setattr(config, "SEARCH_SCORE_THRESHOLD", -1.0)
+    monkeypatch.setattr(config, "GUARDRAIL_ENABLED", False)
+    monkeypatch.setattr(config, "REQUIRE_PARENT_RETRIEVAL", False)
+
+    uploads = tmp_path / "uploads"
+    uploads.mkdir()
+    (uploads / "ipc.md").write_text(IPC_DOC, encoding="utf-8")
+
+    rag = RAGSystem(
+        "t",
+        vector_db=VectorDbManager(
+            client=QdrantClient(":memory:"), embeddings=DeterministicFakeEmbedding(size=32)
+        ),
+        parent_store=ParentStoreManager(store_path=tmp_path / "parent_store"),
+        markdown_dir=tmp_path / "markdown_docs",
+        llm=llm or streaming_scripted_llm(),
+    )
+    rag.knowledge_base.add_files([str(uploads / "ipc.md")])
+    rag.initialize()
+    return rag

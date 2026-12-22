@@ -1,9 +1,13 @@
 import logging
 import uuid
+from dataclasses import dataclass, field
+from typing import Iterator, List
 
 import config
 from core.knowledge_base import KnowledgeBase
 from core.observability import Observability
+from core.turn_stream import to_events
+from langchain_core.messages import HumanMessage
 from langgraph.checkpoint.memory import InMemorySaver
 from db.parent_store_manager import ParentStoreManager
 from db.vector_db_manager import VectorDbManager
@@ -15,12 +19,22 @@ from rag_agent.tools import ToolFactory
 logger = logging.getLogger(__name__)
 
 
-class RAGSystem:
-    """Owns the models, stores and compiled graph.
+@dataclass
+class TurnResult:
+    answer: str
+    # True when the agent asked a clarifying question; the caller's next
+    # message in the same session is taken as the reply.
+    awaiting_clarification: bool = False
+    guardrail: List[dict] = field(default_factory=list)
 
-    A single instance is shared across requests. Conversation state is keyed by
-    `thread_id`, which callers pass per session — the instance itself holds no
-    per-user conversation state.
+
+class RAGSystem:
+    """Owns the models, stores and compiled graph, and runs turns.
+
+    Every surface runs a turn through `ask()` (one result) or `stream()`
+    (typed events, see core/turn_stream.py); none drives the graph itself.
+    A single instance is shared across requests. Conversation state is keyed
+    by `thread_id`, which callers pass per session.
     """
 
     def __init__(
@@ -72,6 +86,46 @@ class RAGSystem:
             config.EMBEDDING_PROVIDER,
             config.EMBEDDING_MODEL,
         )
+
+    @property
+    def ready(self) -> bool:
+        return self.agent_graph is not None
+
+    def ask(self, question: str, thread_id: str = None) -> TurnResult:
+        """Run one turn to completion."""
+        cfg = self.get_config(thread_id)
+        result = self.agent_graph.invoke(self._turn_input(cfg, question), config=cfg)
+        reports = [a["guardrail"] for a in result.get("agent_answers", []) if a.get("guardrail")]
+        return TurnResult(
+            answer=result["messages"][-1].content,
+            awaiting_clarification=bool(self.agent_graph.get_state(cfg).next),
+            guardrail=reports,
+        )
+
+    def stream(self, question: str, thread_id: str = None) -> Iterator[object]:
+        """Run one turn, yielding Analysis / ToolStarted / ToolFinished /
+        AnswerText events as they happen."""
+        cfg = self.get_config(thread_id)
+        # subgraphs=True: the research agent is a subgraph, and without it only
+        # its final state is streamed, after compression may have deleted tool
+        # results and with never-run calls left dangling.
+        for namespace, (chunk, metadata) in self.agent_graph.stream(
+            self._turn_input(cfg, question), config=cfg, stream_mode="messages", subgraphs=True
+        ):
+            yield from to_events(namespace, chunk, metadata)
+
+    def _turn_input(self, cfg: dict, question: str):
+        """Graph input for a new turn, or None to resume a paused one.
+
+        When the graph is paused on a clarifying question, the message is the
+        user's reply: it is added to the paused state and the run resumes,
+        instead of starting a fresh turn that would discard the question.
+        """
+        message = HumanMessage(content=question.strip())
+        if self.agent_graph.get_state(cfg).next:
+            self.agent_graph.update_state(cfg, {"messages": [message]})
+            return None
+        return {"messages": [message]}
 
     def refresh_tools(self) -> None:
         """Rebuild the agent around the knowledge base as it is now.
