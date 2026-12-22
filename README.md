@@ -270,7 +270,8 @@ project/
     ledger.py             What was searched, offered and retrieved
     review.py             Draft review: parent-retrieval gate + grounding
     guardrail.py          NLI grounding check
-    search.py             CorpusSearch: threshold, statute scoping, widening
+    search.py             CorpusSearch: threshold, scoping, widening, reranking
+    reranker.py           Cross-encoder second-stage reranking
     sections.py           Exact section lookup (lookup_section tool)
     tools.py              search_child_chunks / retrieve_parent_chunks / lookup_section
     prompts.py            System prompts (all six are used)

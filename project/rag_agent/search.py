@@ -2,7 +2,7 @@
 
 Used by the agent's search tool and by the retrieval eval, so recall numbers
 describe what the agent actually sees: the same score threshold, statute
-scoping and automatic widening.
+scoping, automatic widening and cross-encoder reranking.
 """
 
 import logging
@@ -15,7 +15,11 @@ from document_chunker import source_name
 from langchain_core.documents import Document
 from qdrant_client.http import models as qmodels
 
+from . import reranker as _reranker_module
+
 logger = logging.getLogger(__name__)
+
+_DEFAULT = object()
 
 
 @dataclass(frozen=True)
@@ -27,11 +31,16 @@ class SearchResult:
 
 
 class CorpusSearch:
-    def __init__(self, collection, statutes: Optional[Iterable[str]] = None):
+    def __init__(self, collection, statutes: Optional[Iterable[str]] = None, reranker=_DEFAULT):
         """`collection` is a vector store; `statutes` are the document names
-        scoping may name, e.g. ['crpc', 'ipc']."""
+        scoping may name, e.g. ['crpc', 'ipc']. `reranker(query, docs) ->
+        scores` defaults to the cross-encoder when RERANKER_ENABLED; None
+        keeps first-stage order."""
         self._collection = collection
         self.statutes = sorted(statutes or [])
+        if reranker is _DEFAULT:
+            reranker = _reranker_module.score if config.RERANKER_ENABLED else None
+        self._reranker = reranker
 
     def resolve_statute(self, name: str) -> Optional[str]:
         """A document name as the corpus spells it ('IPC.pdf' -> 'ipc'), or None."""
@@ -66,12 +75,25 @@ class CorpusSearch:
         return SearchResult(hits=hits, notes=notes)
 
     def _run(self, query: str, limit: int, qfilter) -> List[Document]:
-        kwargs = {"k": limit}
+        pool = max(limit, config.RERANK_CANDIDATES) if self._reranker else limit
+        kwargs = {"k": pool}
         if qfilter is not None:
             kwargs["filter"] = qfilter
         scored = self._collection.similarity_search_with_relevance_scores(query, **kwargs)
         threshold = config.active_score_threshold()
-        return [doc for doc, score in scored if score >= threshold]
+        candidates = [doc for doc, score in scored if score >= threshold]
+        return self._rerank(query, candidates)[:limit]
+
+    def _rerank(self, query: str, candidates: List[Document]) -> List[Document]:
+        if not self._reranker or len(candidates) < 2:
+            return candidates
+        try:
+            scores = self._reranker(query, candidates)
+        except Exception as exc:  # model download failure, OOM, ...
+            logger.warning("Reranker failed (%s) — keeping first-stage order.", exc)
+            return candidates
+        order = sorted(range(len(candidates)), key=lambda i: scores[i], reverse=True)
+        return [candidates[i] for i in order]
 
     def _normalise(self, statutes) -> Tuple[List[str], List[str]]:
         """(valid, unknown). Case-insensitive; tolerates a '.pdf'/'.md' suffix."""

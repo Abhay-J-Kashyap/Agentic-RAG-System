@@ -49,6 +49,15 @@ def active_score_threshold() -> float:
 # "hybrid" (dense + BM25 sparse, the default) or "dense". Switching modes needs
 # `python scripts/ingest.py --rebuild`: the collection layouts differ.
 
+# --- Reranking ---------------------------------------------------------------
+# A cross-encoder re-scores first-stage hits (dense + BM25) by reading query and
+# passage together. Search fetches RERANK_CANDIDATES hits and keeps the best
+# `limit`. Runs on CPU through sentence-transformers (already a dependency for
+# the guardrail); the model downloads once on first use.
+RERANKER_ENABLED = os.environ.get("RERANKER_ENABLED", "true").lower() == "true"
+RERANKER_MODEL = os.environ.get("RERANKER_MODEL", "cross-encoder/ms-marco-MiniLM-L-6-v2")
+RERANK_CANDIDATES = int(os.environ.get("RERANK_CANDIDATES", "20"))
+
 # --- LLM provider ------------------------------------------------------------
 # One of: openrouter | mistral | google | groq | openai_compatible
 #

@@ -33,7 +33,8 @@ extension points where those features *would* go.
 | `rag_agent/review.py` | Draft review: parent-retrieval gate and grounding guardrail, one `Decision`. |
 | `rag_agent/guardrail.py` | NLI grounding check, independently testable. |
 | `rag_agent/sections.py` | Exact section lookup behind the `lookup_section` tool. |
-| `rag_agent/search.py` | `CorpusSearch`: score threshold, statute scoping, widening. Shared with the retrieval eval. |
+| `rag_agent/search.py` | `CorpusSearch`: score threshold, statute scoping, widening, reranking. Shared with the retrieval eval. |
+| `rag_agent/reranker.py` | Cross-encoder reranker (`RERANKER_MODEL`, default ms-marco-MiniLM-L-6-v2); `RERANKER_ENABLED`, `RERANK_CANDIDATES`. |
 | `rag_agent/tools.py` | The three tools exposed to the LLM: search, retrieve parent, look up a section. |
 | `statutes.py` | Which corpus statutes are repealed (IPC, CrPC) and by what; drives the answer notices. |
 
