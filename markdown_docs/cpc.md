@@ -1,4 +1,3 @@
-# Chapter: General
 ## Section 1: Short title, commencement and extent
 (1)This Act may be cited as the Code of Civil Procedure,1908.
 
@@ -23,9 +22,6 @@ Explanation.-- In this clause, "tribal areas" means the territories which, immed
 
 (4)In relation to the Amindivi Islands, and the East Godavari, West Godavari and Visakhapatnam Agencies in the State of Andhra Pradesh and the Union Territory of Lakshadweep, the application of this Code shall be without prejudice to the application of any rule or regulation for the time being in force in such Islands, Agencies or such Union Territory, as the case may be, relating to the application of this Code.]
 
----
-
-# Chapter: General
 ## Section 2: Definitions
 In this Act, unless there is anything repugnant in the subject or context, 
 
@@ -140,37 +136,22 @@ and
 
 9* * * * *
 
----
-
-# Chapter: General
 ## Section 3: Subordination of Courts
 For the purposes of this Code, the District Court is subordinate to the High Court, and every Civil Court of a grade inferior to that of a District Court and every Court of Small Causes is subordinate to the High Court and District Court.
 
----
-
-# Chapter: General
 ## Section 4: Savings
 (1) In the absence of any specific provision to the Contrary, nothing in this Code shall be deemed to limit or otherwise affect any special or local law now in force or any special jurisdiction or power conferred, or any special form of procedure prescribed, by or under any other law for the time being in force.
 
 (2) In particular and without prejudice to the generality of the proposition contained in sub-section(1), nothing in this Code shall be deemed to limit or otherwise affect any remedy which a landholder or landlord may have under any law for the time being in force for the recovery of rent of agricultural land from the produce of such land.
 
----
-
-# Chapter: General
 ## Section 5: Application of the Code to Revenue Courts
 (1) Where any Revenue Courts are governed by the provisions of this Code in those matters of procedure upon which any special enactment applicable to them is silent, the State Government 1 *** may, by notification in the Official Gazette, declare that any portions of those provisions which are not expressly made applicable by this Code shall not apply to those Courts, or shall only apply to them with such modifications as the State Government 2 * * * may prescribe.
 
 (2) "Revenue Court" in sub-section (1) means a Court having jurisdiction under any local law to entertain suits or other proceedings relating to the rent, revenue or profits of land used for agricultural purposes, but does not include a Civil Court having original jurisdiction under this Code to try such suits or proceedings as being suits or proceedings of a civil nature.
 
----
-
-# Chapter: General
 ## Section 6: Pecuniary jurisdiction
 Save in so far as is otherwise expressly provided, nothing herein contained shall operate to give any Court jurisdiction over suits the amount or value of the subject-matter of which exceeds the pecuniary limits (if any) of its ordinary jurisdiction.
 
----
-
-# Chapter: General
 ## Section 7: Provincial Small Cause Courts
 The following provisions shall not extend to Courts
 constituted under the Provincial Small Cause Courts Act, 1887(9 of 1887) 1
@@ -217,9 +198,6 @@ sections 94 and 95 5
 
 (iv) the interlocutory orders to in clause (e) of section 94,] and sections 96 to 112 and 115.
 
----
-
-# Chapter: General
 ## Section 8: Presidency Small Cause Courts
 Save as provided in sections 24, 38 to 41, 75, clauses (a), (b)
 and (c), 76,1[77, 157 and 158,] and by the Presidency Small Cause Courts Act, 1882 (15 of 1882), the
@@ -238,9 +216,6 @@ or proceedings or any class of suits or proceedings in such Court.
 (2) All rules heretofore made by any of the said High Courts under section 9 of the Presidency
 Small Cause Courts Act, 1882 (15 of 1882) shall be deemed to have been validly made. ]
 
----
-
-# Chapter: General
 ## Section 9: Courts to try all civil suits unless barred
 The Courts shall (subject to the provisions herein
 contained) have jurisdiction to try all suits of a civil nature excepting suits of which their cognizance is
@@ -316,17 +291,11 @@ under section 9A, as if the said section 9A has not been deleted;".
 
 [Vide Maharashtra Act 72 of 2018, sec. 2, (w.e.f. 27-6-2018.)]
 
----
-
-# Chapter: General
 ## Section 10: Stay of suit
 No Court shall proceed with the trial of any suit in which the matter in issue is also directly and substantially in issue in a previously instituted suit between the same parties, or between parties under whom they or any of them claim litigating under the same title where such suit is pending in the same or any other Court in 1[India] have jurisdiction to grant the relief claimed, or in any Court beyond the limits of 1[India] established or continued by 2[the Central Government 3* * *.] and having like jurisdiction, or before 4[the Supreme Court].
 
 Explanation.--The pendency of a suit in a foreign Court does not preclude the Courts in 1[India] from trying a suit founded on the same cause of action.
 
----
-
-# Chapter: General
 ## Section 11: Res judicata
 No Court shall try any suit or issue in which the matter directly and substantially in issue has been directly and substantially in issue in a former suit between the same parties, or between parties under whom they or any of them claim, litigating under the same title, in a Court competent to try such subsequent suit or the suit in which such issue has been subsequently raised, and has been heard and finally decided by such Court.
 
@@ -346,15 +315,9 @@ Explanation VI.-- Where persons litigate bona fide in respect of a public right 
 
 Explanation VIII.-- An issue heard and finally decided by a Court of limited jurisdiction, competent to decide such issue, shall operate as res judicata in a subsequent suit, notwithstanding that such Court of limited jurisdiction was not competent to try such subsequent suit or the suit in which such issue has been subsequently raised.]
 
----
-
-# Chapter: General
 ## Section 12: Bar to further suit
 Where a plaintiff is precluded by rules from instituting a further suit in respect of any particular cause of action, he shall not be entitled to institute a suit in respect of such cause of action in any Court to which this Code applies.
 
----
-
-# Chapter: General
 ## Section 13: When foreign judgment not conclusive
 A foreign judgment shall be conclusive as to any matter thereby directly adjudicated upon between the same parties or between parties under whom they or any of them claim litigating under the same title except--
 
@@ -370,21 +333,12 @@ A foreign judgment shall be conclusive as to any matter thereby directly adjudic
 
 (f) where it sustains a claim founded on a breach of any law in force in 1 [India].
 
----
-
-# Chapter: General
 ## Section 14: Presumption as to foreign judgments
 The Court shall presume upon the production of any document purporting to be a certified copy of a foreign judgment, that such judgment was pronounced by a Court of competent jurisdiction, unless the contrary appears on the record; but such presumption may be displaced by proving want of jurisdiction.
 
----
-
-# Chapter: General
 ## Section 15: Court in which suits to be instituted
 Every suit shall be instituted in the Court of the lowest grade competent to try it.
 
----
-
-# Chapter: General
 ## Section 16: Suits to be instituted where subject-matter situate
 Subject to the pecuniary or other limitations prescribed by any law, suits
 
@@ -406,17 +360,11 @@ Provided that a suit to obtain relief respecting, or compensation for wrong to, 
 
 Explanation.-- In this section "property" means property situate in 1[India].
 
----
-
-# Chapter: General
 ## Section 17: Suits for immovable property situate within jurisdiction of different Courts
 Where a suit is to obtain relief respecting, or compensation for wrong to, immovable property situate within the jurisdiction of different Courts. the suit may be instituted in any Court within the local limits of whose jurisdiction any portion of the property is situate :
 
 Provided that, in respect of the value of the subject-matter of the suit, the entire claim is cognizable by such Court.
 
----
-
-# Chapter: General
 ## Section 18: Place of institution of suit where local limits of jurisdiction of Courts are uncertain
 (1) Where it is alleged to be uncertain within the local limits of the jurisdiction of which of two or more Courts any immovable property is situate, any one of those Courts may, if satisfied that there is ground for the alleged uncertainty, record a statement to that effect and thereupon proceed to entertain and dispose of any suit relating to that property, and its decree in the suit shall have the same effect as if the property were situate within the local limits of its jurisdiction:
 
@@ -424,9 +372,6 @@ Provided that the suit is one with respect to which the Court is competent as re
 
 (2) Where a statement has not been recorded under sub-section (1), and an objection is taken before an Appellate or Revisional Court that a decree or order in a suit relating to such property was made by a Court not having jurisdiction where the property is situate, the Appellate or Revisional Court shall not allow the objection unless in its opinion there was, at the time of the institution of the suit, no reasonable ground for uncertainty as to the court having jurisdiction with respect thereto and there has been a consequent failure of justice.
 
----
-
-# Chapter: General
 ## Section 19: Suits for compensation for wrongs to person or movables
 Where a suit is for compensation for wrong done to the person or to movable property, if the wrong was done within the local limits of the jurisdiction of one Court and the defendant resides, or carries on business, or personally works for gain, within the local limits of the jurisdiction of another Court, the suit may be instituted at the option of the plaintiff in either of the said Courts.
 
@@ -436,9 +381,6 @@ Illustrations
 
 (b) A, residing in Delhi, publishes in Calcutta statements defamatory of B. B may sue A either in Calcutta or in Delhi.
 
----
-
-# Chapter: General
 ## Section 20: Other suits to be instituted where defendants reside or cause of action arises
 Subject to the limitations aforesaid, every suit shall be instituted in a Court within the local limits of whose jurisdiction
 
@@ -458,9 +400,6 @@ Illustrations
 
 (b) A resides at Simla, B at Calcutta and C at Delhi. A, B and C being together at Benaras, B and C make a joint promissory note payable on demand, and deliver it to A. A may sue B and C at Benaras, where the cause of action arose. He may also sue them at Calcutta, where B resides, or at Delhi, where C resides; but in each of these cases, if the non-resident defendant objects, the suit cannot proceed without the leave of the Court.
 
----
-
-# Chapter: General
 ## Section 21: Objections to jurisdiction
 1[(1)] No objection as to the place of suing shall be allowed by any Appellate or Revisional Court unless such objection was taken in the Court of first instance at the earliest possible opportunity and in all cases where issues are settled at or before such settlement, and unless there has been a consequent failure of justice.
 
@@ -468,23 +407,14 @@ Illustrations
 
 (3) No objection as to the competence of the executing Court with reference to the local limits of its jurisdiction shall be allowed by any Appellate or Revisional Court unless such objection was taken in the executing Court at the earliest possible opportunity, and unless there has been a consequent failure of justice.]
 
----
-
-# Chapter: General
 ## Section 21A.: Baron suit to set aside decree on objection as to place of suing
 1[21A. Bar on suit to set aside decree on objection as to place of suing.-- No suit shall lie challenging the validity of a decree passed in a former suit between the same parties, or between the parties under whom they or any of them claim, litigating under the same title, on any ground based on an objection as to the place of suing.
 
 Explanation.-- The expression former suit means a suit which has been decided prior to the decision in the suit in which the validity of the decree is questioned, whether or not the previously decided suit was instituted prior to the suit in which the validity of such decree is questioned.]
 
----
-
-# Chapter: General
 ## Section 22: Power to transfer suits which may be instituted in more than one Court
 Where a suit may be instituted in any one of two or more Courts and is instituted in one of such Courts, any defendant, after notice to the other parties, may, at the earliest possible opportunity and in all cases where issues are settled at or before such settlement, apply to have the suit transferred to another Court, and the Court to which such application is made, after considering the objections of the other parties (if any), shall determine in which of the several Courts having jurisdiction the suit shall proceed.
 
----
-
-# Chapter: General
 ## Section 23: To what Court application lies
 (I) Where the several Courts having jurisdiction are subordinate to the same Appellate Court, an application under section 22 shall be made to the Appellate Court.
 
@@ -492,9 +422,6 @@ Where a suit may be instituted in any one of two or more Courts and is institute
 
 (3) Where such Courts are subordinate to different High Courts, the application shall be made to the High Court within the local limits of whose jurisdiction the Court in which the suit is brought is situate.
 
----
-
-# Chapter: General
 ## Section 24: General power of transfer and withdrawal
 (1) On the application of any of the parties and
 after notice to the parties and after hearing such of them as desired to be heard, or of its own motion
@@ -530,9 +457,6 @@ Causes shall, for the purposes of such suit, be deemed to be a Court of Small Ca
 3[(5) A suit or proceeding may be transferred under this section from a Court which has no jurisdiction
 to try it.]
 
----
-
-# Chapter: General
 ## Section 25: Power of Supreme Court to transfer suits, etc
 1[25. Power of Supreme Court to transfer suits, etc.--(1) On the application of a party, and after notice to the parties, and after hearing such of them as desire to be heard, the Supreme Court may, at any stage, if satisfied that an order under this section is expedient for the ends of justice, direct that any suit, appeal or other proceeding be transferred from a High Court or other Civil Court in one State to a High Court or other Civil Court in another State.
 
@@ -544,9 +468,6 @@ to try it.]
 
 (5) The law applicable to any suit, appeal or other proceeding transferred under this section shall be the law which the Court in which the suit, appeal or other proceeding was originally instituted ought to have applied to such suit, appeal or proceeding.]
 
----
-
-# Chapter: General
 ## Section 26: Institution of suits
 1[(1)] Every suit shall be instituted by the presentation of a plaint or in such
 other manner as may be prescribed.
@@ -556,18 +477,12 @@ other manner as may be prescribed.
  *[Provided that such an affidavit shall be in the form and manner as prescribed under Order VI of
 Rule 15A.]
 
----
-
-# Chapter: General
 ## Section 27: Summons to defendants
 Where a suit has been duly instituted, a summons may be issued to
 the defendant to appear and answer the claim and may be served in manner prescribed 1
 [on such day not
 beyond thirty days from date of the institution of the suit.]
 
----
-
-# Chapter: General
 ## Section 28: Service of summons where defendant resides in another State
 (1) A summons may be sent for service in another State to such Court and in such manner as may be prescribed by rules in force in that State.
 
@@ -581,9 +496,6 @@ beyond thirty days from date of the institution of the suit.]
 
 shall also be sent together with the record sent under that sub-section.]
 
----
-
-# Chapter: General
 ## Section 29: Service of foreign summonses
 1[29. Service of foreign summonses.-- Summonses and other processes issued by
 
@@ -603,9 +515,6 @@ notification in the Official Gazette, declared the provisions of this section to
 may be sent to the Courts in the territories to which this Code extends, and served as if they were
 summonses issued by such Courts.]
 
----
-
-# Chapter: General
 ## Section 30: Power to order discovery and the like
 Subject to such conditions and limitations as may be
 prescribed, the Court may, at any time, either of its own motion or on the application of any party,—
@@ -619,15 +528,9 @@ produce documents or such other objects as aforesaid;
 
 (c) order any fact to be proved by affidavit.
 
----
-
-# Chapter: General
 ## Section 31: Summons to witness
 The provisions in sections 27, 28 and 29 shall apply to summonses to give evidence or to produce documents or other material objects.
 
----
-
-# Chapter: General
 ## Section 32: Penalty for default
 The Court may compel the attendance of any person to whom a summons
 has been issued under section 30 and for that purpose may
@@ -641,15 +544,9 @@ has been issued under section 30 and for that purpose may
 
 (d) order him to furnish security for his appearance and in default commit him to the civil prison.
 
----
-
-# Chapter: General
 ## Section 33: Judgment and decree
 The Court, after the case has been heard, shall pronounce judgment, and on such judgment a decree shall follow.
 
----
-
-# Chapter: General
 ## Section 34: Interest
 (1) Where and in so far as a decree is for the payment of money, the Court may, in the decree, order interest at such rate as the Court deems reasonable to be paid on the principal sum adjudged, from the date of the suit to the date of the decree, in addition to any interest adjudged on such principal sum for any period prior to the institution of the suit, 1 [with further interest at such rate not exceeding six per cent. per annum as the Court deems reasonable on such principal sum], from the date of the decree to the date of payment, or to such earlier date as the Court thinks fit :
 
@@ -661,9 +558,6 @@ Explanation II.-- For the purposes of this section, a transaction is a commercia
 
 (2) Where such a decree is silent with respect to the payment of further interest 3[on such principal sum] from the date of the decree to the date of payment or other earlier date, the Court shall be deemed to have refused such interest, and a separate suit therefor shall not lie.
 
----
-
-# Chapter: General
 ## Section 35: Costs
 (1) Subject to such conditions and limitations as may be prescribed, and to the provisions of any
 law for the time being in force, the costs of an incident to all suits shall be in the discretion of the Court, and the
@@ -775,9 +669,6 @@ In Section 35, in sub-section (1) omit "Commercial".
 No. S.O. 1123(E) dated (18-3-2020) and vide Union Territory of Ladakh Reorganisation (Adaptation of
 Central Laws) Order, 2020, Notification No. S.O. 3774(E), dated (23-10-2020).]
 
----
-
-# Chapter: General
 ## Section 35A.: Compensatory costs in respect of false or vexatious claims or defences
 1[35A. Compensatory costs in respect of false or vexatious claims or defences.-- (1) If in any suit or other proceedings 2[including an execution proceeding but 3[excluding an appeal or a revision] any party objects to the claim or defence on the ground that the claim or defence or any part of it is, as against the objector, false or vexatious to the knowledge of the party by whom it has been put forward, and if thereafter, as against the objector, such claim or defence is disallowed, abandoned or withdrawn in whole or in part, the Court, 4[if it so thinks fit], may, after recording its reasons for holding such claim or defence to be false or vexatious, make an order for the payment to the object or by the party by whom such claim or defence has been put forward, of cost by way of compensation.
 
@@ -799,9 +690,6 @@ In Section 35A, omit sub-section (2).
 
 [Vide the Jammu and Kashmir Reorganization (Adaptation of Central Laws) Order, 2020, notification No. S.O. 1123(E) dated (18-3-2020) and vide Union Territory of Ladakh Reorganisation (Adaptation of Central Laws) Order, 2020, Notification No. S.O. 3774(E), dated (23-10-2020).]
 
----
-
-# Chapter: General
 ## Section 35B.: Costs for causing delay
 1[35B. Costs for causing delay.-- (1) If, on any date fixed for the hearing of a suit or for taking any step therein, a party to the suit
 
@@ -816,15 +704,9 @@ Explanation.-- Where separate defences have been raised by the defendant or grou
 
 (2) The costs, ordered to be paid under sub-section (1), shall not, if paid, be included in the costs awarded in the decree passed in the suit; but, if such costs are not paid, a separate order shall be drawn up indicating the amount of such costs and the names and addresses of the persons by whom such costs are payable and the order so drawn up shall be executable against such persons.]
 
----
-
-# Chapter: General
 ## Section 36: Application to orders
 1[36. Application to orders.-- The provisions of this Code relating to the execution of decrees (including provisions relating to payment under a decree) shall, so far as they are applicable, be deemed to apply to the execution of orders (including payment under an order).]
 
----
-
-# Chapter: General
 ## Section 37: Definition of Court which passed a decree
 The expression "Court which passed a decree," or words to that effect, shall, in relation to the execution of decrees, unless there is anything repugnant in the subject or context, be deemed to include,
 
@@ -834,15 +716,9 @@ The expression "Court which passed a decree," or words to that effect, shall, in
 
 1[Explanation.-- The Court of first instance does not cease to have jurisdiction to execute a decree merely on the ground that after the institution of the suit wherein the decree was passed or after the passing of the decree, any area has been transferred from the jurisdiction of that Court to the jurisdiction of any other Court; but, in every such case, such other Court shall also have jurisdiction to execute the decree, if at the time of making the application for execution of the decree it would have jurisdiction to try the said suit.]
 
----
-
-# Chapter: General
 ## Section 38: Court by which decree may be executed
 A decree may be executed either by the Court which passed it, or by the Court to which it is sent for execution.
 
----
-
-# Chapter: General
 ## Section 39: Transfer of decree
 (1) The Court which passed a decree may, on the application of the decreeholder, send it for execution to another Court 1
 [of competent jurisdiction], 
@@ -870,21 +746,12 @@ suit in which such decree was passed.]
 2[(4) Nothing in this section shall be deemed to authorise the Court which passed a decree to execute
 such decree against any person or property outside the local limits of its jurisdiction.]
 
----
-
-# Chapter: General
 ## Section 40: Transfer of decree to Court in another State
 Where a decree is sent for execution in another State, it shall be sent to such Court and executed in such manner as may be prescribed by rules in force in that State.
 
----
-
-# Chapter: General
 ## Section 41: Result of execution proceedings to be certified
 The Court to which a decree is sent for execution shall certify to the Court which passed it the fact of such execution, or where the former Court fails to execute the same the circumstances attending such failure.
 
----
-
-# Chapter: General
 ## Section 42: Powers of Court in executing transferred decree
 1[(1)] The Court executing a decree sent to it shall
 have the same powers in executing such decree as if it had been passed by itself. All persons is disobeying or
@@ -916,21 +783,12 @@ execution any of the following powers, namely:--
 against any person, other than such a person as is referred to in clause (b),or clause (c), of sub-rule (1)
 of rule 50 of Order XXI.]
 
----
-
-# Chapter: General
 ## Section 43: Execution of decrees passed by Civil Courts in places to which this Code does not extend
 1[43. Execution of decrees passed by Civil Courts in places to which this Code does not extend.-- Any decree passed by any Civil Court established in any part of India to which the provisions of this Code do not extend, or by any Court established or continued by the authority of the Central Government outside India, may, if it cannot be executed within the jurisdiction of the Court by which it was passed, be executed in the manner herein provided within the jurisdiction of any Court in the territories to which this Code extends.]
 
----
-
-# Chapter: General
 ## Section 44: Execution of decrees passed by Revenue Courts in places to which this Code does not extend
 1[44. Execution of decrees passed by Revenue Courts in places to which this Code does not extend.-- The State Government may, by notification in the Official Gazette, declare that the decrees of any Revenue Court in any part of India to which the provisions of this Code do not extend, or any class of such decrees, may be executed in the State as if they had been passed by Courts in that State.]
 
----
-
-# Chapter: General
 ## Section 44A.: Execution of decrees passed by Courts in reciprocating territory
 1[44A. Execution of decrees passed by Courts in reciprocating territory.--(1) Where a certified
 copy of a decree of any of the superior Courts of 2
@@ -958,15 +816,9 @@ Court under which a sum of money is payable, not being a sum payable in respect 
 charges of a like nature or in respect of a fine or other penalty, but shall in no case include an arbitration
 award, even if such an award is enforceable as a decree or judgment.]]
 
----
-
-# Chapter: General
 ## Section 45: Execution of decrees outside India
 1[45. Execution of decrees outside India.-- So much of the foregoing sections of this Part as empowers a Court to send a decree for execution to another Court shall be construed as empowering a Court in any State to send a decree for execution to any Court established 2 *** by the authority of the Central Government 3 [outside India] to which the State Government has by notification in the Official Gazette declared this section to apply.]
 
----
-
-# Chapter: General
 ## Section 46: Precepts
 (1) Upon the application of the decree-holder the Court which passed the decree may. whenever it thinks fit, issue a precept to any other Court which would be competent to execute such decree to attach any property belonging to the judgment-debtor and specified in the precept.
 
@@ -974,9 +826,6 @@ award, even if such an award is enforceable as a decree or judgment.]]
 
 Provided that no attachment under a precept shall continue for more than two months unless the period of attachment is extended by an order of the Court which passed the decree or unless before the determination of such attachment the decree has been transferred to the Court by which the attachment has been made and the decree-holder has applied for an order for the sale of such property.
 
----
-
-# Chapter: General
 ## Section 47: Questions to be determined by the Court executing decree
 (1) All questions arising between the parties to the suit in which the decree was passed, or their representatives, and relating to the execution, discharge or satisfaction of the decree, shall be determined by the Court executing the decree and not by a separate suit.
 
@@ -990,21 +839,12 @@ Explanation II.-- (a) For the purposes of this section, a purchaser of property 
 
 (b) all questions relating to the delivery of possession of such property to such purchaser or his representative shall be deemed to be questions relating to the execution, discharge or satisfaction of the decree within the meaning of this section.]
 
----
-
-# Chapter: General
 ## Section 48: [Repealed]
 [Execution barred in certain cases.] Rep. by the Limitation Act, 1963 (36 of 1963), s. 28 (w.e.f.1-1- 1964).
 
----
-
-# Chapter: General
 ## Section 49: Transferee
 Every transferee of a decree shall hold the same subject to the equities (if any) which the judgment-debtor might have enforced against the original decree-holder.
 
----
-
-# Chapter: General
 ## Section 50: Legal representative
 (1) Where a judgment-debtor dies before the decree has been fully satisfied,
 the holder of the decree may apply to the Court which passed it to execute the same against the legal
@@ -1016,9 +856,6 @@ purpose of ascertaining such liability, the Court executing the decree may, of i
 application of the decree-holder, compel such legal representative to produce such accounts as it thinks
 fit.
 
----
-
-# Chapter: General
 ## Section 51: Powers of Court to enforce execution
 Subject to such conditions and limitations as may be prescribed, the Court may, on the application of the decree-holder, order execution of the decree
 
@@ -1046,23 +883,14 @@ Subject to such conditions and limitations as may be prescribed, the Court may, 
 
 Explanation. In the calculation of the means of the judgment-debtor for the purposes of clause (b), there shall be left out of account any property which, by or under any law or custom having the force of law for the time being in force, is exempt from attachment in execution of the decree.]
 
----
-
-# Chapter: General
 ## Section 52: Enforcement of decree against legal representative
 (1) Where a decree is passed against a party as the legal representative of a deceased person, and the decree is for the payment of money out of the property of the deceased, it may be executed by the attachment and sale of any such property.
 
 (2) Where no such property remains in the possession of the judgment-debtor and he fails to satisfy the Court that he has duly applied such property of the deceased as is proved to have come into his possession, the decree may be executed against the judgment-debtor to the extent of the property in respect of which he has failed so to satisfy the Court in the same manner as if the decree had been against him personally.
 
----
-
-# Chapter: General
 ## Section 53: Liability of ancestral property
 For the purposes of section 50 and section 52, property in the hands of a son or other descendant which is liable under Hindu law for the payment of the debt of a deceased ancestor, in respect of which a decree has been passed, shall be deemed to be property of the deceased which has come to the hands of the son or other descendant as his legal representative.
 
----
-
-# Chapter: General
 ## Section 54: Partition of estate or separation of share
 Where the decree is for the partition of an undivided estate assessed to the payment of revenue to the Government, or for the separate possession of a share of such an estate, the partition of the estate or the separation of the share shall be made by the Collector or any gazetted subordinate of the Collector deputed by him in this behalf, in accordance with the law (if any) for the time being in force relating to the partition, or the separate possession of shares, of such estates.
 
@@ -1076,9 +904,6 @@ For Section 54, the following Section shall be substituted, namely.--
 
 [Vide Karnataka Act 36 of 1998, sec. 2.]
 
----
-
-# Chapter: General
 ## Section 55: Arrest and detention
 (1) A judgment-debtor may be arrested in execution of a decree at, any hour and on any day, and shall, as soon as practicable, be brought before the Court, and his detention may be in the civil prison of the district in which the Court ordering the detention is situate, or, where such civil prison does not afford suitable accommodation, in any other place which the State Government may appoint for the detention of persons ordered by the Courts of such district to be detained:
 
@@ -1096,21 +921,12 @@ Provided, fourthly, that, where the decree in execution of which a judgment-debt
 
 (4) Where a judgment-debtor expresses his intention to apply to be declared an insolvent and furnishes security, to the satisfaction of the Court, that he will within one month so apply, and that he will appear, when called upon, in any proceeding upon the application or upon the decree in execution of which he was arrested, the Court 2 [may release] him from arrest, and, if he fails so to apply and to appear, the Court may either direct the security to be realized or commit him to the civil prison in execution of the decree.
 
----
-
-# Chapter: General
 ## Section 56: Prohibition of arrest or detention of women in execution of decree for money
 Notwithstanding anything in this Part, the Court shall not order the arrest or detention in the civil prison of a woman in execution of a decree for the payment of money.
 
----
-
-# Chapter: General
 ## Section 57: Subsistence-allowance
 The State Government may fix scales, graduated according to rank, race and nationality, of monthly allowances payable for the subsistence of judgment-debtors.
 
----
-
-# Chapter: General
 ## Section 58: Detention and release
 (1) Every person detained in the civil prison in execution of a decree shall be so detained,
 
@@ -1122,9 +938,6 @@ The State Government may fix scales, graduated according to rank, race and natio
 
 (2) A judgment-debtor released from detention under this section shall not merely by reason of his release be discharged from his debt, but he shall not be liable to be re-arrested under the decree in execution of which he was detained in the civil prison.
 
----
-
-# Chapter: General
 ## Section 59: Release on ground of illness
 (1) At any time after a warrant for the arrest of a judgment-debtor has been issued the Court may cancel it on the ground of his serious illness.
 
@@ -1138,9 +951,6 @@ The State Government may fix scales, graduated according to rank, race and natio
 
 (4) A judgment-debtor released under this section may be re-arrested, but the period of his detention in civil prison shall not in the aggregate exceed that prescribed by section 58.
 
----
-
-# Chapter: General
 ## Section 60: Property liable to attachment and sale in execution of decree
 1(1) The following property is liable to attachment and sale in execution of a decree, namely, lands, houses or other buildings, goods, money, bank-notes, cheques, bills of exchange, hundis, promissory notes, Government securities, bonds or other securities for money, debts, shares in a corporation and, save as hereinafter mentioned, all other saleable property, movable or immovable, belonging to the judgment-debtor, or over which, or the profits of which, he has a disposing power which he may exercise for his own benefit, whether the same be held in the name of the judgment-debtor or by another person in trust for him or on his behalf:
 
@@ -1256,9 +1066,6 @@ Amendment of section 60, Central Act V of 1908.--In clause (g) of the proviso to
 
 [Vide Tamil Nadu Act XXXIV of 1950, s. 2]
 
----
-
-# Chapter: General
 ## Section 61: Partial exemption of agricultural produce
 The State Government 1
 *** may, by general or
@@ -1267,9 +1074,6 @@ class of agricultural produce, as may appear to the State Government to be neces
 providing until the next harvest for the due cultivation of the land and for the support of the judgmentdebtor and his family, shall, in the case of all agriculturists or of any class of agriculturists, be exempted
 from liability to attachment or sale in execution of a decree.
 
----
-
-# Chapter: General
 ## Section 62: Seizure of property in dwelling-house
 (I) No person executing any process under this Code directing or authorizing seizure of movable property shall enter any dwelling-house after sunset and before sunrise.
 
@@ -1277,9 +1081,6 @@ from liability to attachment or sale in execution of a decree.
 
 (3) Where a room in a dwelling-house is in the actual occupancy of a woman who, according to the customs of the country, does not appear in public, the person executing the process shall give notice to such woman that she is at liberty to withdraw; and, after allowing reasonable time for her to withdraw and giving her reasonable facility for withdrawing, he may enter such room for the purpose of seizing the property, using at the same time every precaution, consistent with these provisions, to prevent its clandestine removal.
 
----
-
-# Chapter: General
 ## Section 63: Property attached in execution of decrees of several Courts
 (1) Where property not in the custody of any Court is under attachment in execution of decrees of more Courts than one, the Court which shall receive or realize such property and shall determine any claim thereto and any objection to the attachment thereof shall be the Court of highest grade, or, where there is no difference in grade between such Courts, the Court under whose decree the property was first attached.
 
@@ -1287,9 +1088,6 @@ from liability to attachment or sale in execution of a decree.
 
 1[Explanation.-- For the purposes of sub-section (2), "proceeding taken by a Court" does not include an order allowing, to a decree-holder who has purchased property at a sale held in execution of a decree, set off to the extent of the purchase price payable by him.]
 
----
-
-# Chapter: General
 ## Section 64: Private alienation of property after attachment to be void
 1[(1)] Where an attachment has been made, any private transfer or delivery of the property attached or of any interest therein and any payment to the judgment-debtor of any debt, dividend or other monies contrary to such attachment, shall be void as against all claims enforceable under the attachment.
 
@@ -1297,22 +1095,13 @@ from liability to attachment or sale in execution of a decree.
 
 Explanation.For the purpose of this section, claims enforceable under an attachment include claims for the rateable distribution of assets.
 
----
-
-# Chapter: General
 ## Section 65: Purchaser's title
 Where immovable property is sold in execution of a decree and such sale has become absolute, the property shall be deemed to have vested in the purchaser from the time when the property is sold and not from the time when the sale becomes absolute.
 
----
-
-# Chapter: General
 ## Section 66: [Repealed]
 [Suit against purchaser not maintainable on ground of purchase being on behalf of plaintiff.]--Rep. by Act, 1988
 (45 of 1988) , s. 7 (w.e.f. 19-5-1988).
 
----
-
-# Chapter: General
 ## Section 67: Power for State Government to make rules as to sales of land in execution of decrees for payment of money
 1[(1)] The State Government 2 *** may, by notification in the Official Gazette, make rules for any local area imposing conditions in respect of the sale of any class of interests in land in execution of decrees for the payment of money, where such interest are so uncertain or undetermined as, in the opinion of the State Government, to make it impossible to fix their value.
 
@@ -1322,39 +1111,21 @@ Every notification issued in the exercise of the powers conferred by this sub-se
 
 4[(3) Every rule made under this section shall be laid, as soon as may be after it is made, before the State Legislature.]
 
----
-
-# Chapter: General
 ## Section 68: [Repealed]
 [Power to prescribe rules for transferring to collector execution of certain decrees.] — Rep. by the Code of Civil Procedure (Amendment) Act, 1956 (66 of 1956), s. 7.
 
----
-
-# Chapter: General
 ## Section 69: [Repealed]
 [Provisions of Third Schedule to apply.]— Rep. by s. 7 ibid. @/@
 
----
-
-# Chapter: General
 ## Section 70: [Repealed]
 [Rules of Procedure.] — Rep. by s. 7 ibid.
 
----
-
-# Chapter: General
 ## Section 71: [Repealed]
 [Jurisdiction of Civil Courts barred.]— Rep. by s. 7 ibid.
 
----
-
-# Chapter: General
 ## Section 72: [Repealed]
 [Collector to deemed to be acting judicially.] — Rep. by s. 7 ibid.
 
----
-
-# Chapter: General
 ## Section 73: Proceeds of execution sale to be rateably distributed among decree-holders
 (1) Where assets are held by a Court and more persons than one have, before the receipt of such assets, made application to the Court for the execution of decrees for the payment of money passed against the same judgment-debtor and have not obtained satisfaction thereof, the assets, after deducting the costs of realization, shall be rateably distributed among all such persons :
 
@@ -1378,15 +1149,9 @@ fourthly, rateably among the holders of decrees for the payment of money against
 
 (3) Nothing in this section affects any right of the Government.
 
----
-
-# Chapter: General
 ## Section 74: Resistance to execution
 Where the Court is satisfied that the holder of a decree for the possession of immovable property or that the purchaser of immovable property sold in execution of a decree has been resisted or obstructed in obtaining possession of the property by the judgment-debtor or some person on his behalf and that such resistance or obstruction was without any just cause, the Court may, at the instance of the decree-holder or purchaser, order the judgment-debtor or such other person to be detained in the civil prison for a term which may extend to thirty days and may further direct that the decree-holder or purchaser be put into possession of the property.
 
----
-
-# Chapter: General
 ## Section 75: Power of Court to issue commissions
 Subject to such conditions and limitations as may be prescribed, the Court may issue a commission
 
@@ -1404,25 +1169,16 @@ Subject to such conditions and limitations as may be prescribed, the Court may i
 
 (g) to perform any ministerial act.]
 
----
-
-# Chapter: General
 ## Section 76: Commission to another Court
 (1) A commission for the examination of any person may be issued to any Court (not being a High Court) situate in a State other than the State in which the Court of issue is situate and having jurisdiction in the place in which the person to be examined resides.
 
 (2) Every Court receiving a commission for the examination of any person under sub-section (1) shall examine him or cause him to be examined pursuant thereto, and the commission, when it has been duly executed, shall be returned together with the evidence taken under it to the Court from which it was issued, unless the order for issuing the commission has otherwise directed, in which case the commission shall be returned in terms of such order.
 
----
-
-# Chapter: General
 ## Section 77: Letter of request
 In lieu of issuing a commission the Court may issue a letter of request to
 examine a witness residing at any place not within 1
 [India]
 
----
-
-# Chapter: General
 ## Section 78: Commissions issued by foreign Courts
 1[78. Commissions issued by foreign Courts.-- Subject to such conditions and limitations as may be prescribed the provisions as to the execution and return of commissions for the examination of witnesses shall apply to commissions issued by or at the instance of
 
@@ -1432,9 +1188,6 @@ examine a witness residing at any place not within 1
 
 (c) Courts of any State or country outside India.]
 
----
-
-# Chapter: General
 ## Section 79: Suits by or against Government
 1[79. Suits by or against Government.--In a suit by or against the Government, the authority to be named as plaintiff or defendant, as the case may be, shall be
 
@@ -1442,9 +1195,6 @@ examine a witness residing at any place not within 1
 
 (b) in the case of a suit by or against a State Government, the State.]
 
----
-
-# Chapter: General
 ## Section 80: Notice
 1 [(1)] 2 [ Save as otherwise provided in sub-section (2), no suits 3 [shall be instituted] against the Government (including the Government of the State of Jammu and Kashmir)] or against a public officer in respect of any act purporting to be done by such public officer in his official capacity, until the expiration of two months next after notice in writing has been 4 [delivered to, or left at the office of]
 
@@ -1470,9 +1220,6 @@ Provided that the Court shall, if it is satisfied, after hearing the parties, th
 
 (b) the cause of action and the relief claimed by the plaintiff had been substantially indicated.]
 
----
-
-# Chapter: General
 ## Section 81: Exemption from arrest and personal appearance
 In a suit instituted against a public officer in respect of any act purporting to be done by him in his official capacity—
 
@@ -1480,9 +1227,6 @@ In a suit instituted against a public officer in respect of any act purporting t
 
 (b) where the Court is satisfied that the defendant cannot absent himself from his duty without detriment to the public service, it shall exempt him from appearing in person..
 
----
-
-# Chapter: General
 ## Section 82: Execution of decree
 1[(I) Where, in a suit by or against the Government or by or against a public officer in respect of any act purporting to be done by him in his official capacity, a decree is passed against the Union of India or a State or, as the case may be, the public officer, such decree shall not be executed except in accordance with the provisions of sub-section (2).]
 
@@ -1494,25 +1238,16 @@ In a suit instituted against a public officer in respect of any act purporting t
 
 (b) is capable of being executed under the provisions of this Code or of any other law for the time being in force as if it were a decree.]
 
----
-
-# Chapter: General
 ## Section 83: When aliens may sue
 1Alien enemies residing in India with the permission of the Central Government, and alien friends, may sue in any Court otherwise competent to try the suit, as if they were citizens of India, but alien enemies residing in India without such permission, or residing in a foreign country, shall not sue in any such Court.
 
 Explanation.-- Every person residing in a foreign country, the Government of which is at war with India and carrying on business in that country without a licence in that behalf granted by the Central Government, shall, for the purpose of this section, be deemed to be an alien enemy residing in a foreign country.
 
----
-
-# Chapter: General
 ## Section 84: When foreign States may sue
 A foreign State may sue in any competent Court:
 
 Provided that the object of the suit is to enforce a private right vested in the Ruler of such State or in any officer of such State in his public capacity.
 
----
-
-# Chapter: General
 ## Section 85: Persons specially appointed by Government to prosecute or defend on behalf of foreign Rulers
 (1) The Central Government may, at the request of the Ruler of a foreign State or at the request of any person competent in the opinion of the Central Government to act on behalf of such Ruler, by order, appoint any persons to prosecute or defend any suit on behalf of such Ruler, and any persons so appointed shall be deemed to be the recognized agents by whom appearances, acts and applications under this Code may be made or done on behalf of such Ruler.
 
@@ -1520,9 +1255,6 @@ Provided that the object of the suit is to enforce a private right vested in the
 
 (3) A person appointed under this section may authorize or appoint any other persons to make appearances and applications and do acts in any such suit or suits as if he were himself a party thereto.
 
----
-
-# Chapter: General
 ## Section 86: Suits against foreign Rulers, Ambassadors and Envoys
 (I) No. 1 *** foreign State may be sued in any Court otherwise competent to try the suit except with the consent of the Central Government certified in writing by a Secretary to that Government :
 
@@ -1564,17 +1296,11 @@ Provided that a person may, as a tenant of immovable property, sue without such 
 
 (6) Where a request is made to the Central Government for the grant of any consent referred to in subsection (1), the Central Government shall, before refusing to accede to the request in whole or in part, give to the person making the request a reasonable opportunity of being heard.]
 
----
-
-# Chapter: General
 ## Section 87: Style of foreign Rulers as parties to suits
 The Ruler of a foreign State may sue, and shall be sued, in the name of his State:
 
 Provided that in giving the consent referred to in section 86, the Central Government may direct that the Ruler may be sued in the name of an agent or in any other name.
 
----
-
-# Chapter: General
 ## Section 87A.: Definitions of foreign State and Ruler
 (1) In this Part,—
 
@@ -1588,9 +1314,6 @@ Provided that in giving the consent referred to in section 86, the Central Gover
 
 (b) that a person has or has not been recognized by the Central Government to be the head of a State.
 
----
-
-# Chapter: General
 ## Section 87B.: Application of sections 85 and 86 to Rulers of former Indian States
 1[(I) In the case of any suit by or against the Ruler of any former Indian State which is based wholly or in part upon a cause of action which arose before the commencement of the Constitution or any proceeding arising out of such suit, the provisions of section 85 and sub-sections (1) and (3) of section 86 shall apply in relation to such Ruler as they apply in relation to the Ruler of a foreign State.]
 
@@ -1602,17 +1325,11 @@ Provided that in giving the consent referred to in section 86, the Central Gover
 
 (c) "Ruler", in relation to a former Indian State, has the same meaning as in article 363 of the Constitution.]
 
----
-
-# Chapter: General
 ## Section 88: Where interpleader-suit may be instituted
 Where two or more persons claim adversely to one another the same debts, sum of money or other property, movable or immovable, from another person, who claims no interest therein other than for charges or costs and who is ready to pay or deliver it to the rightful claimant, such other person may institute a suit of interpleader against all the claimants for the purpose of obtaining a decision as to the person to whom the payment or delivery shall be made and of obtaining indemnity for himself :
 
 Provided that where any suit is pending in which the rights of all parties can properly be decided, no such suit of interpleader shall be instituted.
 
----
-
-# Chapter: General
 ## Section 89: Settlement of disputes outside the Court
 1[89. Settlement of disputes outisde the Court.--(1) Where it appears to the Court that there exist elements of a settlement which may be acceptable to the parties, the Court shall formulate the terms of settlement and give them to the parties for their observations and after receiving the observations of the parties, the Court may reformulate the terms of a possible settlement and refer the same for:--
 
@@ -1634,15 +1351,9 @@ Provided that where any suit is pending in which the rights of all parties can p
 
 (d) for mediation, the Court shall effect a compromise between the parties and shall follow such procedure as may be prescribed.]
 
----
-
-# Chapter: General
 ## Section 90: Power to state case for opinion of Court
 Where any persons agree in writing to state a case for the opinion of the Court, then the Court shall try and determine the same in the manner prescribed.
 
----
-
-# Chapter: General
 ## Section 91: Public nuisances and other wrongful acts affecting the public
 1 ,2[(1) In the case of a public nuisance or other wrongful act affecting, or likely to affect, the public, a suit for a declaration and injunction or for such other relief as may be appropriate in the circumstances of the case, may be instituted,
 
@@ -1652,9 +1363,6 @@ Where any persons agree in writing to state a case for the opinion of the Court,
 
 (2) Nothing in this section shall be deemed to limit or otherwise affect any right of suit which may exist independently of its provisions.
 
----
-
-# Chapter: General
 ## Section 92: Public charities
 1(1) In the case of any alleged breach of any express or constructive trust created for public purposes of a charitable or religious nature, or where the direction of the Court is deemed necessary for the administration of any such trust, the Advocate-General, or two or more persons having an interest in the trust and having obtained the 2 [leave of the Court], may institute a suit, whether contentious or not, in the principal Civil Court of original jurisdiction or in any other Court empowered in that behalf by the State Government within the local limits of whose jurisdiction the whole or any part of the subject-matter of the trust is situate to obtain a decree:
 
@@ -1702,18 +1410,12 @@ d) directing accounts and inquiries;
 
 (iv) ceased in any other way to provide a suitable and effective method of using the property available by virtue of the trust, regard being had to the spirit of the trust.]
 
----
-
-# Chapter: General
 ## Section 93: Exercise of powers of Advocate-General outside presidency-towns
 The powers conferred by
 sections 91 and 92 on the Advocate-General may, outside the presidency-towns, be, with the previous
 sanction of the State Government, exercised also by the Collector or by such officer as the State
 Government may appoint in this behalf.
 
----
-
-# Chapter: General
 ## Section 94: Supplemental proceedings
 In order to prevent the ends of justice from being defeated the Court may, if it is so prescribed,—
 
@@ -1727,9 +1429,6 @@ In order to prevent the ends of justice from being defeated the Court may, if it
 
 (e) make such other interlocutory orders as may appear to the Court to be just and convenient.
 
----
-
-# Chapter: General
 ## Section 95: Compensation for obtaining arrest, attachment or injunction on insufficient ground
 (1) Where, in any suit in which an arrest or attachment has been effected or a temporary injunction granted under the last preceding section,--
 
@@ -1743,9 +1442,6 @@ Provided that a Court shall not award, under this section, an amount exceeding t
 
 (2) An order determining any such application shall bar any suit for compensation in respect of such arrest, attachment or injunction.
 
----
-
-# Chapter: General
 ## Section 96: Appeal from original decree
 (1) Save where otherwise expressly provided in the body of this Code or by any other law for the time being in force, an appeal shall lie from every decree passed by any Court exercising original jurisdiction to the Court authorized to hear appeals from the decisions of such Court.
 
@@ -1755,15 +1451,9 @@ Provided that a Court shall not award, under this section, an amount exceeding t
 
 1[(4) No appeal shall lie, except on a question of law, from a decree in any suit of the nature cognizable by Courts of Small Causes, when the amount or value of the subject-matter of the original suit does not exceed 2 [ten thousand rupees.]]
 
----
-
-# Chapter: General
 ## Section 97: Appeal from final decree where no appeal from preliminary decree
 Where any party aggrieved by a preliminary decree passed after the commencement of this Code does not appeal from such decree, he shall be precluded from disputing its correctness in any appeal which may be preferred from the final decree.
 
----
-
-# Chapter: General
 ## Section 98: Decision where appeal heard by two or more Judges
 (1) Where an appeal is heard by a Bench of two or more Judges, the appeal shall be decided in accordance with the opinion of such Judges or of the majority (if any) of such Judges.
 
@@ -1773,23 +1463,14 @@ Provided that where the Bench hearing the appeal is 1[composed of two or other e
 
 2[(3) Nothing in this section shall be deemed to alter or otherwise affect any provision of the letters to patent of any High Court.]
 
----
-
-# Chapter: General
 ## Section 99: No decree to be reversed or modified for error or irregularity not affecting merits or jurisdiction
 No decree shall be reversed or substantially varied, nor shall any case be remanded, in appeal on account of any misjoinder 1 [or non-joinder] of parties or causes of action or any error, defect or irregularity in any proceedings in the suit, not affecting the merits of the case or the jurisdiction of the Court :
 
 2[Provided that nothing in this section shall apply to non-joinder of a necessary party.]
 
----
-
-# Chapter: General
 ## Section 99A.: No order under section 47 to be reversed or modified unless decision of the case is prejudicially affected
 1[99A. No order under section 47 to be reversed or modified unless decision of the case is prejudicially affected.--Without prejudice to the generality of the provisions of section 99, no order under section 47 shall be reversed or substantially varied, on account of any error, defect or irregularity in any proceeding relating to such order, unless such error, defect or irregularity has prejudicially affected the decision of the case.]
 
----
-
-# Chapter: General
 ## Section 100: Second appeal
 1[100. Second appeal.--(1) Save as otherwise expressly provided in the body of this Code or by any other law for the time being in force, an appeal shall lie to the High Court from every decree passed in appeal by any Court subordinate to the High Court, if the High Court is satisfied that the case involves a substantial question of law.
 
@@ -1813,27 +1494,15 @@ In sub-section (1) of section 100 of the Principal Act, after clause (c), the fo
 
 [Vide Kerala Act 13 of 1957 sec. 4.]
 
----
-
-# Chapter: General
 ## Section 100A.: No further appeal in certain cases
 1[100A. No further appeal in certain cases.--Notwithstanding anything contained in any Letters Patent for any High Court or in any instrument having the force of law or in any other law for the time being in force, where any appeal from an original or appellate decree or order is heard and decided by a Single Judge of a High Court, no further appeal shall lie from the judgment and decree of such Single Judge.]
 
----
-
-# Chapter: General
 ## Section 101: Second appeal on no other grounds
 No second appeal shall lie except on the ground mentioned in section 100.
 
----
-
-# Chapter: General
 ## Section 102: No second appeal in certain cases
 1[102. No second appeal in certain cases.--No second appeal shall lie from any decree, when the subject matter of the original suit is for recovery of money not exceeding twenty-five thousand rupees.]
 
----
-
-# Chapter: General
 ## Section 103: Power of High Court to determine issue of fact
 1[103. Power of High Court to determine issue of fact.--In any second appeal, the High Court
 may, if the evidence on the record is sufficient, determine any issue necessary for the disposal of the
@@ -1845,9 +1514,6 @@ instance and the lower Appellate Court, or
 (b) which has been wrongly determined by such Court or Courts by reason of a decision on such
 question of law as is referred to in section 100.]
 
----
-
-# Chapter: General
 ## Section 104: Orders from which appeal lies
 (1) An appeal shall lie from the following orders, and save as otherwise expressly provided in the body of this Code or by any law for the time being in force, from no other orders:---
 
@@ -1866,23 +1532,14 @@ question of law as is referred to in section 100.]
 
 (2) No appeal shall lie from any order passed in appeal under this section.
 
----
-
-# Chapter: General
 ## Section 105: Other orders
 (1) Save as otherwise expressly provided, no appeal shall lie from any order made by a Court in the exercise of its original or appellate jurisdiction; but where a decree is appealed from, any error, defect or irregularity in any order, affecting the decision of the case, may be set forth as a ground of objection in the memorandum of appeal.
 
 (2) Notwithstanding anything contained in sub-section (1), where any party aggrieved by an order of remand 1 *** from which an appeals lies does not appeal therefrom, he shall thereafter be precluded from disputing its correctness.
 
----
-
-# Chapter: General
 ## Section 106: What Courts to hear appeals
 Where an appeal from any order is allowed it shall lie to the Court to which an appeal would lie from the decree in the suit in which such order was made, or where such order is made by a Court (not being a High Court) in the exercise of appellate jurisdiction, then to the High Court.
 
----
-
-# Chapter: General
 ## Section 107: Powers of Appellate Court
 (1) Subject to such conditions and limitations as may be prescribed, an Appellate Court shall have power—
 
@@ -1896,9 +1553,6 @@ Where an appeal from any order is allowed it shall lie to the Court to which an 
 
 (2) Subject as aforesaid, the Appellate Court shall have the same powers and shall perform as nearly as may be the same duties as are conferred and imposed by this Code on Courts of original jurisdiction in respect of suits instituted therein.
 
----
-
-# Chapter: General
 ## Section 108: Procedure in appeals from appellate decrees and orders
 The provisions of this Part relating to appeals from original decrees shall, so far as may be, apply to appeals—
 
@@ -1906,9 +1560,6 @@ The provisions of this Part relating to appeals from original decrees shall, so 
 
 (b) from orders made under this Code or under any special or local law in which a different procedure is not provided.
 
----
-
-# Chapter: General
 ## Section 109: When appeals lie to the Supreme Court
 1[109. When appeals lie to the Supreme Court.-- Subject to the provisions in Chapter IV of Part V of
 the Constitution and such rules as may, from time to time, be made by the Supreme Court regarding appeals
@@ -1918,27 +1569,15 @@ from any judgment, decree or final order in a civil proceeding of a High Court, 
 (i) that the case involves a substantial question of law of general importance; and
 (ii) that in the opinion of the High Court the said question needs to be decided by the Supreme Court.]
 
----
-
-# Chapter: General
 ## Section 110: [Omitted]
 [Value of subject matters.] Omitted by the Code of Civil Procedure (Amendment) Act, 1973 (49 of 1973), s. 3 (w.e.f. 29-11-1973).
 
----
-
-# Chapter: General
 ## Section 111: [Omitted]
 [Bar of certain appeals.] omitted by the A.O. 1950.
 
----
-
-# Chapter: General
 ## Section 111A.: [Omitted]
 1[[Appeals to Federal Court.] Rep. by the Federal Court Act, 1941 (21 of 1941), s. 2.
 
----
-
-# Chapter: General
 ## Section 112: Savings
 1[(1) Nothing contained in this Code shall be deemed—
 
@@ -1948,9 +1587,6 @@ from any judgment, decree or final order in a civil proceeding of a High Court, 
 
 (2) Nothing herein contained applies to any matter of criminal or admiralty or vice-admiralty jurisdiction or to appeals from orders and decrees of Prize Courts.
 
----
-
-# Chapter: General
 ## Section 113: Reference to High Court
 Subject to such conditions and limitations as may be prescribed, any Court may state a case and refer the same for the opinion of the High Court, and the High Court may make such order thereon as it thinks fit:
 
@@ -1958,9 +1594,6 @@ Subject to such conditions and limitations as may be prescribed, any Court may s
 
 Explanation.In this section,"Regulation" means any Regulation of the Bengal, Bombay or Madras Code or Regulation as defined in the General Clauses Act,1897, (10 of 1897) or in the General Clauses Act of a State.]
 
----
-
-# Chapter: General
 ## Section 114: Review
 Subject as aforesaid, any person considering himself aggrieved—
 
@@ -1972,9 +1605,6 @@ Subject as aforesaid, any person considering himself aggrieved—
 
 may apply for a review of judgment to the Court which passed the decree or made the order, and the Court may make such order thereon as it thinks fit.
 
----
-
-# Chapter: General
 ## Section 115: Revision
 1[(1)] The High Court may call for the record of any case which has been decided by any Court subordinate to such High Court and in which no appeal lies thereto, and if such subordinate Court appears
 
@@ -2046,29 +1676,17 @@ Explanation--In this section, the expression, "any case which has been decided" 
 
 [Vide the Orissa Act 14 of 2010, s. 2]
 
----
-
-# Chapter: General
 ## Section 116: Part to apply only to certain High Courts
 1, 2This Part applies only to High Courts 2 [not being the court of a Judicial Commissioner].
 
----
-
-# Chapter: General
 ## Section 117: Application of Code to High Courts
 Save as provided in this Part or in Part X or in rules, the provisions of this Court shall apply to such High Courts.
 
----
-
-# Chapter: General
 ## Section 118: Execution of decree before ascertainment of costs
 Where any such High Court considers it necessary that a decree passed in the exercise of its original civil jurisdiction should be executed before the amount of the costs incurred in the suit can be ascertained by taxation, the Court may order that the decree shall be executed forthwith, except as to so much thereof as relates to the costs;
 
 and, as to so much thereof as relates to the costs, that the decree may be executed as soon as the amount of the costs shall be ascertained by taxation.
 
----
-
-# Chapter: General
 ## Section 119: Unauthorised persons not to address Court
 Nothing in this Code shall be deemed to authorize
 any person on behalf of another to address the Court in the exercise of its original civil jurisdiction, or to
@@ -2076,29 +1694,17 @@ examine witnesses, except where the Court shall have in the exercise of the powe
 authorized him so to do, or to interfere with the power of the High Court to make rules concerning
 advocates, vakils and attorneys.
 
----
-
-# Chapter: General
 ## Section 120: Provisions not applicable to High Court in original civil jurisdiction
 (1)The following provisions shall not apply to the High Court in the exercise of its original civil jurisdiction, namely, sections 16, 17 and 20.
 
 1* * * * *
 
----
-
-# Chapter: General
 ## Section 121: Effect of rules in First Schedule
 The rules in a First Schedule shall have effect as if enacted in the body of this Code until annulled or altered in accordance with the provisions of this Part.
 
----
-
-# Chapter: General
 ## Section 122: Power of certain High Courts to make rules
 1[High Courts 2 [not being the Court of a Judicial Commissioner]] 3 *** may, from time to time after previous publication, make rules regulating their own procedure and the procedure of the Civil Courts subjects to their superintendence, and may by such rules annul, alter or add to all or any of the rules in the First Schedule.
 
----
-
-# Chapter: General
 ## Section 123: Constitution of Rule Committees in certain States
 (1) A Committee, to be called the Rule Committee, shall be constituted at 1[the town which is the usual place of sitting of each of the High Courts 2*** referred to in section 122].
 
@@ -2139,18 +1745,12 @@ Amendment of section 123, Central Act V of 1908.--In section (2) of section 123 
 
 [Vide Tamil Nadu Act 15 of 1970, s. 2]
 
----
-
-# Chapter: General
 ## Section 124: Committee to report to High Court
 Every Rule Committee shall make a report to the High
 Court established at the town at which it is constituted on any proposal to annul, alter or add to the rules
 in the First Schedule or to make new rules, and before making any rules under section 122 the High Court
 shall take such report into consideration.
 
----
-
-# Chapter: General
 ## Section 125: Power of other High Courts to make rules
 High Courts, other than the Courts specified in
 section 122, may exercise the powers conferred by that section in such manner and subject to such
@@ -2160,21 +1760,12 @@ conditions 1
 Provided that any such High Court may, after previous publication, make a rule extending within the
 local limits of its jurisdiction any rules which have been made by any other High Court.
 
----
-
-# Chapter: General
 ## Section 126: Rules to be subject to approval
 1[Rules made under the foregoing provisions shall be subject to the previous approval of the Government of the State in which the Court whose procedure the rules regulate is situate or, if that Court is not situate in any State, to the previous approval of 2 [Central Government.]]
 
----
-
-# Chapter: General
 ## Section 127: Publication of rules
 Rules so made and 1 [approved] shall be published in the 2 [Official Gazette], and shall from the date of publication or from such other date as may be specified have the same force and effect, within the local limits of the jurisdiction of the High Court which made them, as if they had been contained in the First Schedule.
 
----
-
-# Chapter: General
 ## Section 128: Matters for which rules may provide
 (1) Such rules shall be not inconsistent with the provisions in the body of this code, but, subject thereto, may provide for any matters relating to the procedure of Civil Courts.
 
@@ -2212,35 +1803,20 @@ on a trust; or
 
 (j) all forms, registers, books, entries and accounts which may be necessary or desirable for the transaction of the business of Civil Courts.
 
----
-
-# Chapter: General
 ## Section 129: Power of High Courts to make rules as to their original Civil procedure
 Notwithstanding anything in this Code, any High Court 1 [not being the Court of a Judicial Commissioner] may make such rules not inconsistent with the Letters Patent 2 [or order] 3 [or other law] establishing it to regulate its own procedure in the exercise of its original civil jurisdiction as it shall think fit, and nothing herein contained shall affect the validity of any such rules in force at the commencement of this Code.
 
----
-
-# Chapter: General
 ## Section 130: Power of other High Courts to make rules as to matters other than procedure
 1[A High Court 2[not being a High Court to which section 129 applies] may, with the previous approval of the State Government, make with respect to any matter other than procedure any rule which a High Court 3[for a 4*** State] might under 5[article 227 of the Constitution] make with respect to any such matter for any part of the territories under its jurisdiction which is not included within the limits of a presidency town.]
 
----
-
-# Chapter: General
 ## Section 131: Publication of rules
 Rules made in accordance with section 129 or section 130 shall be published in the 1[Official Gazette] and shall from the date of publication or from such other date as may be specified have the force of law.
 
----
-
-# Chapter: General
 ## Section 132: Exemption of certain women from personal appearance
 (1) Women who, according to the customs and manners of the country, ought not to be compelled to appear in public shall be exempt from personal appearance in Court.
 
 (2) Nothing herein contained shall be deemed to exempt such women from arrest in execution of civil process in any case in which the arrest of women is not prohibited by this Code.
 
----
-
-# Chapter: General
 ## Section 133: Exemption of other persons
 1[(1)The following persons shall be entitled to exemption from personal appearance in Court, namely:--
 (i) the President of India;
@@ -2269,15 +1845,9 @@ Rules made in accordance with section 129 or section 130 shall be published in t
 
 (3)Where any person 3*** claims the privilege of such exemption, and it is consequently necessary to examine him by commission, he shall pay the costs of that commission, unless the party requiring his evidence pays such costs.
 
----
-
-# Chapter: General
 ## Section 134: Arrest other than in execution of decree
 The provisions of sections 55, 57 and 59 shall apply, so far as may be, to all persons arrested under this Code.
 
----
-
-# Chapter: General
 ## Section 135: Exemption from arrest under civil process
 (1) No Judge, Magistrate or other judicial officer shall be liable to arrest under civil process while going to, presiding in, or returning from, his Court.
 
@@ -2285,9 +1855,6 @@ The provisions of sections 55, 57 and 59 shall apply, so far as may be, to all p
 
 (3) Nothing in sub-section (2) shall enable a judgment-debtor to claim exemption from arrest under an order for immediate execution or where such judgment-debtor attends to show cause why he should not be committed to prison in execution of a decree.
 
----
-
-# Chapter: General
 ## Section 135A.: Exemption of members of legislative bodies from arrest and detention under civil process
 1[135A. Exemption of members of legislative bodies from arrest and detention under civil process-- 2[(1) No person shall be liable to arrest or detention in prison under civil process--
 
@@ -2323,9 +1890,6 @@ and during the forty days before and after such meeting, sitting or conference.]
 
 (2) A person released from detention under sub-section (1) shall, subject to the provisions, of the said sub-section, be liable to re-arrest and to the further detention to which he would have been liable if he had not been released under the provisions of sub-section (1).]
 
----
-
-# Chapter: General
 ## Section 136: Procedure where person to be arrested or property to be attached is out side district
 (1) Where an application is made that any person shall be arrested or that any property shall be attached under any provision of this Code not relating to the execution of decrees, and such person resides or such property is situate outside the local limits of the jurisdiction of the Court to which the application is made, the Court may, in its discretion, issue, a warrant of arrest of make an order of attachment, and send to the District Court within the local limits of whose jurisdiction such person or property resides or is situate a copy of the warrant or order, together with the probable amount of the costs of the arrest or attachment.
 
@@ -2335,9 +1899,6 @@ and during the forty days before and after such meeting, sitting or conference.]
 
 (4) Where a person to be arrested or movable property to be attached under this section is within the local limits of the ordinary original civil jurisdiction of the High Court of Judicature at Fort William in Bengal or at Madras or at Bombay, 1 *** the copy of the warrant of arrest or of the order of attachment, and the probable amount of the costs of the arrest or attachment, shall be sent to the Court of SmallCauses of Calcutta, Madras 2 [or Bombay], as the case may be, and that Court, on receipt of the copy and amount, shall proceed as if it were the District Court.
 
----
-
-# Chapter: General
 ## Section 137: Language of subordinate Courts
 (1) The language which, on the commencement of this Code, is the language of any Court subordinate to a High Court shall continue to be the language of such subordinate Court until the State Government otherwise directs.
 
@@ -2345,17 +1906,11 @@ and during the forty days before and after such meeting, sitting or conference.]
 
 (3) Where this Court requires or allows anything other that the recording of evidence to be done in writing in any such Court, such writing may be in English; but if any party or his pleader is unacquainted with English a translation into the language of the Court shall, at his request, be supplied to him; and the Court shall make such order as it thinks fit in respect of the payment of the costs of such translation.
 
----
-
-# Chapter: General
 ## Section 138: Power of High Court to require evidence to be recorded in English
 1[138. Power of High Court to require evidence to be recorded in English.-- (1) The 2[High Court] may, by notification in the Official Gazette, direct with respect to any Judge specified in the notification, or falling under a description set forth therein, that evidence in cases in which an appeal is allowed shall be taken down by him in the English language and in manner prescribed.
 
 (2) Where a Judge is prevented by any sufficient reason from complying with a direction under sub-section (1), he shall record the reason and cause the evidence to be taken down in writing from his dictation in open Court.
 
----
-
-# Chapter: General
 ## Section 139: Oath on affidavit by whom to be administered
 In the case of any affidavit under this Code—
 
@@ -2369,39 +1924,24 @@ In the case of any affidavit under this Code—
 
 may administer the oath to the deponent.
 
----
-
-# Chapter: General
 ## Section 140: Assessors in causes of salvage, etc
 (1) In any admiralty or vice-admiralty cause of salvage to wage or collision the Court, whether it be exercising its original or its appellate jurisdiction, may, if it thinks fit, and shall upon request of either party to such cause, summon to its assistance, in such manner as it may direct or as may be prescribed, two competent assessors; and such assessors shall attend and assist accordingly.
 
 (2) Every such assessor shall receive such fees for his attendance, to be paid by such of the parties as the Court may direct or as may be prescribed.
 
----
-
-# Chapter: General
 ## Section 141: Miscellaneous proceedings
 The procedure provided in this Code in regard to suits shall be followed, as far as it can be made applicable, in all proceedings in any Court of civil jurisdiction.
 
 1[Explanation.— In this section, the expression "proceedings" includes proceedings under Order IX, but does not include anyproceedings under article 226 of the Constitution.]
 
----
-
-# Chapter: General
 ## Section 142: Orders and notices to be in writing
 All orders and notices served on or given to any person under the provisions of this Code shall be in writing.
 
----
-
-# Chapter: General
 ## Section 143: Postage
 Postage, where chargeable on a notice, summons or letter issued under this Code and forwarded by post, and the fee for registering the same, shall be paid within a time to be fixed before the communication is made:
 
 Provided that the State Government 1 *** may remit such postage, or fee, or both, or may prescribe a scale of court-fees to be levied in lieu thereof.
 
----
-
-# Chapter: General
 ## Section 144: Application for restitution
 (1)Where and in so far as a decree 1 [or an order] is 2 [varied or reversed in any appeal, revision or other proceeding or is set aside or modified in any suit instituted for the purpose, the Court which passed the decree or order] shall, on the application of any party entitled to any benefit by way of restitution or otherwise, cause such restitution to be made as will, so far as may be, place the parties in the position which they would have occupied but for such decree 1 [or order] or 3 [such part thereof as has been varied, reversed, set aside or modified]; and for this purpose, the Court may make any orders, including orders for the refund of costs and for the payment of interest, damages, compensation and mesne profits, which are properly 4 [consequential on such variation, reversal, setting aside or modification of the decree or order].
 
@@ -2415,9 +1955,6 @@ Provided that the State Government 1 *** may remit such postage, or fee, or both
 
 (2) No suit shall be instituted for the purpose of obtaining any restitution or other relief which could be obtained by application under sub-section (1).
 
----
-
-# Chapter: General
 ## Section 145: Enforcement of liability of surety
 Where any person 1 [has furnished security or given a guarantee]--
 
@@ -2438,33 +1975,21 @@ and such person shall, be deemed to be a party within the meaning of section 47]
 
 Provided that such notice as the Court in each case thinks sufficient has been given to the surety.
 
----
-
-# Chapter: General
 ## Section 146: Proceedings by or against representatives
 Save as otherwise provided by this Code or by
 any law for the time being in force, where any proceeding may be taken or application made by or against
 any person then the proceeding may be taken or the application may be made by or against any person
 claiming under him.
 
----
-
-# Chapter: General
 ## Section 147: Consent or agreement by persons under disability
 In all suits to which any person under disability is a party, any consent or agreement, as to any proceeding shall, if given or made with the express leave of the Court by the next friend or guardian for the suit, have the same force and effect as if such person, were under no disability and had given such consent or made such agreement.
 
----
-
-# Chapter: General
 ## Section 148: Enlargement of time
 Where any period is fixed or granted by the Court for the doing of any act
 prescribed or allowed by this Code, the Court may, in its discretion, from time to time, enlarge such period,
 1
 [not exceeding thirty days in total,] even though the period originally fixed or granted may have expired.
 
----
-
-# Chapter: General
 ## Section 148A.: Right to lodge a caveat
 1[148 A. Right to lodge a caveat.-- (1)Where an application is expected to be made, or has been made, in a suit or proceeding instituted, or about to be instituted, in a Court , any person claiming a right to appear before the Court on the hearing of such application may lodge a caveat in respect thereof.
 
@@ -2476,42 +2001,24 @@ prescribed or allowed by this Code, the Court may, in its discretion, from time 
 
 (5) Where a caveat has been lodged under sub-section (1), such caveat shall not remain in force after the expiry of ninety days from the date on which it was lodged unless the application referred to in sub-section (1) has been made before the expiry of the said period.]
 
----
-
-# Chapter: General
 ## Section 149: Power to make up deficiency of court-fees
 Where the whole or any part of any fee prescribed for any document by the law for the time being in force relating to court-fees has not been paid, the Court may, in its discretion, at any stage, allow the person, by whom such fee is payable, to pay the whole or part, as the case may be, of such court-fee; and upon such payment the document, in respect of which fee is payable, shall have the same force and effect as if such fee had been paid in the first instance.
 
----
-
-# Chapter: General
 ## Section 150: Transfer of business
 Save as otherwise provided, where the business of any Court is transferred
 to any other Court, the Court to which the business is so transferred shall have the same powers and shall
 perform the same duties as those respectively conferred and imposed by or under this Code upon the Court
 from which the business was so transferred.
 
----
-
-# Chapter: General
 ## Section 151: Saving of inherent powers of Court
 Nothing in this Code shall be deemed to limit or otherwise affect the inherent power of the Court to make such orders as may be necessary for the ends of justice or to prevent abuse of the process of the Court.
 
----
-
-# Chapter: General
 ## Section 152: Amendment of judgments, decrees or orders
 Clerical or arithmetical mistakes in judgments, decrees or orders or errors arising therein from any accidental slip or omission may at any time be corrected by the Court either of its own motion or on the application of any of the parties.
 
----
-
-# Chapter: General
 ## Section 153: General power to amend
 The Court may at any time, and on such terms as to costs or otherwise as it may think fit, amend any defect or error in any proceeding in a suit ; and all necessary amendments shall be made for the purpose of determining the real question or issue raised by or depending on such proceeding.
 
----
-
-# Chapter: General
 ## Section 153A.: Power to amend decree or order where appeal is summarily dismissed
 1[153A. Power to amend decree or order where appeal is summarily dismissed.-- Where an
 Appellate Court dismisses an appeal under rule 11 of Order XLI, the power of the Court to amend, under
@@ -2519,47 +2026,27 @@ section 152, the decree or order appealed against may be exercised by the Court 
 or order in the first, instance, notwithstanding that the dismissal of the appeal has the effect of confirming the
 decree or order, as the case may be, passed by the Court of first instance.
 
----
-
-# Chapter: General
 ## Section 153B.: Place of trial to be deemed to be open Court
 The place in which any Civil Court is held for the purpose of trying any suit shall be deemed to be an open Court, to which the public generally may have access so far as the same can conveniently contain them:
 
 Provided that the presiding Judge may, if he thinks fit, order at any stage of any inquiry into or trial of any particular case, that the public generally, or any particular person, shall not have access to, or be or remain in, the room or building used by the Court.]
 
----
-
-# Chapter: General
 ## Section 154: [Repealed]
 [Saving of present right of appeal.] Rep. by the Repealing and Amending Act, 1952 (48 of 1952), s. 2 and the First Schedule.
 
----
-
-# Chapter: General
 ## Section 155: [Repealed]
 [Amendment of certain Acts.] Rep. by s. 2 and the First Schedule, ibid.
 
----
-
-# Chapter: General
 ## Section 156: [Repealed]
 [Repeals.] Rep. by the Second Repealing and Amending Act, 1914 (17 of1914). s. 3 and the Second Schedule.
 
----
-
-# Chapter: General
 ## Section 157: Continuance of orders under repealed enactments
 Notifications published, declarations and rules made, places appointed, agreements filed, scales prescribed, forms framed, appointments made and powers conferred under Act VIII of 1859 or under any Code of Civil Procedure or any Act amending the same or under any other enactment hereby repealed shall, so far as they are consistent with this Code, have the same force and effect as if they had been respectively published, made, appointed, filed, prescribed, framed and conferred under this Code and by the authority empowered thereby in such behalf.
 
----
-
-# Chapter: General
 ## Section 158: Reference to Code of Civil Procedure and other repealed enactments
 In every enactment
 or notification passed or issued before the commencement of this Code in which reference is made to or
 to any Chapter or section of Act VIII of 1859 or any Code of Civil Procedure or any Act amending the
 same or any other enactment hereby repealed, such reference shall, so far as may be practicable, ben
 to be made to this Code or to its corresponding Part, Order, section or rule.
-
----
 

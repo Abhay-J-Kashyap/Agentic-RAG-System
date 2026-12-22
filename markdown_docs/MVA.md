@@ -1,4 +1,3 @@
-# Chapter: General
 ## Section 1: Short title, extent and commencement
 (1) This Act may be called the Motor Vehicles Act, 1988.
 
@@ -6,9 +5,6 @@
 
 (3) It shall come into force on such date1 as the Central Government may, by notification in the Official Gazette, appoint; and different dates may be appointed for different State and any reference in this Act to the commencement of this Act shall, in relation to a States, be construed as a reference to the coming into force of this Act in that State.
 
----
-
-# Chapter: General
 ## Section 2: Definitions
 In this Act, unless context otherwise requires,--
 
@@ -152,31 +148,19 @@ Explanation.--For the purposes of this clause, "road transport service" means a 
 
 (49) "weight" means the total weight transmitted for the time being by the wheels of a vehicle to the surface on which the vehicle rests 10[or moves].
 
----
-
-# Chapter: General
 ## Section 2A: e-cart and e-rickshaw
 1[2A. e-cart and e-rickshaw.--(1) Save as otherwise provided in the proviso to sub-section (1) of section 7 and sub-section (10) of section 9, the provisions of this Act shall apply to e-cart and e-rickshaw.
 
 (2) For the purposes of this section, "e-cart or e-rickshaw" means a special purpose battery powered vehicle of power not exceeding 4000 watts, having three wheels for carrying goods or passengers, as the case may be, for hire or reward, manufactured, constructed or adapted, equipped and maintained in accordance with such specifications, as may be prescribed in this behalf.]
 
----
-
-# Chapter: General
 ## Section 2B: Promotion of innovation
 1[2B.Promotion of innovation.-- Notwithstanding anything contained in this Act and subject to such conditions as may be prescribed by the Central Government, in order to promote innovation, research and development in the fields of vehicular engineering, mechanically propelled vehicles and transportation in general, the Central Government may exempt certain types of mechanically propelled vehicles from the application of the provisions of this Act.]
 
----
-
-# Chapter: General
 ## Section 3: Necessity for driving licence
 (1) No person shall drive a motor vehicle in any public place unless he holds an effective driving licence issued to him authorising him to drive the vehicle; and no person shall so drive a transport vehicle [other than 1[a motor cab or motor cycle] hired for his own use or rented under any scheme made under sub-section (2) of section 75] unless his driving licence specifically entitles him so to do.
 
 (2) The conditions subject to which sub-section (1) shall not apply to a person receiving instructions in driving a motor vehicle shall be such as may be prescribed by the Central Government.
 
----
-
-# Chapter: General
 ## Section 4: Age limit in connection with driving of motor vehicles
 (1) No person under the age of eighteen years shall drive a motor vehicle in any public place:
 
@@ -186,15 +170,9 @@ Provided that 1[a motor cycle with engine capacity not exceeding 50cc] may be dr
 
 (3) No learners licence or driving licence shall be issued to any person to drive a vehicle of the class to which he has made an application unless he is eligible to drive that class of vehicle under this section.
 
----
-
-# Chapter: General
 ## Section 5: Responsibility of owners of motor vehicles for contravention of sections 3 and 4
 No owner or person in charge of a motor vehicle shall cause or permit any person who does not satisfy the provisions of section 3 or section 4 to drive the vehicle.
 
----
-
-# Chapter: General
 ## Section 6: Restrictions on the holding of driving licences
 (1) No person shall, while he holds any driving licence for the time being in force, hold any other driving licence except a learner’s licence or a driving licence issued in accordance with the provisions of section 18 or a document authorising, in accordance with the rules made under section 139, the person specified therein to drive a motor vehicle.
 
@@ -202,9 +180,6 @@ No owner or person in charge of a motor vehicle shall cause or permit any person
 
 (3) Nothing in this section shall prevent a licensing authority having the jurisdiction referred to in sub-section (1) of section 9 from adding to the classes of vehicles which the driving licence authorises the holder to drive.
 
----
-
-# Chapter: General
 ## Section 7: Restrictions on the granting of learner's licences for certain vehicles
 1[(1) No person shall be granted a learner's licence to drive a transport vehicle unless he has held a driving licence to drive a light motor vehicle for at least one year:]
 
@@ -212,9 +187,6 @@ No owner or person in charge of a motor vehicle shall cause or permit any person
 
 (2) No person under the age of eighteen years shall be granted a learner’s licence to drive a motor cycle without gear except with the consent in writing of the person having the care of the person desiring the learner’s licence.
 
----
-
-# Chapter: General
 ## Section 8: Grant of learner's licence
 (1) Any person who is not disqualified under section 4 for driving a motor vehicle and who is not for the time being disqualified for holding or obtaining a driving licence may, subject to the provisions of section 7, apply to 1[any of the licensing authority in the State]--
 
@@ -246,9 +218,6 @@ Provided also that the licensing authority may, before issuing the license, veri
 
 (8) Any learner's licence for driving a motor cycle in force immediately before the commencement of this Act shall, after such commencement, be deemed to be effective for driving a motor cycle with or without gear.
 
----
-
-# Chapter: General
 ## Section 9: Grant of driving licence
 (1) Any person who is not for the time being disqualified for holding or obtaining a driving licence may apply to 1[any licensing authority in the State]--
 
@@ -302,9 +271,6 @@ Provided further that the licensing authority shall not issue a new driving lice
 
 7[(10) Notwithstanding anything contained in this section, the driving licence to drive e-cart or e-rickshaw shall be issued in such manner and subject to such conditions, as may be prescribed.]
 
----
-
-# Chapter: General
 ## Section 10: Form and contents of licences to drive
 (1) Every learner's licence and driving licence, except a driving licence issued under section 18, shall be in such form and shall contain such information as may be prescribed by the Central Government.
 
@@ -324,9 +290,6 @@ Provided further that the licensing authority shall not issue a new driving lice
 
 (j) motor vehicle of a specified description.
 
----
-
-# Chapter: General
 ## Section 11: Additions to driving licence
 (1) Any person holding a driving licence to drive any class or description of motor vehicles, who is not for the time being disqualified for holding or obtaining a driving licence to drive any other class or description of motor vehicles, may apply to 1[any licensing authority in the State] in which he resides or carries on his business in such form and accompanied by such documents and with such fees as may be prescribed by the Central Government for the addition of such other class or description of motor vehicles to the licence.
 
@@ -334,9 +297,6 @@ Provided further that the licensing authority shall not issue a new driving lice
 
 2[Provided that the licensing authority may, before issuing the license verify the identity of the applicant in such manner as may be prescribed by the Central Government.]
 
----
-
-# Chapter: General
 ## Section 12: Licensing and regulation of schools or establishments for imparting instruction in driving of motor vehicles
 (1) The Central Government may make rules for the purpose of licensing and regulating, by the State Governments, schools or establishments (by whatever name called) for imparting instruction in driving of motor vehicles and matters connected therewith.
 
@@ -382,15 +342,9 @@ Provided further that the licensing authority shall not issue a new driving lice
 
 (6) The curriculum of the training module referred to in sub-section (5) and the remedial driver training course referred to in sub-section (5) of section 9 shall be such as may be prescribed by the Central Government and that Government may make rules for the regulation of such schools or establishments.]
 
----
-
-# Chapter: General
 ## Section 13: Extent of effectiveness of licences, to drive motor vehicles
 A learner’s licence or a driving licence issued under this Act shall be effective throughout India.
 
----
-
-# Chapter: General
 ## Section 14: Currency of licences to drive motor vehicles
 (1) A learner's licence issued under this Act shall, subject to the other provisions of this Act, be effective for a period of six months from the date of issue of the licence.
 
@@ -414,9 +368,6 @@ A learner’s licence or a driving licence issued under this Act shall be effect
 
 6* * * * *
 
----
-
-# Chapter: General
 ## Section 15: Renewal of driving licences
 (1) Any licensing authority may, on application made to it, renew a driving licence issued under the provisions of this Act with effect from the date of its expiry:
 
@@ -438,23 +389,14 @@ Provided further that if the application is made more than 3[one year after the 
 
 (6) Where the authority renewing the driving licence is not the authority which issued the driving licence it shall intimate the fact of renewal to the authority which issued the driving licence.
 
----
-
-# Chapter: General
 ## Section 16: Revocation of driving licence on grounds of disease or disability
 Notwithstanding anything contained in the foregoing sections, any licensing authority may at any time revoke a driving licence or may require, as a condition of continuing to hold such driving licence, the holder thereof to produce a medical certificate in the same form and in the same manner as is referred to in sub-section (3) of section 8, if the licensing authority has reasonable grounds to belive that the holder of the driving licence is, by virtue of any disease or disability, unfit to drive a motor vehicle and where the authority revoking a driving licence is not the authority which issued the same, it shall intimate the fact of revocation to the authority which issued that licence.
 
----
-
-# Chapter: General
 ## Section 17: Orders refusing or revoking driving licences and appeals therefrom
 (1) Where a licensing authority refuses to issue any learner’s licence or to issue or renew, or revokes, any driving licence, or refuses to add a class or description of motor vehicle to any driving licence, it shall do so by an order communicated to the applicant or the holder, as the case may be, giving the reasons in writing for such refusal or revocation.
 
 (2) Any person aggrieved by an order made under sub-section (1) may, within thirty days of the service on him of the order, appeal to the prescribed authority which shall decide the appeal after giving such person and the authority which made the order an opportunity of being heard and the decision of the appellate authority shall be binding on the authority which made the order.
 
----
-
-# Chapter: General
 ## Section 18: Driving Licences to drive motor vehicles, belonging to the Central Government
 (1) Such authority as may be prescribed by the Central Government may issue driving licence valid throughout India to persons who have completed their eighteenth year to drive motor vehicles which are the property or for the time being under the exclusive control of the Central Government and are used for Government purposes relating to the defence of the country and unconnected with any commercial enterprise.
 
@@ -464,9 +406,6 @@ Notwithstanding anything contained in the foregoing sections, any licensing auth
 
 (4) The authority issuing any driving licence under this section shall, at the request of any State Government, furnish such information respecting any person to whom a driving licence is issued as that Government may at any time require.
 
----
-
-# Chapter: General
 ## Section 19: Power of licensing authority to disqualify from holding a driving licence or revoke such licence
 (1) If a licensing authority is satisfied, after giving the holder of a driving licence an
 opportunity of being heard, that he--
@@ -545,9 +484,6 @@ such appellate authority shall give notice to the licensing authority and hear e
 that party and may pass such order as it thinks fit and an order passed by any such appellate authority
 shall be final.
 
----
-
-# Chapter: General
 ## Section 20: Power of Court to disqualify
 (1) Where a person is convicted of an offence under this Act or of an offence in the commission of which a motor vehicle was used, the Court by which such person is convicted may, subject to the provisions of this Act, in addition to imposing any other punishment authorised by law, declare the persons so convicted to be disqualified, for such period as the Court may specify, from holding any driving licence to drive all classes or description of vehicles, or any particular class or description of such vehicles, as are specified in such licence:
 
@@ -569,9 +505,6 @@ Provided that the period of disqualification shall not exceed, in the case refer
 
 (5) The Court to which an appeal would ordinarily lie from any conviction of an offence of the nature specified in sub-section (1) may set aside or vary any order of disqualification made under that sub-section notwithstanding that no appeal would lie against the conviction as a result of which such order of disqualification was made.
 
----
-
-# Chapter: General
 ## Section 21: Suspension of driving licence in certain cases
 (1) Where, in relation to a person who had been previously convicted of an offence punishable under section 184, a case is registered by a police officer on the allegation that such person has, by such dangerous driving as is referred to in the said section 184, of any class or description of motor vehicle caused the death of, or grievous hurt to, one or more persons, the driving licence held by such person shall in relation to such class or description of motor vehicle become suspended--
 
@@ -585,9 +518,6 @@ Provided that the period of disqualification shall not exceed, in the case refer
 
 (4) If a driving licence in relation to a particular class or description of motor vehicles is suspended under sub-section (1), the person holding such licence shall be debarred from holding or obtaining any licence to drive such particular class or description of motor vehicles so long as the suspension of the driving licence remains in force.
 
----
-
-# Chapter: General
 ## Section 22: Suspension or cancellation of driving licence on conviction
 (1) Without prejudice to the provisions of sub-section (3) of section 20 where a person, referred to in sub-section (1) of section 21 is convicted of an offence of causing, by such dangerous driving as is referred to in section 184 of any class or description of motor vehicle the death of, or grievous hurt to, one or more persons, the Court by which such person is convicted may cancel, or suspend for such period as it may think fit, the driving licence held by such person in so far as it relates to that class or description of motor vehicle.
 
@@ -599,9 +529,6 @@ Provided that no such licence shall be returned unless the holder thereof has, a
 
 (4) If a licence to drive a particular class or description of motor vehicles is cancelled or suspended under this section, the person holding such a licence shall be debarred from holding, or obtaining, any licence to drive such particular class or description of motor vehicles so long as the cancellation or suspension of the driving licence remains in force.
 
----
-
-# Chapter: General
 ## Section 23: Effect of disqualification order
 (1) A person in respect of whom any disqualification order is made under section 19 or section 20 shall be debarred to the extent and for the period specified in such order from holding or obtaining a driving licence and the driving licence, if any, held by such person at the date of the order shall cease to be effective to such extent and during such period.
 
@@ -611,9 +538,6 @@ Provided that no such licence shall be returned unless the holder thereof has, a
 
 Provided that where the Court or other authority refuses to cancel or vary any disqualification order under this section, a second application thereunder shall not be entertained before the expiry of a period of three months from the date of such refusal.
 
----
-
-# Chapter: General
 ## Section 24: Endorsement
 (1) The Court or authority making an order of disqualification shall endorse or cause to be endorsed upon the driving licence if any, held by the person disqualified, particulars of the order of disqualification and of any conviction of an offence in respect of which an order of disqualification is made; and particulars of any cancellation or variation of an order of disqualification made under sub-section (3) of section 23 shall be similarly so endorsed.
 
@@ -627,9 +551,6 @@ Provided that where the Court or other authority refuses to cancel or vary any d
 
 (6) Where on an appeal against any conviction or order of a Court, which has been endorsed on a driving licence, the appellate court varies or sets aside the conviction or order, the appellate court shall inform the licensing authority by which the driving licence was granted or last renewed and such authority shall amend or cause to be amended the endorsement.
 
----
-
-# Chapter: General
 ## Section 25: Transfer of endorsement and issue of driving licence free from endorsement
 (1) An endorsement on any driving licence shall be transferred to any new or duplicate driving licence obtained by the holder thereof until the holder becomes entitled under the provisions of this section to have a driving licence issued to him free from endorsement.
 
@@ -647,9 +568,6 @@ Provided that if the endorsement is only in respect of an offence contravening t
 
 Provided further that in reckoning the said period of three years and one year, respectively, any period during which the said person was disqualified for holding or obtaining a driving licence shall be excluded.
 
----
-
-# Chapter: General
 ## Section 25A: National Register of Driving Licences
 1[25A. National Register of Driving Licences.---(1) The Central Government shall maintain a National Register of Driving Licences in such form and manner as may be prescribed.
 
@@ -661,9 +579,6 @@ Provided further that in reckoning the said period of three years and one year, 
 
 (5) The State Governments shall be entitled to access the National Register and update their records in such manner as may be prescribed by the Central Government.]
 
----
-
-# Chapter: General
 ## Section 26: Maintenance of State Registers of Driving Licences
 1[26. Maintenance of State Registers of Driving Licences.-- Each State Government shall maintain, in such form as may be prescribed by the Central Government, a register to be known as the State Register of Driving Licences, in respect of driving licences issued and renewed by the licensing authorities of the State Government, containing particulars, including--
 
@@ -683,9 +598,6 @@ Provided further that in reckoning the said period of three years and one year, 
 
 (3) The State Register of Driving Licences shall be maintained in such manner as may be prescribed by the State Government.
 
----
-
-# Chapter: General
 ## Section 27: Power of Central Government to make rules
 The Central Government may make rules--
 
@@ -743,9 +655,6 @@ The Central Government may make rules--
 
 (q) any other matter which is, or has to be, prescribed by the Central Government.
 
----
-
-# Chapter: General
 ## Section 28: Power of State Government to make rules
 (1) A State Government may make rules for the purpose of carrying into effect the provisions of this Chapter other than the matters specified in section 27.
 
@@ -775,17 +684,11 @@ Provided that no fee so fixed shall exceed twenty-five rupees;
 
 (k) any other matter which is to be, or may be, prescribed.
 
----
-
-# Chapter: General
 ## Section 29: Necessity for conductor's licence
 (1) No person shall act as a conductor of a stage carriage unless he holds an effective conductors licence issued to him authorising him to act as such conductor; and no person shall employ or permit any person who is not so licensed to act as a conductor of a stage carriage.
 
 (2) A State Government may prescribe the conditions subject to which sub-section (1) shall not apply to a driver of a stage carriage performing the functions of a conductor or to a person employed to act as a conductor for a period not exceeding one month.
 
----
-
-# Chapter: General
 ## Section 30: Grant of conductor's licence
 (1) Any person who possesses such minimum educational qualification as may be prescribed by the State Government and is not disqualified under sub-section (1) of section 31 and who is not for the time being disqualified for holding or obtaining a conductor's licence may apply to the licensing authority having jurisdiction in the area in which he ordinarily resides or carries on business for the issue to him of a conductor's licence.
 
@@ -797,9 +700,6 @@ Provided that no fee so fixed shall exceed twenty-five rupees;
 
 (5) The fee for a conductor's licence and for each renewal thereof shall be one-half of that for a driving licence.
 
----
-
-# Chapter: General
 ## Section 31: Disqualifications for the grant of conductor's licence
 (1) No person under the age of eighteen years shall hold, or be granted, a conductor's licence.
 
@@ -811,25 +711,16 @@ Provided that no fee so fixed shall exceed twenty-five rupees;
 
 (c) if any previous conductor's licence held by the applicant was revoked.
 
----
-
-# Chapter: General
 ## Section 32: Revocation of a conductor's licence on grounds of disease or disability
 A conductor's licence may at any time be revoked by any licensing authority if that authority has reasonable grounds to believe that the holder of the licence is suffering from any disease or disability which is likely to render him permanently unfit to hold such a licence and where the authority revoking a conductor's licence is not the authority which issued the same, it shall intimate the fact of such revocation to the authority which issued that licence:
 
 Provided that before revoking any licence, the licensing authority shall give the person holding such licence a reasonable opportunity of being heard.
 
----
-
-# Chapter: General
 ## Section 33: Orders refusing, etc, conductor's licences and appeals therefrom
 (1) Where a licensing authority refuses to issue or renew, or revokes any conductor's licence, it shall do so by an order communicated to the applicant or the holder, as the case may be, giving the reasons in writing for such refusal or revocation.
 
 (2) Any person aggrieved by an order made under sub-section (1) may, within thirty days of the service on him of the order, appeal to the prescribed authority which shall decide the appeal after giving such person and the authority which made the order an opportunity of being heard and the decision of the appellate authority shall be binding on the authority which made the order.
 
----
-
-# Chapter: General
 ## Section 34: Power of licensing authority to disqualify
 (1) If any licensing authority is of opinion that it is necessary to disqualify the holder of a conductor's licence for holding or obtaining such a licence on account of his previous conduct as a conductor, it may, for reasons to be recorded, make an order disqualifying that person for a specified period, not exceeding one year, for holding or obtaining a conductor's licence:
 
@@ -841,29 +732,17 @@ Provided that before disqualifying the holder of a licence, the licensing author
 
 (4) Any person aggrieved by an order made under sub-section (1) may, within thirty days of the service on him of the order, appeal to the prescribed authority which shall decide the appeal after giving such person and the authority which made the order an opportunity of being heard and the decision of the appellate authority shall be binding on the authority which made the order.
 
----
-
-# Chapter: General
 ## Section 35: Power of Court to disqualify
 (1) Where any person holding a conductor's licence is convicted of an offence under this Act, the Court by which such person is convicted may, in addition to imposing any other punishment authorised by law, declare the person so convicted to be disqualified for such period as the Court may specify for holding a conductor's licence.
 
 (2) The Court to which an appeal lies from any conviction of an offence under this Act may set aside or vary any order of disqualification made by the Court below, and the Court to which appeals ordinarily lie from such Court, may set aside or vary any order of disqualification made by that Court, notwithstanding that no appeal lies against the conviction in connection with which such order was made.
 
----
-
-# Chapter: General
 ## Section 36: Certain provisions of Chapter II to apply to conductor's licence
 The provisions of sub-section (2) of section 6, sections 14, 15 and 23, sub-section (1) of section 24 and section 25 shall, so far as may be, apply in relation to a conductors licence, as they apply in relation to a driving licence.
 
----
-
-# Chapter: General
 ## Section 37: Savings
 If any licence to act as a conductor of a stage carriage (by whatever name called) has been issued in any State and is effective immediately before the commencement of this Act, it shall continue to be effective, notwithstanding such commencement, for the period for which it would have been effective, if this Act had not been passed, and every such licence shall be deemed to be a licence issued under this Chapter as if this Chapter had been in force on the date on which that licence was granted.
 
----
-
-# Chapter: General
 ## Section 38: Power of State Government to make rules
 (1) A State Government may make rules for the purpose of carrying into effect the provisions of this Chapter.
 
@@ -895,23 +774,14 @@ Provided that no fee so fixed shall exceed twenty-five rupees;
 
 (l) any other matter which is to be, or may be, prescribed.
 
----
-
-# Chapter: General
 ## Section 39: Necessity for registration
 No person shall drive any motor vehicle and no owner of a motor vehicle shall cause or permit the vehicle to be driven in any public place or in any other place unless the vehicle is registered in accordance with this Chapter and the certificate of registration of the vehicle has not been suspended or cancelled and the vehicle carries a registration mark displayed in the prescribed manner:
 
 Provided that nothing in this section shall apply to a motor vehicle in possession of a dealer subject to such conditions as may be prescribed by the Central Government.
 
----
-
-# Chapter: General
 ## Section 40: Registration, where to be made
 Subject to the provisions of section 42, section 43 and section 60, every owner of a motor vehicle shall cause the vehicle to be registered by 1[any registering authority in the State] in whose jurisdiction he has the residence or place of business where the vehicle is normally kept.
 
----
-
-# Chapter: General
 ## Section 41: Registration, how to be made
 (1) An application by or on behalf of the owner of a motor
 vehicle for registration shall be in such form and shall be accompanied by such documents, particulars
@@ -976,9 +846,6 @@ of motor vehicles.]
 registering authority] in such form, containing such particulars and information along with such fee as
 may be prescribed by the Central Government.
 
----
-
-# Chapter: General
 ## Section 42: Special provision for registration of motor vehicles of diplomatic officers, etc
 .(1) Where an application for registration of a motor vehicle is made under sub-section (1) of section 41 by or on behalf of any diplomatic officer or consular officer, then, notwithstanding anything contained in sub-section (3) or sub-section (6) of that section, the registering authority shall register the vehicle in such manner and in accordance with such procedure as may be provided by rules made in this behalf by the Central Government under sub-section (3) and shall assign to the vehicle for display thereon a special registration mark in accordance with the provisions contained in those rules and shall issue a certificate (hereafter in this section referred to as the certificate of registration) that the vehicle has been registered under this section; and any vehicle so registered shall not, so long as it remains the property of any diplomatic officer or consular officer, require to be registered otherwise under this Act.
 
@@ -988,37 +855,22 @@ may be prescribed by the Central Government.
 
 (4) For the purposes of this section, "diplomatic officer" or "consular officer" means any person who is recognised as such by the Central Government and if any question arises as to whether a person is or is not such an officer, the decision of the Central Government thereon shall be final.
 
----
-
-# Chapter: General
 ## Section 43: Temporary registration
 1[43. Temporary registration.-- Notwithstanding anything contained in section 40, the owner of a motor vehicle may apply to any registering authority or other authority as may be prescribed by the State Government to have the motor vehicle temporarily registered and such authority shall issue a temporary certificate of registration and temporary registration mark in accordance with such rules as may be made by the Central Government:
 
 Provided that the State Government may register a motor vehicle that plies, temporarily, within the State and issue a certificate of registration and registration mark for a period of one month in such manner as may be prescribed by the State Government.]
 
----
-
-# Chapter: General
 ## Section 44: Production of vehicle at the time of registration
 1[44. Production of vehicle at the time of registration.-- (1) Subject to such terms and conditions as may be prescribed by the Central Government in this behalf, a motor vehicle sold by an authorised dealer shall not require production before a registering authority for the purposes of registration for the first time.
 
 (2) Subject to such terms and conditions as may be prescribed by the State Government, a person in whose name a certificate of registration has been issued shall not be required to produce the vehicle registered or transferred before a registering authority.]
 
----
-
-# Chapter: General
 ## Section 45: Refusal of registration or renewal of the certificate of registration
 The registering authority may, by order, refuse to register any motor vehicle, or renew the certificate of registration in respect of a motor vehicle (other than a transport vehicle), if in either case, the registering authority has reason to believe that it is a stolen motor vehicle or the vehicle is mechanically defective or fails to comply with the requirements of this Act or of the rules made thereunder, or if the applicant fails to furnish particulars of any previous registration of the vehicle or furnishes inaccurate particulars in the application for registration of the vehicle or, as the case may be, for renewal of the certificate or registration thereof and the registering authority shall furnish the applicant whose vehicle is refused registration, or whose application for renewal of the certificate of registration is refused, a copy of such order, together with the reasons for such refusal.
 
----
-
-# Chapter: General
 ## Section 46: Effectiveness in India of registration
 Subject to the provisions of section 47, a motor vehicle registered in accordance with this Chapter in any State shall not require to be registered elsewhere in India and a certificate of registration issued or in force under this Act in respect of such vehicle shall be effective throughout India.
 
----
-
-# Chapter: General
 ## Section 47: Assignment of new registration mark on removal to another State
 (1) When a motor vehicle registered in one State has been kept in another State, for a period exceeding twelve months, the owner of the vehicle shall, within such period and in such form containing such particulars as may be prescribed by the Central Government, apply to the registering authority, within whose jurisdiction the vehicle then is, for the assignment of a new registration mark and shall present the certificate of registration to that registering authority:
 
@@ -1050,9 +902,6 @@ Provided that action under section 177 shall be taken against the owner where th
 
 (7) For the purposes of sub-section (5), the State Government may prescribe different amounts having regard to the period of delay on the part of the owner in making an application under sub-section (1).
 
----
-
-# Chapter: General
 ## Section 48: No objection certificate
 (1) The owner of a motor vehicle when applying for the assignment of a new registration mark under sub-section (1) of section 47, or where the transfer of a motor vehicle is to be effected in a State other than the State of its registration, the transferor of such vehicle when reporting the transfer under sub-section (1) of section 50, shall make an application in such form and in such manner as may be prescribed by the Central Government to the registering authority by which the vehicle was registered for the issue of a certificate (hereafter in this section referred to as the no objection certificate), to the effect that the registering authority has no objection for assigning a new registration mark to the vehicle or, as the case may be, for entering the particulars of the transfer of ownership in the certificate of registration.
 
@@ -1068,9 +917,6 @@ Provided that a registering authority shall not refuse to grant the no objection
 
 1[(6) The owner of the vehicle shall also inform at the earliest, in writing, the registering authority about the theft of his vehicle together with the name of the police station where the theft report was lodged, and the registering authority shall take into account such report while disposing of any application for no objection certification, registration, transfer of ownership or issue of duplicate registration certificate.]
 
----
-
-# Chapter: General
 ## Section 49: Change of residence or place of business
 (1) If the owner of a motor vehicle ceases to reside or have his place of business at the address recorded in the certificate of registration of the vehicle, he shall, within thirty days of any such change of address, intimate in such form accompanied by such documents as may be prescribed by the Central Government, his new address, to the registering authority by which the certificate of registration was issued, or, if the new address is within the jurisdiction of another 1[State, to any registering authority in that State], and shall at the same time forward the certificate of registration to the registering authority or, as the case may be, to the other registering authority in order that the new address may be entered therein.
 
@@ -1090,9 +936,6 @@ Provided that action under section 177 shall be taken against the owner where he
 
 (7) Nothing in sub-section (1) shall apply where the change of the address recorded in the certificate of registration is due to a temporary absence not intended to exceed six months in duration or where the motor vehicle is neither used nor removed from the address recorded in the certificate of registration.
 
----
-
-# Chapter: General
 ## Section 50: Transfer of ownership
 (1) Where the ownership of any motor vehicle registered under this Chapter is transferred,--
 
@@ -1134,9 +977,6 @@ Provided that action under section 177 shall be taken against the transferor or 
 
 (7) A registering authority making any such entry shall communicate the transfer of ownership to the transferor and to the original registering authority, if it is not the original registering authority.
 
----
-
-# Chapter: General
 ## Section 51: Special provisions regarding motor vehicle subject to hire-purchase agreement, etc
 (1) Where an application for registration of a motor vehicle which is held under a hire-purchase, lease or hypothecation agreement (hereafter in this section referred to as the said agreement) is made, the registering authority shall make an entry in the certificate of registration regarding the existence of the said agreement.
 
@@ -1198,9 +1038,6 @@ shall communicate 5[by registered post acknowledgment due] to the financier that
 
 (12) The registering authority where it is not the original registering authority, when making entry under sub-section (1) or sub-section (2), or cancelling the said entry under sub-section (3) or issuing the fresh certificate of registration under sub-section (5) shall communicate the same to the original registering authority.]
 
----
-
-# Chapter: General
 ## Section 52: Alteration in motor vehicle
 1[52. Alteration in motor vehicle.-- (1) No owner of a motor vehicle shall so alter the vehicle that the particulars contained in the certificate of registration are at variance with those originally specified by the manufacturer:
 
@@ -1224,9 +1061,6 @@ Provided that such alteration complies with such conditions as may be prescribed
 
 Explanation.--For the purposes of this section, "alteration" means a change in the structure of a vehicle which results in a change in its basic feature.]
 
----
-
-# Chapter: General
 ## Section 53: Suspension of registration
 (1) If any registering authority or other prescribed authority has reason to believe that any motor vehicle within its jurisdiction--
 
@@ -1248,15 +1082,9 @@ the authority may, after giving the owner an opportunity of making any represent
 
 (5) A certificate of registration surrendered under sub-section (4) shall be returned to the owner when the order suspending registration has been rescinded and not before.
 
----
-
-# Chapter: General
 ## Section 54: Cancellation of registration suspended under section 53
 Where the suspension of registration of a vehicle under section 53 has continued without interruption for a period of not less than six months, the registering authority within whose jurisdiction the vehicle was when the registration was suspended, may, if it is the original registering authority, cancel the registration, and if it is not the original registering authority, shall forward the certificate of registration to that authority which may cancel the registration.
 
----
-
-# Chapter: General
 ## Section 55: Cancellation of registration
 (1) If a motor vehicle has been destroyed or has been rendered permanently incapable of use, the owner shall, within fourteen days or as soon as may be, report the fact to the registering authority within whose jurisdiction he has the residence or place of business where the vehicle is normally kept, as the case may be, and shall forward to that authority the certificate of registration of the vehicle.
 
@@ -1278,9 +1106,6 @@ Where the suspension of registration of a vehicle under section 53 has continued
 
 (9) In this section, "certificate of registration" includes a certificate of registration renewed under the provisions of this Act.
 
----
-
-# Chapter: General
 ## Section 56: Certificate of fitness of transport vehicles
 (1) Subject to the provisions of sections 59 and 60, a transport vehicle shall not be deemed to be validly registered for the purposes of section 39, unless it carries a certificate of fitness in such form containing such particulars and information as may be prescribed by the Central Government, issued by the prescribed authority, or by an authorised testing station mentioned in sub-section (2), to the effect that the vehicle complies for the time being with all the requirements of this Act and the rules made thereunder:
 
@@ -1308,17 +1133,11 @@ Provided further that if the cancellation is confirmed by the authorised testing
 
 (7) Subject to such conditions as the Central Government may prescribe, the provisions of this section may be extended to non-transport vehicles.]
 
----
-
-# Chapter: General
 ## Section 57: Appeals
 1[(1) Any person aggrieved by an order of the registering authority under section 41, 42, 43, 45, 47, 48, 49, 50, 52, 53, 55 or 56 may, within thirty days of the date on which he has received notice of such order, appeal against the order to the prescribed authority.]
 
 (2) The appellate authority shall give notice of the appeal to the original authority and after giving an opportunity to the original authority and the appellant to be heard in the appeal pass such orders as it thinks fit.
 
----
-
-# Chapter: General
 ## Section 58: Special provisions in regard to transport vehicles
 (1) The Central Government may, having
 regard to the number, nature and size of the tyres attached to the wheels of a transport vehicle, (other than
@@ -1365,9 +1184,6 @@ revised in accordance with the provisions of sub-section (3), the registering au
 owner of transport vehicle in accordance with such procedure as may be prescribed to produce the
 certificate of registration within such time as may be specified by the registering authority.
 
----
-
-# Chapter: General
 ## Section 59: Power to fix the age limit of motor vehicle
 (1) The Central Government may, having regard to the public safety, convenience and objects of this Act, by notification in the Official Gazette, specify the life of a motor vehicle reckoned from the date of its manufacture, after the expiry of which the motor vehicle shall not be deemed to comply with the requirements of this Act and the rules made thereunder:
 
@@ -1379,9 +1195,6 @@ Provided that the Central Government may specify different ages for different cl
 
 1[(4) The Central Government may, having regard to the public safety, convenience, protection of the environment and the objects of this Act, make rules prescribing the manner of recycling of motor vehicles and parts thereof which have exceeded their life.]
 
----
-
-# Chapter: General
 ## Section 60: Registration of vehicles belonging to the Central Government
 (1) Such authority as the Central Government may, by notification in the Official Gazette, specify, may register any motor vehicle which is the property or for the time being under the exclusive control of the Central Government and is used for Government purposes relating to the defence of the country and unconnected with any commercial enterprise and any vehicle so registered shall not, so long as it remains the property or under the exclusive control of the Central Government, require to be registered otherwise under this Act.
 
@@ -1393,9 +1206,6 @@ Provided that the Central Government may specify different ages for different cl
 
 (5) The authority registering a vehicle under sub-section (1) shall furnish to any State Government all such information regarding the general nature, overall dimensions and axle weights of the vehicle as the State Government may at any time require.
 
----
-
-# Chapter: General
 ## Section 61: Application of Chapter to trailers
 (1) The provisions of this Chapter shall apply to the registration of trailers as they apply to the registration of any other motor vehicle.
 
@@ -1403,23 +1213,14 @@ Provided that the Central Government may specify different ages for different cl
 
 (3) No person shall drive a motor vehicle to which a trailer is or trailers are attached unless the registration mark of the motor vehicle so driven is displayed on the trailer or on the last trailer in the train, as the case may be, in such manner as may be prescribed by the Central Government.
 
----
-
-# Chapter: General
 ## Section 62: Information regarding stolen and recovered motor vehicles to be furnished by the police to the State Transport Authority
 The State Government may, if it thinks necessary or expedient so to do in the public interest, direct the submission by the Inspector General of Police (by whatever designation called) and such other police officers as the State Government may specify in this behalf, of such returns containing the information regarding vehicles which have been stolen and stolen vehicles which have been recovered of which the police are aware, to the State Transport Authority, and may prescribe the form in which and the period within which such returns shall be made.
 
----
-
-# Chapter: General
 ## Section 62A: Prohibition of registration and issuance of certificate of fitness to oversized vehicles
 1[62A. Prohibition of registration and issuance of certificate of fitness to oversized vehicles.--(1) No registering authority shall register any motor vehicle that contravenes any rule made under clause (a) of sub-section (1) of section 110.
 
 (2) No prescribed authority or authorised testing station shall issue a certificate of fitness under section 56 to any motor vehicle that contravenes any rule made under section 110.]
 
----
-
-# Chapter: General
 ## Section 62B: National Register of Motor Vehicles
 1[62B. National Register of Motor Vehicles. --(1) The Central Government shall maintain a National Register of Motor Vehicles in such form and manner as may be prescribed by it:
 
@@ -1431,9 +1232,6 @@ Provided that all State Registers of Motor Vehicles shall be subsumed under the 
 
 (4) State Governments shall be able to access the National Register of Motor Vehicles and update records in accordance with the provisions of this Act and the rules made by the Central Government thereunder.]
 
----
-
-# Chapter: General
 ## Section 63: Maintenance of State Registers of Motor Vehicles
 1[63. Maintenance of State Registers of Motor Vehicles.-- (1) Each State Government shall maintain in such form as may be prescribed by the Central Government a register to be known as the State Register of Motor Vehicles, in respect of the motor vehicles in that State, containing the particulars including
 
@@ -1451,9 +1249,6 @@ Provided that all State Registers of Motor Vehicles shall be subsumed under the 
 
 (3) The State Register of Motor Vehicles shall be maintained in such manner as may be prescribed by the State Government.]
 
----
-
-# Chapter: General
 ## Section 64: Power of Central Government to make rules
 The Central Government may make rules to
 provide for all or any of the following matters, namely:--
@@ -1545,9 +1340,6 @@ inspection of motor vehicles, and the refund of such fees.
  
 (p) any other matter which is to be, or may be, prescribed by the Central Government.
 
----
-
-# Chapter: General
 ## Section 65: Power of State Government to make rules
 (1) A State Government may make rules for the purpose of carrying into effect the provisions of this Chapter other than the matters specified in section 64.
 
@@ -1585,9 +1377,6 @@ inspection of motor vehicles, and the refund of such fees.
 
 (p) any other matter which is to be or may be prescribed.
 
----
-
-# Chapter: General
 ## Section 66: Necessity for permits
 (1) No owner of a motor vehicle shall use or permit the use of the vehicle as a transport vehicle in any public place whether or not such vehicle is actually carrying any passengers or goods save in accordance with the conditions of a permit granted or countersigned by a Regional or State Transport Authority or any prescribed authority authorising him the use of the vehicle in that place in the manner in which the vehicle is being used:
 
@@ -1639,9 +1428,6 @@ Provided also that a goods carriage permit shall, subject to any conditions that
 
 5[(q) to any transport vehicle having been issued a licence under a scheme, under sub-section (3) of section 67 or sub-section (1) of section 88A, or plying under such orders as may be issued by the Central Government or by the State Government.](4) Subject to the provisions of sub-section (3), sub-section (1) shall if the State Government by rule made under section 96 so prescribes, apply to any motor vehicle adapted to carry more than nine persons excluding the driver.
 
----
-
-# Chapter: General
 ## Section 66A: National Transportation Policy
 1[66A. National Transportation Policy.-- The Central Government may develop a National Transportation Policy consistent with the objects of this Act in concurrence with the State Governments and other agencies with a view to--
 
@@ -1667,9 +1453,6 @@ Provided also that a goods carriage permit shall, subject to any conditions that
 
 (xi) address any other matter deemed relevant by the Central Government.]
 
----
-
-# Chapter: General
 ## Section 66B: No bar against permit holders to apply and hold licences under schemes
 1[66B. No bar against permit holders to apply and hold licences under schemes.-- No person who holds the permit issued under this Act shall--
 
@@ -1677,9 +1460,6 @@ Provided also that a goods carriage permit shall, subject to any conditions that
 
 (b) be required to get such permit cancelled on being issued a licence under any scheme made under this Act.]
 
----
-
-# Chapter: General
 ## Section 67: Power to State Government to control road transport
 1[(1) A State Government, having regard to--
 
@@ -1727,9 +1507,6 @@ may, from time to time, by notification in the Official Gazette issue directions
 
 (4) The scheme framed under sub-section (3), shall specify the fees to be charged, form of application and grant of a licence including the renewal, suspension, cancellation or modification of such licence.]
 
----
-
-# Chapter: General
 ## Section 68: Transport Authorities
 (1) The State Government shall, by notification in the Official Gazette, constitute for the State a State Transport Authority to exercise and discharge the powers and functions specified in sub-section (3), and shall in like manner constitute Regional Transport Authorities to exercise and discharge throughout such areas (in this Chapter referred to as regions) as may be specified in the notification, in respect of each Regional Transport Authority; the powers and functions conferred by or under this Chapter on such Authorities:
 
@@ -1763,9 +1540,6 @@ Provided also that nothing in this sub-section shall be construed as debarring a
 
 (5) The State Transport Authority and any Regional Transport Authority, if authorised in this behalf by rules made under section 96, may delegate such of its powers and functions to such authority or person subject to such restrictions, limitations and conditions as may be prescribed by the said rules.
 
----
-
-# Chapter: General
 ## Section 69: General provision as to applications for permits
 (1) Every application for a permit shall be made to the Regional Transport Authority of the region in which it is proposed to use the vehicle or vehicles:
 
@@ -1775,9 +1549,6 @@ Provided further that if it is proposed to use the vehicle or vehicles in two or
 
 (2) Notwithstanding anything contained in sub-section (1), the State Government may, by notification in the Official Gazette, direct that in the case of any vehicle or vehicles proposed to be used in two or more regions lying in different States, the application under that sub-section shall be made to the State Transport Authority of the region in which the applicant resides or has his principal place of business.
 
----
-
-# Chapter: General
 ## Section 70: Application for stage carriage permit
 (1) An application for a permit in respect of a stage carriage (in this Chapter referred to as a stage carriage permit) or as a reserve stage carriage shall, as far as may be, contain the following particulars, namely:--
 
@@ -1797,9 +1568,6 @@ Explanation.--For the purposes of this section, section 72, section 80 and secti
 
 (2) An application referred to in sub-section (1) shall be accompanied by such documents as may be prescribed.
 
----
-
-# Chapter: General
 ## Section 71: Procedure of Regional Transport Authority in considering application for stage carriage permit
 (1) A Regional Transport Authority shall, while considering an application for a stage carriage permit, have regard to the objects of this Act:
 
@@ -1849,9 +1617,6 @@ Amendment of section 71.--In section 71 of the Motor Vehicles Act, 1988 (Central
 
 [Vide Kerala Act 12 of 1993, sec. 2.]
 
----
-
-# Chapter: General
 ## Section 72: Grant of stage carriage permits
 (1) Subject to the provisions of section 71, a Regional Transport Authority may, on an application made to it under section 70, grant a stage carriage permit in accordance with the application or with such modifications as it deems fit or refuse to grant such a permit:
 
@@ -1917,9 +1682,6 @@ Provided that the conditions specified in pursuance of clause (i) shall not be v
 
 1[Provided that the Regional Transport Authority may waive any such condition for a stage carriage permit operating in a rural area, as it deems fit.]
 
----
-
-# Chapter: General
 ## Section 73: Application for contract carriage permit
 An application for a permit in respect of a contract carriage (in this Chapter referred to as a contract carriage permit) shall contain the following particulars, namely:--
 
@@ -1929,9 +1691,6 @@ An application for a permit in respect of a contract carriage (in this Chapter r
 
 (c) any other particulars which may be prescribed.
 
----
-
-# Chapter: General
 ## Section 74: Grant of contract carriage permit
 (1) Subject to the provisions of sub-section (3), a Regional Transport Authority may, on an application made to it under section 73, grant a contract carriage permit in accordance with the application or with such modifications as it deems fit or refuse to grant such a permit:
 
@@ -1997,9 +1756,6 @@ iv) State transport undertakings;
 
 1[(vii) self-help groups.]
 
----
-
-# Chapter: General
 ## Section 75: Scheme for renting of motor cabs
 (1) The Central Government may, by notification in the Official Gazette, make a scheme for the purpose of regulating the business of renting of 1[motor cabs or motor cycles to persons desiring to drive either by themselves or through drivers, motor cabs or motor cycles] for their own use and for matters connected therewith.
 
@@ -2023,9 +1779,6 @@ iv) State transport undertakings;
 
 (i) such other matters as may be necessary to carry out the purposes of this section.
 
----
-
-# Chapter: General
 ## Section 76: Application for private service vehicle permit
 (1) A Regional Transport Authority may, on an application made to it, grant a private service vehicle permit in accordance with the application or with such modification as it deems fit or refuse to grant such permit:
 
@@ -2061,9 +1814,6 @@ Provided that no such permit shall be granted in respect of any area or route no
 
 (vii) such other conditions as may be prescribed.
 
----
-
-# Chapter: General
 ## Section 77: Application for goods carriage permit
 An application for a permit to use a motor vehicle for the carriage of goods for hire or reward or for the carriage of goods for or in connection with a trade or business carried on by the applicant (in this Chapter referred to as a goods carriage permit) shall, as far as may be, contain the following particulars, namely:--
 
@@ -2081,9 +1831,6 @@ An application for a permit to use a motor vehicle for the carriage of goods for
 
 (g) any other particulars which may be prescribed.
 
----
-
-# Chapter: General
 ## Section 78: Consideration of application for goods carriage permit
 A Regional Transport Authority shall, in considering an application for a goods carriage permit, have regard to the following matters, namely:--
 
@@ -2091,9 +1838,6 @@ A Regional Transport Authority shall, in considering an application for a goods 
 
 (b) the nature of the chemicals or explosives to be carried with special reference to the safety to human life.
 
----
-
-# Chapter: General
 ## Section 79: Grant of goods carriage permit
 (1) A Regional Transport Authority may, on an application made to it under section 77, grant a goods carriage permit to be valid throughout the State or in accordance with the application or with such modifications as it deems fit or refuse to grant such a permit:
 
@@ -2125,9 +1869,6 @@ Provided that no such permit shall be granted in respect of any area or route no
 
 (3) The conditions referred to in sub-section (2) may include conditions relating to the packaging and carriage of goods of dangerous or hazardous nature to human life.
 
----
-
-# Chapter: General
 ## Section 80: Procedure in applying for and granting permits
 (1) An application for a permit of any kind may be made at any time.
 
@@ -2155,9 +1896,6 @@ Provided that no condition other than a condition which was already attached to 
 
 (5) Notwithstanding anything contained in section 81, a permit issued under the provisions of sub-section (4) shall be effective without renewal for the remainder of the period during which the replaced permit would have been so effective.
 
----
-
-# Chapter: General
 ## Section 81: Duration and renewal of permits
 (1) A permit other than a temporary permit issued under section 87 or a special permit issued under sub-section (8) of section 88 shall be effective 1[from the date of issuance or renewal thereof] for a period of five years:
 
@@ -2189,9 +1927,6 @@ Provided further that no application under this sub-section shall be rejected un
 
 (5) Where a permit has been renewed under this section after the expiry of the period thereof, such renewal shall have effect from the date of such expiry irrespective of whether or not a temporary permit has been granted under clause (d) of section 87, and where a temporary permit has been granted, the fee paid in respect of such temporary permit shall be refunded.
 
----
-
-# Chapter: General
 ## Section 82: Transfer of permit
 (1) Save as provided in sub-section (2), a permit shall not be transferable from one person to another except with the permission of the transport authority which granted the permit and shall not, without such permission, operate to confer on any person to whom a vehicle covered by the permit is transferred any right to use that vehicle in the manner authorised by the permit.
 
@@ -2205,15 +1940,9 @@ Provided further that no permit shall be so used after the date on which it woul
 
 Provided that the transport authority may entertain an application made after the expiry of the said period of three months if it is satisfied that the applicant was prevented by good and sufficient cause from making an application within the time specified.
 
----
-
-# Chapter: General
 ## Section 83: Replacement of vehicles
 The holder of a permit may, with the permission of the authority by which the permit was granted, replace any vehicle covered by the permit by any other vehicle of the same nature.
 
----
-
-# Chapter: General
 ## Section 84: General conditions attaching to all permits
 The following shall be conditions of every permit--
 
@@ -2231,15 +1960,9 @@ The following shall be conditions of every permit--
 
 (g) that the name and address of the operator shall be painted or otherwise firmly affixed to every vehicle to which the permit relates on the exterior of the body of that vehicle on both sides thereof in a colour or colours vividly contrasting to the colour of the vehicle centered as high as practicable below the window line in bold letters.
 
----
-
-# Chapter: General
 ## Section 85: General form of permits
 Every permit issued under this Act shall be complete in itself and shall contain all the necessary particulars of the permit and the conditions attached thereto.
 
----
-
-# Chapter: General
 ## Section 86: Cancellation and suspension of permits
 (1) The transport authority which granted a permit may cancel the permit or may suspend it for such period as it thinks fit--
 
@@ -2269,9 +1992,6 @@ Provided that no permit shall be suspended or cancelled unless an opportunity ha
 
 (7) In relation to a permit referred to in sub-section (9) of section 88, the powers exercisable under sub-section (1) (other than the power to cancel a permit) by the transport authority which granted the permit, may be exercised by any transport authority and any authority or persons to whom power in this behalf has been delegated under sub-section (5) of section 68, as if the said permit was a permit granted by any such authority or persons.
 
----
-
-# Chapter: General
 ## Section 87: Temporary permits
 (1) A Regional Transport Authority and the State Transport Authority may without following the procedure laid down in section 80, grant permits, to be effective for a limited period which shall, not in any case exceed four months, to authorise the use of a transport vehicle temporarily--
 
@@ -2295,9 +2015,6 @@ Provided that a Regional Transport Authority or, as the case may be, State Trans
 
 Provided that the number of transport vehicles in respect of which temporary permits are so granted shall not exceed the number of vehicles in respect of which the issue of the permits have been restrained or, as the case may be, the permit has been suspended:
 
----
-
-# Chapter: General
 ## Section 88: Validation of permits for use outside region in which granted
 (1) Except as may be otherwise prescribed, a permit granted by the Regional Transport Authority of any one region shall not be valid in any other region, unless the permit has been countersigned by the Regional Transport Authority of that other rigion, and a permit granted in any one State shall not be valid in any other State unless countersigned by the State Transport Authority of that other State or by the Regional Transport Authority concerned:
 
@@ -2363,9 +2080,6 @@ Provided that it shall not be necessary to follow the procedure laid down in sec
 
 (c) "national permit" means a permit granted by the appropriate authority to goods carriages to operate throughout the territory of India or in such contiguous States, not being less than four in number, including the State in which the permit is issued as may be specified in such permit in accordance with the choice indicated in the application.
 
----
-
-# Chapter: General
 ## Section 88A: Power of Central Government to make schemes for national, multimodal and inter-State transport of passengers and goods
 1[88A. Power of Central Government to make schemes for national, multimodal and inter-State transport of passengers and goods.-- (1) Notwithstanding anything contained in this Act, the Central Government may, by notification in the Official Gazette, modify any permit issued under this Act or make schemes for national, multimodal and inter-State transportation of goods or passengers, and issue or modify licences under, such scheme for the following purposes, namely:--
 
@@ -2397,9 +2111,6 @@ Provided that the Central Government may, before taking any action under this su
 
 Provided that in the event of any repugnancy between the schemes made by the Central Government under sub-section (1) and schemes made by two or more States under this sub-section, the schemes made under sub-section (1) shall prevail.]
 
----
-
-# Chapter: General
 ## Section 89: Appeals
 (1) Any person--
 
@@ -2423,9 +2134,6 @@ Provided that in the event of any repugnancy between the schemes made by the Cen
 
 Explanation.--For the removal of doubts, it is hereby declared that when any order is made by the State Transport Authority or the Regional Transport Authority in pursuance of a direction issued by the Inter-State Transport Commission under clause (c) of sub-section (2) of section 63A of the Motor Vehicles Act, 1939 (4 of 1939), as it stood immediately before the commencement of this Act, and any person feels aggrieved by such order on the ground that it is not in consonance with such direction, he may appeal under sub-section (1) to the State Transport Appellate Tribunal against such order but not against the direction so issued.
 
----
-
-# Chapter: General
 ## Section 90: Revision
 The State Transport Appellate Tribunal may, on an application made to it, call for the record of any case in which an order has been made by a State Transport Authority or Regional Transport Authority against which no appeal lies, and if it appears to the State Transport Authority Appellate Tribunal that the order made by the State Transport Authority or Regional Transport Authority is improper or illegal, the State Transport Appellate Tribunal may pass such order in relation to the case as it deems fit and every such order shall be final:
 
@@ -2435,9 +2143,6 @@ Provided further that the State Transport Appellate Tribunal may entertain the a
 
 Provided also that the State Transport Appellate Tribunal shall not pass an order under this section prejudicial to any person without giving him a reasonable opportunity of being heard.
 
----
-
-# Chapter: General
 ## Section 91: Restriction of hours of work of drivers
 1 [(1) The hours of work of any person engaged for operating a transport vehicle shall be such as provided in the Motor Transport Workers Act, 1961 (27 of 1961).]
 
@@ -2449,15 +2154,9 @@ Provided also that the State Transport Appellate Tribunal shall not pass an orde
 
 (5) A State Government may prescribe the circumstances under which and the period during which the driver of a vehicle although not engaged in work is required to remain on or near the vehicle may be deemed to be an interval for rest within the meaning of sub-section (1).
 
----
-
-# Chapter: General
 ## Section 92: Voidance of contracts restrictive of liability
 Any contract for the conveyance of a passenger in a 1[transport vehicle, in respect of which a permit or licence] has been issued under this Chapter, shall, so far as it purports to negative or restrict the liability of any person in respect of any claim made against that person in respect of the death of, or bodily injury to, the passenger while being carried in, entering or alighting from the vehicle, or purports to impose any conditions with respect to the enforcement of any such liability, be void.
 
----
-
-# Chapter: General
 ## Section 93: Agent or canvasser or aggregator to obtain licence
 1[Agent or canvasser or aggregator to obtain licence.]--(1) No person shall engage himself--
 
@@ -2493,15 +2192,9 @@ Provided further that every aggregator shall comply with the provisions of the I
 
 (3) It shall be a condition of every licence that no agent or canvasser to whom the licence is granted shall advertise in any newspaper, book, list, classified directory or other publication unless there is contained in such advertisement appearing in such newspapers, book, list, classified directory or other publication the licence number, the date of expiry of licence and the particulars of the authority which granted the licence.
 
----
-
-# Chapter: General
 ## Section 94: Bar on jurisdiction of Civil Courts
 No Civil Court shall have jurisdiction to entertain any question relating to the grant of a permit 1[or licence issued under any scheme] under this Act, and no injunction in respect of any action taken or to be taken by the duly constituted authorities under this Act with regard to the grant of a permit 1[or licence issued under any scheme], shall be entertained by any Civil Court.
 
----
-
-# Chapter: General
 ## Section 95: Power of State Government to make rules as to stage carriages and contract carriages
 (1) A State Government may make rules to regulate, in respect of stage carriages and contract carriages and the conduct of passengers in such vehicles.
 
@@ -2525,9 +2218,6 @@ No Civil Court shall have jurisdiction to entertain any question relating to the
 
 (i) require the maintenance of complaint books in stage carriages and prescribe the conditions under which passengers can record any complaints in the same.
 
----
-
-# Chapter: General
 ## Section 96: Power of State Government to make rules for the purposes of this Chapter
 (1) A State Government may make rules for the purpose of carrying into effect the provisions of this Chapter.
 
@@ -2603,29 +2293,17 @@ No Civil Court shall have jurisdiction to entertain any question relating to the
 
 (xxxiii) any other matter which is to be or may be prescribed.
 
----
-
-# Chapter: General
 ## Section 97: Definition
 In this Chapter, unless the context otherwise requires, "road transport service" means a service of motor vehicles carrying passengers or goods or both by road for hire or reward.
 
----
-
-# Chapter: General
 ## Section 98: Chapter to override Chapter V and other laws
 The provisions of this Chapter and the rules and orders made thereunder shall have effect notwithstanding anything inconsistent therewith contained in Chapter V or in any other law for the time being in force or in any instrument having effect by virtue of any such law.
 
----
-
-# Chapter: General
 ## Section 99: Preparation and publication of proposal regarding road transport service of a State transport undertaking
 1 [(1)] Where any State Government is of opinion that for the purpose of providing an efficient, adequate, economical and properly co-ordinated road transport service, it is necessary in the public interest that road transport services in general or any particular class of such service in relation to any area or route or portion thereof should be run and operated by the State transport undertaking, whether to the exclusion, complete or partial, of other persons or otherwise, the State Government may formulate a proposal regarding a scheme giving particulars of the nature of the services proposed to be rendered, the area or route proposed to be covered and other relevant particulars respecting thereto and shall publish such proposal in the Official Gazette of the State formulating such proposal and in not less than one newspaper in the regional language circulating in the area or route proposed to be covered by such scheme and also in such other manner as the State Government formulating such proposal deem fit.
 
 2 [(2) Notwithstanding anything contained in sub-section (1), when a proposal is published under that sub-section, then from the date of publication of such proposal, no permit shall be granted to any person, except a temporary permit during the pendency of the proposal and such temporary permit shall be valid only for a period of one year from the date of its issue of till the date of final publication of the scheme under section 100, whichever is earlier.]
 
----
-
-# Chapter: General
 ## Section 100: Objection to the proposal
 (1) On the publication of any proposal regarding a scheme in the Official Gazette and in not less than one newspaper in the regional language circulating in the area or route which is to be covered by such proposal any person may, within thirty days from the date of its publication in the Official Gazette, file objections to it before the State Government.
 
@@ -2639,17 +2317,11 @@ Provided that no such scheme which relates to any inter-State route shall be dee
 
 Explanation.--In computing the period of one year referred to in this sub-section, any period or periods during which the publication of the approved scheme under sub-section (3) was held up on account of any stay or injunction by the order of any court shall be excluded.
 
----
-
-# Chapter: General
 ## Section 101: Operation of additional services by a State transport undertaking in certain circumstances
 Notwithstanding anything contained in section 87, a State transport undertaking may, in the public interest operate additional services for the conveyance of the passengers on special occasions such as to and from fairs and religious gatherings:
 
 Provided that the State transport undertaking shall inform about the operation of such additional services to the concerned Transport Authority without delay.
 
----
-
-# Chapter: General
 ## Section 102: Cancellation or modification of scheme
 (1) The State Government may, at any time, if it considers necessary, in the public interest so to do, modify any approved scheme after giving--
 
@@ -2661,9 +2333,6 @@ an opportunity of being heard in respect of the proposed modification.
 
 (2) The State Government shall publish any modification proposed under sub-section (1) in the Official Gazette and in one of the newspapers in the regional languages circulating in the area in which it is proposed to be covered by such modification, together with the date, not being less than thirty days from such publication in the Official Gazette, and the time and place at which any representation received in this behalf will be heard by the State Government.
 
----
-
-# Chapter: General
 ## Section 103: Issue of permits to State transport undertakings
 (1) Where, in pursuance of an approved scheme, any State transport undertaking applies in such manner as may be prescribed by the State Government in this behalf for a stage carriage permit or a goods carriage permit or a contract carriage permit in respect of a notified area or notified route, the State Transport Authority in any case where the said area or route lies in more than one region and the Regional Transport Authority in any other case shall issue such permit to the State transport undertaking, notwithstanding anything to the contrary contained in Chapter V.
 
@@ -2693,17 +2362,11 @@ Amendment of section 103.--In section 103 of the Motor Vehicles Act, 1988 (Centr
 
 [Vide Karnataka Act 11 of 1996, sec. 2].
 
----
-
-# Chapter: General
 ## Section 104: Restriction on grant of permits in respect of a notified area or notified route
 Where a scheme has been published under sub-section (3) of section 100 in respect of any notified area or notified route, the State Transport Authority or the Regional Transport Authority, as the case may be, shall not grant any permit except in accordance with the provisions of the scheme:
 
 Provided that where no application for a permit has been made by the State transport undertaking in respect of any notified area or notified route in pursuance of an approved scheme, the State Transport Authority or the Regional Transport Authority, as the case may be, may grant temporary permits to any person in respect of such notified area or notified route subject to the condition that such permit shall cease to be effective on the issue of a permit to the State transport undertaking in respect of that area or route.
 
----
-
-# Chapter: General
 ## Section 105: Principles and method of determining compensation and payment thereof
 (1) Where, in exercise of the powers conferred by clause (b) or clause (c) of sub-section (2) of section 103, any existing permit is cancelled or the terms thereof are modified, there shall be paid by the State transport undertaking to the holder of the permit, compensation, the amount of which shall be determined in accordance with the provisions of sub-section (4) or sub-section (5), as the case may be.
 
@@ -2735,15 +2398,9 @@ Explanation.--In this formula,--
 
 Provided that where the State transport undertaking fails to make the payment within the said period of one month, it shall pay interest at the rate of seven per cent. per annum from the date on which it falls due.
 
----
-
-# Chapter: General
 ## Section 106: Disposal of article found in vehicles
 Where any article found in any transport vehicle operated by the State transport undertaking is not claimed by its owner within the prescribed period, the State transport undertaking may sell the article in the prescribed manner and the sale proceeds thereof, after deducting the costs incidental to sale, shall be paid to the owner on demand.
 
----
-
-# Chapter: General
 ## Section 107: Power of State Government to make rules
 (1) The State Government may make rules for the purpose of carrying into effect the provisions of this Chapter.
 
@@ -2765,15 +2422,9 @@ Where any article found in any transport vehicle operated by the State transport
 
 (h) any other matter which has to be, or may be, prescribed.
 
----
-
-# Chapter: General
 ## Section 108: Certain powers of State Government exercisable by the Central Government
 The powers conferred on the State Government under this Chapter shall, in relation to a corporation or company owned or controlled by the Central Government or by the Central Government and one or more State Governments, be exercisable only by the Central Government in relation to an inter-State route or area.
 
----
-
-# Chapter: General
 ## Section 109: General provision regarding construction and maintenance of vehicles
 (1) Every motor vehicle shall be so constructed and so maintained as to be at all times under the effective control of the person driving the vehicle.
 
@@ -2781,9 +2432,6 @@ The powers conferred on the State Government under this Chapter shall, in relati
 
 1 [(3) If the Central Government is of the opinion that it is necessary or expedient so to do in the public interest, it may by order published in the Official Gazette, notify that any article or process used by a manufacturer shall conform to such standard as may be specified in that order.]
 
----
-
-# Chapter: General
 ## Section 110: Power of Central Government to make rules
 (1) The Central Government may make rules
 regulating the construction, equipment and maintenance of motor vehicles and trailers with respect to all
@@ -2856,9 +2504,6 @@ Chapter;
 vehicles from the rules made under sub-section (1) subject to such conditions as may be prescribed by
 the Central Government.
 
----
-
-# Chapter: General
 ## Section 110A: Recall of motor vehicles
 1[110A. Recall of motor vehicles. --(1) The Central Government may, by order, direct a manufacturer to recall motor vehicles of a particular type or its variants, if--
 
@@ -2896,9 +2541,6 @@ the Central Government.
 
 (6) The Central Government may make rules for regulating the recall of motor vehicles, of a particular type or its variants, for any defect which in the opinion of the Central Government, may cause harm to the environment or to the driver or occupants of such motor vehicle or to other road users.]
 
----
-
-# Chapter: General
 ## Section 110B: Type of approval certificate and testing agencies
 1[110B. Type approval certificate and testing agencies.-- (1) No motor vehicle, including a trailer or semi-trailer or modular hydraulic trailer or side car shall be sold or delivered or offered for sale or delivery or used in a public place in India unless a type-approval certificate referred to in sub-section (2) has been issued in respect of such vehicle:
 
@@ -2920,9 +2562,6 @@ Provided further that such certificate shall not be required for vehicles which 
 
 (5) Where the motor vehicle having a type-approval certificate is recalled under section 110A, the testing agency which granted the certificate to such motor vehicle shall be liable for its accreditation and registration to be cancelled.]
 
----
-
-# Chapter: General
 ## Section 111: Power of State Government to make rules
 (1) A State Government may make rules regulating the construction, equipment and maintenance of motor vehicles and trailers with respect to all matters other than the matters specified in sub-section (1) of section 110.
 
@@ -2942,9 +2581,6 @@ Provided further that such certificate shall not be required for vehicles which 
 
 2* * * * *
 
----
-
-# Chapter: General
 ## Section 112: Limits of speed
 (1) No person shall drive a motor vehicle or cause or allow a motor vehicle to be driven in any public place at a speed exceeding the maximum speed or below the minimum speed fixed for the vehicle under this Act or by or under any other law for the time being in force:
 
@@ -2956,9 +2592,6 @@ Provided that no such notification is necessary if any restriction under this se
 
 (3) Nothing in this section shall apply to any vehicle registered under section 60 while it is being used in the execution of military manoeuvres within the area and during the period specified in the notification under sub-section (1) of section 2 of the Manoeuvres, Field Firing and Artillery Practice Act, 1938 (5 of 1938).
 
----
-
-# Chapter: General
 ## Section 113: Limits of weight and limitations on use
 (1) The State Government may prescribe the conditions for the issue of permits for 1 [transport vehicles] by the State or Regional Transport Authorities and may prohibit or restrict the use of such vehicles in any area or route.
 
@@ -2972,25 +2605,16 @@ Provided that no such notification is necessary if any restriction under this se
 
 (4) Where the driver or person in charge of a motor vehicle or trailer driven in contravention of sub-section (2) or clause (a) of sub-section (3) is not the owner, a Court may presume that the offence was committed with the knowledge of or under the orders of the owner of the motor vehicle or trailer.
 
----
-
-# Chapter: General
 ## Section 114: Power to have vehicle weighed
 (1) 1 [Any officer of the Motor Vehicles Department authorized in this behalf by the State Government shall, if he has reason to believe that a goods vehicle or trailor is being used in contravention of section 113] require the driver to convey the vehicle to a weighing device, if any, within a distance of ten kilometres from any point on the forward route or within a distance of twenty kilometres from the destination of the vehicle for weighment; and if on such weighment the vehicle is found to contravene in any respect the provisions of section 113 regarding weight, he may, by order in writing, direct the driver to off-load the excess weight at his own risk and not to remove the vehicle or trailer from that place until the laden weight has been reduced or the vehicle or trailer has otherwise been dealt with so that it complies with section 113 and on receipt of such notice, the driver shall comply with such directions.
 
 (2) Where the person authorised under sub-section (1) makes the said order in writing, he shall also endorse the relevant details of the overloading on the goods carriage permit and also intimate the fact of such endorsement to the authority which issued that permit.
 
----
-
-# Chapter: General
 ## Section 115: Power to restrict the use of vehicles
 The State Government or any authority authorised in this behalf by the State Government, if satisfied that it is necessary in the interest of public safety or convenience, or because of the nature of any road or bridge, may by notification in the Official Gazette, prohibit or restrict, subject to such exceptions and conditions as may be specified in notification, the driving of motor vehicles or of any specified class or description of motor vehicles or the use of trailers either generally in a specified area or on a specified road and when any such prohibition or restriction is imposed, shall cause appropriate traffic signs to be placed or erected under section 116 at suitable places:
 
 Provided that where any prohibition or restriction under this section is to remain in force for not more than one month, notification thereof in the Official Gazette shall not be necessary, but such local publicity as the circumstances may permit, shall be given of such prohibition or restriction.
 
----
-
-# Chapter: General
 ## Section 116: Power to erect traffic signs
 (1) (a) The State Government or any authority authorised in this behalf by the State Government may cause or permit traffic signs to be placed or erected in any public place for the purpose of bringing to public notice any speed limits fixed under sub-section (2) of section 112 or any prohibitions or restrictions imposed under section 115 or generally for the purpose of regulating motor vehicle traffic.
 
@@ -3012,9 +2636,6 @@ Provided that for the purposes of this sub-section, the National Highway Authori
 
 (7) For the purpose of bringing the signs set forth in 2[the First Schedule] in conformity with any International Convention relating to motor traffic to which the Central Government is for the time being a party, the Central Government may, by notification in the Official Gazette, make any addition or alteration to any such sign and on the issue of any such notification, 2[the First Schedule] shall be deemed to be amended accordingly.
 
----
-
-# Chapter: General
 ## Section 117: Parking places and halting stations
 The State Government or any authority authorised in this behalf by the State Government may, in consultation with the local authority having jurisdiction in the area concerned, determine places at which motor vehicles may stand either indefinitely or for a specified period of time, and may determine the places at which public service vehicles may stop for a longer time than is necessary for the taking up and setting down of passengers.
 
@@ -3022,29 +2643,17 @@ The State Government or any authority authorised in this behalf by the State Gov
 
 Provided further that for the purpose of this section the National Highways Authority of India, constituted under the National Highways Authority of India Act, 1988 (68 of 1988) or any other agency authorised by the Central Government, may also determine such places.]
 
----
-
-# Chapter: General
 ## Section 118: Driving regulations
 The Central Government may, by notification in the Official Gazette, make regulations for the driving of motor vehicles.
 
----
-
-# Chapter: General
 ## Section 119: Duty to obey traffic signs
 (1) Every driver of a motor vehicle shall drive the vehicle in conformity with any indication given by mandatory traffic sign and in conformity with the driving regulations made by the Central Government, and shall comply with all directions given to him by any police officer for the time being engaged in the regulation of traffic in any public place.
 
 (2) In this section "mandatory traffic sign" means a traffic sign included in Part A of the Schedule, or any traffic sign of similar form (that is to say, consisting of or including a circular disc diplaying a device, word or figure and having a red ground or border) placed or erected for the purpose of regulating motor vehicle traffic under sub-section (1) of section 116.
 
----
-
-# Chapter: General
 ## Section 120: Vehicles with left hand control
 No person shall drive or cause or allow to be driven in any public place any motor vehicle with a left-hand steering control unless it is equipped with a mechanical or electrical signalling device of a prescribed nature and in working order.
 
----
-
-# Chapter: General
 ## Section 121: Signals and signalling devices
 The driver of a motor vehicle shall make such signals and on such occasions as may be prescribed by the Central Government:
 
@@ -3056,23 +2665,14 @@ Provided that the signal of an intention to turn to the right or left or to stop
 
 Provided further that the State Government may, having regard to the width and condition of the roads in any area or route, by notification in the Official Gazette, exempt subject to such conditions as may be specified therein any motor vehicle or class or description of motor vehicles from the operation of this section for the purpose of plying in that area or route.
 
----
-
-# Chapter: General
 ## Section 122: Leaving vehicle in dangerous position
 No person in charge of a motor vehicle shall cause or allow the vehicle or any trailer to be abandoned or to remain at rest on any public place in such a position or in such a condition or in such circumstances as to cause or likely to cause danger, obstruction or undue inconvenience to other users of the public place or to the passengers.
 
----
-
-# Chapter: General
 ## Section 123: Riding on running board, etc
 (1) No person driving or in charge of a motor vehicle shall carry any person or permit any person to be carried on the running board or otherwise than within the body of the vehicle.
 
 (2) No person shall travel on the running board or on the top or on the bonnet of a motor vehicle.
 
----
-
-# Chapter: General
 ## Section 124: Prohibition against travelling without pass or ticket
 No person shall enter or remain in any stage carriage for the purposes of travelling therein unless he has with him a proper pass or ticket:
 
@@ -3084,21 +2684,12 @@ Explanation.--In this section,--
 
 (b) "ticket" includes a single ticket, a return ticket or a season ticket.
 
----
-
-# Chapter: General
 ## Section 125: Obstruction of driver
 No person driving a motor vehicle shall allow any person to stand or sit or to place anything in such a manner or position as to hamper the driver in his control of the vehicle.
 
----
-
-# Chapter: General
 ## Section 126: Stationary vehicles
 No person driving or in charge of a motor vehicle shall cause or allow the vehicle to remain stationary in any public place, unless there is in the driver's seat a person duly licensed to drive the vehicle or unless the mechanism has been stopped and a brake or brakes applied or such other measures taken as to ensure that the vehicle cannot accidentally be put in motion in the absence of the driver.
 
----
-
-# Chapter: General
 ## Section 127: Removal of motor vehicles abandoned or left unattended on a public place
 1[(1) Where any motor vehicle is abandoned, or left unattended, on a public place for ten hours or more or is parked in a place where parking is legally prohibited, its removal by a towing service or its immobilisations by any means including wheel clamping may be authorised by a police officer in uniform having jurisdiction.]
 
@@ -3106,17 +2697,11 @@ No person driving or in charge of a motor vehicle shall cause or allow the vehic
 
 (3) Where a vehicle is authorised to be removed under sub-section (1) or sub-section (2) by a police officer, the owner of the vehicle shall be responsible for all towing costs, besides any other penalty.
 
----
-
-# Chapter: General
 ## Section 128: Safety measures for drivers and pillion riders
 (1) No driver of a two-wheeled motor cycle shall carry more than one person in addition to himself on the motor cycle and no such person shall be carried otherwise than sitting on a proper seat securely fixed to the motor cycle behind the driver's seat with appropriate safety measures.
 
 (2) In addition to the safety measures mentioned in sub-section (1), the Central Government may, prescribe other safety measures for the drivers of two-wheeled motor cycles and pillion riders thereon.
 
----
-
-# Chapter: General
 ## Section 129: Wearing of protective headgear
 1[129. Wearing of protective headgear.-- Every person, above four years of age, driving or riding or being carried on a motorcycle of any class or description shall, while in a public place, wear protective headgear conforming to such standards as may be prescribed by the Central Government:
 
@@ -3130,9 +2715,6 @@ Explanation.-- "Protective headgear" means a helmet which,--
 
 (b) is securely fastened to the head of the wearer by means of straps or other fastenings provided on the headgear.]
 
----
-
-# Chapter: General
 ## Section 130: Duty to produce licence and certificate of registration
 (1) The driver of a motor vehicle in any public place shall, on demand by any police officer in uniform, produce his licence for examination:
 
@@ -3148,15 +2730,9 @@ Explanation.-- For the purposes of this sub-section, "certificate of insurance" 
 
 Provided that, except to such extent and with such modifications as may be prescribed, the provisions of this sub-section shall not apply to any person required to produce the certificate of registration or the certificate of fitness of a transport vehicle.
 
----
-
-# Chapter: General
 ## Section 131: Duty of the driver to take certain precautions at unguarded railway level crossing
 Every driver of a motor vehicle at the approach of any unguarded railway level crossing shall cause the vehicle to stop and the driver of the vehicle shall cause the conductor or cleaner or attendant or any other person in the vehicle to walk up to the level crossing and ensure that no train or trolley is approaching from either side and then pilot the motor vehicle across such level crossing, and where no conductor or cleaner or attendant or any other person is available in the vehicle, the driver of the vehicle shall get down from the vehicle himself to ensure that no train or trolley is approaching from either side before the railway track is crossed.
 
----
-
-# Chapter: General
 ## Section 132: Duty of driver to stop in certain cases
 (1) The driver of a motor vehicle shall cause the vehicle to stop and remain stationary so long as 1[may for such reasonable time as may be necessary, but not exceeding twenty-four hours]--
 
@@ -3172,15 +2748,9 @@ and he shall give his name and address and the name and address of the owner of 
 
 (3) In this section the expression "animal" means any horse, cattle, elephant, camel, ass, mule, sheep or goat.
 
----
-
-# Chapter: General
 ## Section 133: Duty of owner of motor vehicle to give information
 The owner of a motor vehicle, the driver or conductor of which is accused of any offence under this Act shall, on the demand of any police officer authorised in this behalf by the State Government, give all information regarding the name and address of, and the licence held by, the driver or conductor which is in his possession or could by reasonable diligence be ascertained by him.
 
----
-
-# Chapter: General
 ## Section 134: Duty of driver in case of accident and injury to a person
 When any person is injured or any property of a third party is damaged, as a result of an accident in which a motor vehicle is involved, the driver of the vehicle or other person in charge of the vehicle shall--
 
@@ -3200,9 +2770,6 @@ When any person is injured or any property of a third party is damaged, as a res
 
 Explanation.--For the purposes of this section the expression driver includes the owner of the vehicle.]
 
----
-
-# Chapter: General
 ## Section 134A: Protection of Good Samaritans
 1[134A. Protection of Good Samaritans. --(1) A Good Samaritan shall not be liable for any civil or criminal action for any injury to or death of the victim of an accident involving a motor vehicle, where such injury or death resulted from the Good Samaritan’s negligence in acting or failing to act while rendering emergency medical or non-medical care or assistance.
 
@@ -3210,9 +2777,6 @@ Explanation.--For the purposes of this section the expression driver includes th
 
 Explanation.--For the purposes of this section, "Good Samaritan" means a person, who in good faith, voluntarily and without expectation of any reward or compensation renders emergency medical or nonmedical care or assistance at the scene of an accident to the victim or transports such victim to the hospital.]
 
----
-
-# Chapter: General
 ## Section 135: Schemes to be framed for the investigation of accident cases and wayside amenities, etc
 (1) The State Government may, by notification in the Official Gazette, make one or more schemes to provide for--
 
@@ -3230,17 +2794,11 @@ Explanation.--For the purposes of this section, "Good Samaritan" means a person,
 
 3[(3) The Central Government may, by notification in the Official Gazette, make one or more schemes to conduct in-depth studies on the causes and analysis of road accidents.]
 
----
-
-# Chapter: General
 ## Section 136: Inspection of vehicle involved in accident
 When any accident occurs in which a motor vehicle is involved, any person authorised in this behalf by the State Government may, on production if so required of his authority, inspect the vehicle and for that purpose may enter at any reasonable time any premises where the vehicle may be, and may remove the vehicle for examination:
 
 Provided that the place to which the vehicle is so removed shall be intimated to the owner of the vehicle and the vehicle shall be returned 1[after completion of the formalities to the owner, driver or the person in charge of the vehicle within twenty-four hours].
 
----
-
-# Chapter: General
 ## Section 136A: Electronic monitoring and enforcement of road safety
 1[136A. Electronic monitoring and enforcement of road safety. --(1) The State Government shall ensure electronic monitoring and enforcement of road safety in the manner provided under sub-section (2) on national highways, state highways, roads or in any urban city within a State which has a population up to such limits as may be prescribed by the Central Government.
 
@@ -3248,9 +2806,6 @@ Provided that the place to which the vehicle is so removed shall be intimated to
 
 Explanation.--For the purpose of this section the expression "body wearable camera" means a mobile audio and video capture device worn on the body or uniform of a person authorised by the State Government.]
 
----
-
-# Chapter: General
 ## Section 137: Power of Central Government to make rules
 The Central Government may make rules to provide for all or any of the following matters, namely:--
 
@@ -3264,9 +2819,6 @@ The Central Government may make rules to provide for all or any of the following
 
 (d) providing for electronic monitoring and enforcement under sub-section (2) of section 136A.]
 
----
-
-# Chapter: General
 ## Section 138: Power of State Government to make rules
 (1) The State Government may make rules for the purpose of carrying into effect the provisions of this Chapter other than the matters specified in section 137.
 
@@ -3296,9 +2848,6 @@ Provided that in the case of national highways, such rules shall be framed in co
 
 (j) any other matter which is to be, or may be, prescribed.
 
----
-
-# Chapter: General
 ## Section 139: Power of Central Government to make rules
 (1) The Central Government may, by notification in the Official Gazette, make rules for all or any of the following purposes, namely:--
 
@@ -3348,39 +2897,21 @@ shall apply--
 
 (ii) to any conductor of a motor vehicle to whom any rules made under sub-section (2) apply.
 
----
-
-# Chapter: General
 ## Section 140: Omitted
 [Liability to pay compensation in certain cases on the principle of no fault.]--Omitted by s. 50, ibid, (w.e.f. 1-9-2019).]
 
----
-
-# Chapter: General
 ## Section 141: Omitted
 [Provisions as to other right to claim compensation for death or permanent disablement.]-- Omitted by s. 50, ibid, (w.e.f. 1-9-2019).]
 
----
-
-# Chapter: General
 ## Section 142: Omitted
 [Permanent disablement.]-- Omitted by s. 50, ibid. (w.e.f. 1-9-2019).]
 
----
-
-# Chapter: General
 ## Section 143: Omitted
 [Applicability of Chapter to certain claims under Act 8 of 1923.]-- Omitted by s. 50, ibid. (w.e.f. 1-9-2019).]
 
----
-
-# Chapter: General
 ## Section 144: Omitted
 [Overriding effect.]-- Omitted by s. 50, ibid. (w.e.f. 1-9-2019).]
 
----
-
-# Chapter: General
 ## Section 145: Definitions
 1[Definitions.--In this Chapter,--
 
@@ -3419,9 +2950,6 @@ this Act;
 (i) "third party" includes the Government, the driver and any other co-worker on a transport
 vehicle.]
 
----
-
-# Chapter: General
 ## Section 146: Necessity for insurance against third party risk
 1[146. Necessity for insurance against third party risks. --(1) No person shall use, except as a passenger, or cause or allow any other person to use, a motor vehicle in a public place, unless there is in force, in relation to the use of the vehicle by that person or that other person, as the case may be, a policy of insurance complying with the requirements of this Chapter:
 
@@ -3449,9 +2977,6 @@ Explanation.--For the purposes of this sub-section, "appropriate Government" mea
 
 (iii) in relation to any other State Transport Undertaking or any local authority, means that Government which has control over that undertaking or authority.]
 
----
-
-# Chapter: General
 ## Section 147: Requirements of policies and limits of liability
 1[Requirement of policies and limits of liability. -- (1) In order to comply with the requirements of this Chapter, a policy of insurance must be a policy which--
 
@@ -3475,15 +3000,9 @@ Explanation.--For the removal of doubts, it is hereby clarified that the death o
 
 (6) Notwithstanding anything contained in any other law for the time being in force, an insurer issuing a policy of insurance under this section shall be liable to indemnify the person or classes of persons specified in the policy in respect of any liability which the policy purports to cover in the case of that person or those classes of persons.]
 
----
-
-# Chapter: General
 ## Section 148: Validity of policies of insurance issued in reciprocating countries
 1[ Validity of policies of insurance issued in reciprocating countries. -- Where, in pursuance of an arrangement between India and any reciprocating country, the motor vehicle registered in the reciprocating country operates on any route or within any area common to the two countries and there is in force in relation to the use of the vehicle in the reciprocating country, a policy of insurance complying with the requirements of the law of insurance for the time being in force in that country, then, notwithstanding anything contained in section 147 but subject to any rules which may be made under section 164B such policy of insurance shall be effective throughout the route or area in respect of which the arrangement has been made, as if the policy of insurance had complied with the requirements of this Chapter. ]
 
----
-
-# Chapter: General
 ## Section 149: Settlement by insurance company and procedure therefor
 1[Settlement by insurance company and procedure therefor. -- (1) The insurance company shall, upon receiving information of the accident, either from claimant or through accident information report or otherwise, designate an officer to settle the claims relating to such accident.
 
@@ -3499,9 +3018,6 @@ Explanation.--For the removal of doubts, it is hereby clarified that the death o
 
 (b) rejects such offer, a date of hearing shall be fixed by the Claims Tribunal to adjudicate such claim on merits.]
 
----
-
-# Chapter: General
 ## Section 150: Duty of insurers to satisfy judgments and awards against persons insured in respect of third party risks
 1[Duty of insurers to satisfy judgments and awards against persons insured in respect of third party risks. -- (1) If, after a certificate of insurance has been issued under sub-section (3) of section 147 in favour of the person by whom a policy has been effected, judgment or award in respect of any such liability as is required to be covered by a policy under clause (b) of sub-section (1) of section 147 (being a liability covered by the terms of the policy) or under the provisions of section 164 is obtained against any person insured by the policy, then, notwithstanding that the insurer may be entitled to avoid or cancel or may have avoided or cancelled the policy, the insurer shall, subject to the provisions of this section, pay to the person entitled to the benefit of the award any sum not exceeding the sum assured payable thereunder, as if that person were the decree holder, in respect of the liability, together with any amount payable in respect of costs and any sum payable in respect of interest on that sum by virtue of any enactment relating to interest on judgments.
 
@@ -3547,9 +3063,6 @@ Explanation.--For the purposes of this section,--
 
 (d) "material fact" and "material particular" mean, respectively, a fact or particular of such a nature as to influence the judgment of a prudent insurer in determining whether he shall take the risk and, if so, at what premium and on what conditions.]
 
----
-
-# Chapter: General
 ## Section 151: Rights of third party against insurers on insolvency of insured
 1[Rights of third party against insurers on insolvency of insured. ] --(1) Where under any contract of insurance affected in accordance with the provisions of this Chapter, a person is insured against liabilities which he may incur to third party, then--
 
@@ -3567,9 +3080,6 @@ Explanation.--For the purposes of this section,--
 
 (b) if the liability of the insurer to the insured person is less than the liability of the insured person to the third party, nothing in this Chapter shall affect the rights of the third party against the insured person in respect of the balance amount.]
 
----
-
-# Chapter: General
 ## Section 152: Duty to give information as to insurance
 1[Duty to give information as to insurance. --(1) No person against whom a claim is made in respect of any liability referred to in clause (b) of sub-section (1) of section 147 shall, on demand by or on behalf of the person making the claim, refuse to state whether or not he was insured in respect of that liability by any policy issued under the provisions of this Chapter, or would have been so insured if the insurer had not avoided or cancelled the policy, nor shall he refuse, if he was or would have been so insured, to give such particulars with respect to that policy as were specified in the certificate of insurance issued in respect thereof.
 
@@ -3579,9 +3089,6 @@ Explanation.--For the purposes of this section,--
 
 (4) The duty to give the information imposed by this section shall include a duty to allow all contracts of insurance, receipts for premiums, and other relevant documents in the possession or power of the person on whom the duty is so imposed to be inspected and copies thereof to be taken.]
 
----
-
-# Chapter: General
 ## Section 153: Settlement between insurers and insured persons
 1[Settlement between insurers and insured persons. --- (1) No settlement made by an insurer in respect of any claim which might be made by a third party in respect of any liability of the nature referred to in clause (b) of sub-section (1) of section 147 shall be valid unless such third party is a party to the settlement.
 
@@ -3589,23 +3096,14 @@ Explanation.--For the purposes of this section,--
 
 (3) Where a person who is insured under a policy issued for the purpose of this Chapter has become insolvent, or where, if such insured person is a company, a winding-up order has been made or a resolution for a voluntary winding-up has been passed with respect to the company, no agreement made between the insurer and the insured person after the liability has been incurred to a third party and after the commencement of the insolvency or winding-up, as the case may be, nor any waiver, assignment or other disposition made by or payment made to the insured person after the commencement aforesaid, shall be effective to defeat the rights transferred to the third party under this Chapter; but those rights shall be the same as if no such agreement, waiver, assignment or disposition or payment has been made.]
 
----
-
-# Chapter: General
 ## Section 154: Saving in respect of sections 151, 152 and 153
 1[Saving in respect of sections 151, 152 and 153. -- (1) For the purposes of sections 151, 152 and 153, a reference to "liabilities to third parties" in relation to a person insured under any policy of insurance shall not include a reference to any liability of that person in the capacity of insurer under some other policy of insurance.
 
 (2) The provisions of sections 151, 152 and 153 shall not apply where a company is wound-up voluntarily merely for the purposes of reconstruction or of an amalgamation with another company.
 
----
-
-# Chapter: General
 ## Section 155: Effect of death on certain causes of action
 1[Effect of death on certain causes of action. --Notwithstanding anything contained in section 306 of the Indian Succession Act, 1925, (39 of 1925) the death of a person in whose favour a certificate of insurance had been issued, if it occurs after the happening of an event which has given rise to a claim under the provisions of this Chapter, shall not be a bar to the survival of any cause of action arising out of such event against his estate or against the insurer.]
 
----
-
-# Chapter: General
 ## Section 156: Effect of certificate of insurance
 1[Effect of certificate of insurance. -- When an insurer has issued a certificate of insurance in respect of a contract of insurance between the insurer and the insured person, then--
 
@@ -3613,9 +3111,6 @@ Explanation.--For the purposes of this section,--
 
 (b) if the insurer has issued to the insured the policy described in the certificate, but the actual terms of the policy are less favourable to persons claiming under or by virtue of the policy against the insurer either directly or through the insured than the particulars of the policy as stated in the certificate, the policy shall, as between the insurer and any other person except the insured, be deemed to be in terms conforming in all respects with the particulars stated in the said certificate.]
 
----
-
-# Chapter: General
 ## Section 157: Transfer of certificate of insurance
 1[Transfer of certificate of insurance. -- (1) Where a person, in whose favour the certificate of insurance has been issued in accordance with the provisions of this Chapter, transfers to another person the ownership of the motor vehicle in respect of which such insurance was taken together with the policy of insurance relating thereto, the certificate of insurance and the policy described in the certificate shall be deemed to have been transferred in favour of the person to whom the motor vehicle is transferred with effect from the date of its transfer.
 
@@ -3623,9 +3118,6 @@ Explanation.--For the removal of doubts, it is hereby clarified that such deemed
 
 (2) The transferee shall apply within fourteen days from the date of transfer in the prescribed form to the insurer for making necessary changes in regard to the fact of transfer in the certificate of insurance and the policy described in the certificate in his favour, and the insurer shall make the necessary changes in the certificate and the policy of insurance in regard to the transfer of insurance.]
 
----
-
-# Chapter: General
 ## Section 158: Production of certain certificates, licence and permit in certain cases
 [Production of certain certificates, licence and permit in certain cases. --(1) Any person driving a motor vehicle in any public place shall, on being so required by a police officer in uniform authorised in this behalf by the State Government, produce.
 
@@ -3651,21 +3143,12 @@ Provided that except to such extent and with such modifications as may be prescr
 
 (5) In this section, the expression "produce the certificate of insurance" means production for examination the relevant certificate of insurance or such other evidence as may be prescribed to prove that the vehicle was not being driven in contravention of section 146.]
 
----
-
-# Chapter: General
 ## Section 159: Information to be given regarding accident
 1[Information to be given regarding accident.-- The police officer shall, during the investigation, prepare an accident information report to facilitate the settlement of claim in such form and manner, within three months and containing such particulars and submit the same to the Claims Tribunal and such other agency as may be prescribed.]
 
----
-
-# Chapter: General
 ## Section 160: Duty to furnish particulars of vehicle involved in accident
 1[Duty to furnish particulars of vehicle involved in accident. --A registering authority or the officer-in-charge of a police station shall, if so required by a person who alleges that he is entitled to claim compensation in respect of an accident arising out of the use of a motor vehicle, or if so required by an insurer against whom a claim has been made in respect of any motor vehicle, furnish to that person or to that insurer, as the case may be, on payment of the prescribed fee, any information at the disposal of the said authority or the said police officer relating to the identification marks and other particulars of the vehicle and the name and address of the person who was using the vehicle at the time of the accident or was injured by it and the property, if any, damaged in such form and within such time as the Central Government may prescribe.]
 
----
-
-# Chapter: General
 ## Section 161: Special provisions as to compensation in case of hit and run motor accident
 1[Special provisions as to compensation in case of hit and run motor accident. -- (1) Notwithstanding anything contained in any other law for the time being in force or any instrument having the force of law, the Central Government shall provide for paying in accordance with the provisions of this Act and the scheme made under sub-section (3), compensation in respect of the death of, or grievous hurt to, persons resulting from hit and run motor accidents.
 
@@ -3685,17 +3168,11 @@ Provided that except to such extent and with such modifications as may be prescr
 
 (c) the powers, functions or duties conferred or imposed on any officer or authority by such scheme may be delegated with the prior approval in writing of Central Government, by such officer or authority to any other officer or authority.]
 
----
-
-# Chapter: General
 ## Section 162: Scheme for golden hour
 1[Scheme for golden hour. -- (1) Notwithstanding anything contained in the General Insurance Companies (Nationalisation) Act, 1972 (57 of 1972) or any other law for the time being in force or any instrument having the force of law, the insurance companies for the time being carrying on general insurance business in India shall provide in accordance with the provisions of this Act and the schemes made under this Act for treatment of road accident victims, including during the golden hour.
 
 (2) The Central Government shall make a scheme for the cashless treatment of victims of the accident during the golden hour and such scheme may contain provisions for creation of a fund for such treatment.
 
----
-
-# Chapter: General
 ## Section 163: Refund in certain cases of compensation paid under section 161
 1[Refund in certain cases of compensation paid under section 161. -- (1) The payment of compensation in respect of the death of, or grievous hurt to, any person under section 161 shall be subject to the condition that if any compensation (hereafter in this sub-section referred to as the other compensation) or other amount in lieu of or by way of satisfaction of a claim for compensation is awarded or paid in respect of such death or grievous hurt under any other provision of this Act or any other law for the time being in force or otherwise, so much of the other compensation or other amount aforesaid as is equal to the compensation paid under section 161, shall be refunded to the insurer.
 
@@ -3711,9 +3188,6 @@ Explanation.--For the purpose of this sub-section, an application for compensati
 
 (ii) in any other case, till the date of payment of compensation in pursuance of the application.]
 
----
-
-# Chapter: General
 ## Section 164: Payment of compensation in case of death or grevious hurt, etc
 1[Payment of compensation in case of death or grevious hurt, etc. -- (1) Notwithstanding anything contained in this Act or in any other law for the time being in force or instrument having the force of law, the owner of the motor vehicle or the authorised insurer shall be liable to pay in the case of death or grievous hurt due to any accident arising out of the use of motor vehicle, a compensation, of a sum of five lakh rupees in case of death or of two and a half lakh rupees in case of grievous hurt to the legal heirs or the victim, as the case may be.
 
@@ -3721,17 +3195,11 @@ Explanation.--For the purpose of this sub-section, an application for compensati
 
 (3) Where, in respect of death or grievous hurt due to an accident arising out of the use of motor vehicle, compensation has been paid under any other law for the time being in force, such amount of compensation shall be reduced from the amount of compensation payable under this section.]
 
----
-
-# Chapter: General
 ## Section 164A: Scheme for interim relief for claimants
 1[164A. Scheme for interim relief for claimants. -- (1) The Central Government, may make schemes for the provision of interim relief to claimants praying for compensation under this Chapter.
 
 (2) A scheme made under sub-section (1) shall also provide for procedure to recover funds disbursed under such scheme from the owner of the motor vehicle, where the claim arises out of the use of such motor vehicle or other sources as may be prescribed by the Central Government].
 
----
-
-# Chapter: General
 ## Section 164B: Motor Vehicle Accident Fund
 1[164B. Motor Vehicle Accident Fund. -- (1) The Central Government shall constitute a Fund to be called the Motor Vehicle Accident Fund and thereto shall be credited--
 
@@ -3777,9 +3245,6 @@ Explanation.--For the purpose of this sub-section, an application for compensati
 
 (11) Any scheme framed under sub-section (3) of section 161, as it stood immediately before the commencement of the Motor Vehicles (Amendment) Act, 2019, shall be discontinued and all rights and liabilities accruing thereunder shall be met out of the Fund with effect from the date of commencement of this Act.]
 
----
-
-# Chapter: General
 ## Section 164C: Power of Central Government to make rules
 1[164C. Power of Central Government to make rules. -- (1) The Central Government may make
 rules for the purposes of carrying into effect, the provisions of this Chapter.
@@ -3870,9 +3335,6 @@ section 164B;
 (z) any other matter which is to be, or may be, prescribed or in respect of which provision is
 to be made by rules.]
 
----
-
-# Chapter: General
 ## Section 164D: Power of State Government to make rules
 1[164D. Power of State Government to make rules. -- (1) The State Government may make rules for the purposes of carrying into effect, the provisions of this Chapter other than the matters specified in section 164C.
 
@@ -3882,9 +3344,6 @@ to be made by rules.]
 
 (b) any other matter which is to be, or may be, prescribed, or in respect of which provision is to be made by rules.]
 
----
-
-# Chapter: General
 ## Section 165: Claims Tribunals
 (1) A State Government may, by notification in the Official Gazette,
 constitute one or more Motor Accidents Claims Tribunals (hereafter in this Chapter referred to as Claims
@@ -3910,9 +3369,6 @@ Chairman thereof.
 (4) Where two or more Claims Tribunals are constituted for any area, the State Government, may by
 general or special order, regulate the distribution of business among them.
 
----
-
-# Chapter: General
 ## Section 166: Application for compensation
 (1) An application for compensation arising out of an accident
 of the nature specified in sub-section (1) of section 165 may be made--
@@ -3954,15 +3410,9 @@ person to claim compensation for injury in an accident shall, upon the death of 
 to his legal representatives, irrespective of whether the cause of death is relatable to or had any nexus with
 the injury or not.]
 
----
-
-# Chapter: General
 ## Section 167: Option regarding claims for compensation in certain cases
 Notwithstanding anything contained in the Workmen's Compensation Act, 1923 (8 of 1923), where the death of, or bodily injury to, any person gives rise to a claim for compensation under this Act and also under the Workmen's Compensation Act, 1923, the person entitled to compensation may without prejudice to the provisions of Chapter X claim such compensation under either of those Acts but not under both.
 
----
-
-# Chapter: General
 ## Section 168: Award of the Claims Tribunal
 (1) On receipt of an application for compensation made under section 166, the Claims Tribunal shall, after giving notice of the application to the insurer and after giving the parties (including the insurer) an opportunity of being heard, hold an inquiry into the claim or, as the case may be, each of the claims and, subject to the provisions of 1[section 163] may make an award determining the amount of compensation which appears to it to be just and specifying the person or persons to whom compensation shall be paid and in making the award the Claims Tribunal shall specify the amount which shall be paid by the insurer or owner or driver of the vehicle involved in the accident or by all or any of them, as the case may be:
 
@@ -3972,9 +3422,6 @@ Notwithstanding anything contained in the Workmen's Compensation Act, 1923 (8 of
 
 (3) When an award is made under this section, the person who is required to pay any amount in terms of such award shall, within thirty days of the date of announcing the award by the Claims Tribunal, deposit the entire amount awarded in such manner as the Claims Tribunal may direct.
 
----
-
-# Chapter: General
 ## Section 169: Procedure and powers of Claims Tribunals
 (1) In holding any inquiry under section 168, the Claims Tribunal may, subject to any rules that may be made in this behalf, follow such summary procedure as it thinks fit.
 
@@ -3984,9 +3431,6 @@ Notwithstanding anything contained in the Workmen's Compensation Act, 1923 (8 of
 
 1[(4) For the purpose of enforcement of its award, the Claims Tribunal shall also have all the powers of a Civil Court in the execution of a decree under the Code of Civil Procedure, 1908, as if the award were a decree for the payment of money passed by such court in a civil suit.]
 
----
-
-# Chapter: General
 ## Section 170: Impleading insurer in certain cases
 Where in the course of any inquiry, the Claims Tribunal is satisfied that--
 
@@ -3996,15 +3440,9 @@ Where in the course of any inquiry, the Claims Tribunal is satisfied that--
 
 it may, for reasons to be recorded in writing, direct that the insurer who may be liable in respect of such claim, shall be impleaded as a party to the proceeding and the insurer so impleaded shall thereupon have, without prejudice to the provisions contained in sub-section (2) of 1[section 150], the right to contest the claim on all or any of the grounds that are available to the person against whom the claim has been made.
 
----
-
-# Chapter: General
 ## Section 171: Award of interest where any claim is allowed
 Where any Claims Tribunal allows a claim for compensation made under this Act, such Tribunal may direct that in addition to the amount of compensation simple interest shall also be paid at such rate and from such date not earlier than the date of making the claim as it may specify in this behalf.
 
----
-
-# Chapter: General
 ## Section 172: Award of compensatory costs in certain cases
 (1) Any Claims Tribunal adjudicating upon any claim for compensation under this Act, may in any case where it is satisfied for reasons to be recorded by it in writing that--
 
@@ -4020,9 +3458,6 @@ such Tribunal may make an order for the payment, by the party who is guilty of m
 
 (4) Any amount awarded by way of compensation under this section in respect of any misrepresentation, claim or defence, shall be taken into account in any subsequent suit for damages for compensation in respect of such mis-representation, claim or defence.
 
----
-
-# Chapter: General
 ## Section 173: Appeals
 (1) Subject to the provisions of sub-section (2), any person aggrieved by an award of a Claims Tribunal may, within ninety days from the date of the award, prefer an appeal to the High Court:
 
@@ -4032,21 +3467,12 @@ Provided further that the High Court may entertain the appeal after the expiry o
 
 (2) No appeal shall lie against any award of a Claims Tribunal if the amount in dispute in the appeal is less than 1[one lakh] rupees.
 
----
-
-# Chapter: General
 ## Section 174: Recovery of money from insurer as arrear of land revenue
 Where any amount is due from any person under an award, the Claims Tribunal may, on an application made to it by the person entitled to the amount, issue a certificate for the amount to the Collector and the Collector shall proceed to recover the same in the same manner as an arrear of land revenue.
 
----
-
-# Chapter: General
 ## Section 175: Bar on jurisdiction of Civil Courts
 Where any Claims Tribunal has been constituted for any area, no Civil Court shall have jurisdiction to entertain any question relating to any claim for compensation which may be adjudicated upon by the Claims Tribunal for that area, and no injunction in respect of any action taken or to be taken by or before the Claims Tribunal in respect of the claim for compensation shall be granted by the Civil Court.
 
----
-
-# Chapter: General
 ## Section 176: Power of State Government to make rules
 A State Government may make rules for the purpose of carrying into effect the provisions of sections 165 to 174, and in particular, such rules may provide for all or any of the following matters, namely:--
 
@@ -4060,21 +3486,12 @@ A State Government may make rules for the purpose of carrying into effect the pr
 
 (e) any other matter which is to be, or may be, prescribed.
 
----
-
-# Chapter: General
 ## Section 177: General provision for punishment of offences
 Whoever contravenes any provision of this Act or of any rule, regulation or notification made thereunder shall, if no penalty is provided for the offence be punishable for the first offence with fine which may extend to one hundred rupees, and for any second or subsequent offence with fine which may extend to three hundred rupees.
 
----
-
-# Chapter: General
 ## Section 177A: Penalty for contravention of regulations under section 118
 1[177A. Penalty for contravention of regulations under section 118.--Whoever contravenes the regulations made under section 118, shall be punishable with fine which shall not be less than five hundred rupees, but may extend to one thousand rupees.]
 
----
-
-# Chapter: General
 ## Section 178: Penalty for travelling without pass or ticket and for dereliction of duty on the part of conductor and refusal to ply contract carriage, etc
 (1) Whoever travels in a stage carriage without having a proper pass or ticket with him or being in or having alighted from a stage carriage fails or refuses to present for examination or to deliver up his pass or ticket immediately on a requisition being made therefor, shall be punishable with fine which may extend to five hundred rupees.
 
@@ -4102,37 +3519,22 @@ he shall be punishable with fine which may extend to five hundred rupees.
 
 (b) in any other case, be punishable with fine which may extend to 1[five hundred rupees]
 
----
-
-# Chapter: General
 ## Section 179: Disobedience of orders, obstruction and refusal of information
 (1) Whoever wilfully disobeys any direction lawfully given by any person or authority empowered under this Act to give such direction, or obstructs any person or authority in the discharge of any functions which such person or authority is required or empowered under this Act to discharge, shall, if no other penalty is provided for the offence be punishable with fine which may extend to 1[two thousand rupees].
 
 (2) Whoever, being required by or under this Act to supply any information, wilfully withholds such information or gives information which he known to be false or which he does not believe to be true, shall, if no other penalty is provided for the offence, be punishable with imprisonment for a term which may extend to one month, or with fine which may extend to 1[two thousand rupees], or with both.
 
----
-
-# Chapter: General
 ## Section 180: Allowing unauthorised persons to drive vehicles
 Whenever, being the owner or person in charge of a motor vehicle, causes, or permits, any other person who does not satisfy the provisions of section 3 or section 4 to drive the vehicle shall be punishable with imprisonment for a term which may extend to three months, or with fine 1[of five thousand rupees], or with both.
 
----
-
-# Chapter: General
 ## Section 181: Driving vehicles in contravention of section 3 or section 4
 Whoever, drives a motor vehicle in contravention of section 3 or section 4 shall be punishable with imprisonment for a term which may extend to three months, or with fine 1[of five thousand rupees], or with both.
 
----
-
-# Chapter: General
 ## Section 182: Offences relating to licences
 (1) Whoever, being disqualified under this Act for holding or obtaining a driving licence drives a motor vehicle in a public place or in any other place, or applies for or obtains a driving licence or, not being entitled to have a driving licence issued to him free of endorsement, applies for or obtains a driving licence without disclosing the endorsement made on a driving licence previously held by him shall be punishable with imprisonment for a term which may extend to three months, or with fine 1[of ten thousand rupees] or with both, and any driving incence so obtained by him shall be of no effect.
 
 (2) Whoever, being disqualified under this Act for holding or obtaining a conductor’s licence, acts as a conductor of a stage carriage in a public place or applies for or obtains a conductor’s licence or, not being entitled to have a conductor’s licence issued to him free of endorsement, applies for or obtains a conductor’s licence without disclosing the endorsements made on a conductor’s licence previously held by him, shall be punishable with improsonment for a term which may extend to one month, or with fine which may extend to 2[ten thousand rupees], or with both, and any conductor’s licence so obtained by him shall be of no effect.
 
----
-
-# Chapter: General
 ## Section 182A: Punishment for offences relating to construction, maintenance, sale and alteration of motor vehicles and components
 1[182A. Punishment for offences relating to construction, maintenance, sale and alteration of motor vehicles and components.-- (1) Whoever, being a manufacturer, importer or dealer of motor vehicles, sells or delivers or alters or offers to sell or deliver or alter, a motor vehicle that is in contravention of the provisions of Chapter VII or the rules and regulations made thereunder, shall be punishable with imprisonment for a term which may extend to one year, or with fine of one lakh rupees per such motor vehicle or with both:
 
@@ -4144,15 +3546,9 @@ Provided that no person shall be convicted under this section if he proves that,
 
 (4) Whoever, being the owner of a motor vehicle, alters a motor vehicle, including by way of retrofitting of motor vehicle parts, in a manner not permitted under the Act or the rules and regulations made thereunder shall be punishable with imprisonment for a term which may extend to six months, or with fine of five thousand rupees per such alteration or with both.]
 
----
-
-# Chapter: General
 ## Section 182B: Punishment for contravention of section 62A
 1[182B. Punishment for contravention of section 62A.--Whoever contravenes the provisions of section 62A, shall be punishable with fine which shall not be less than five thousand rupees, but may extend to ten thousand rupees.]
 
----
-
-# Chapter: General
 ## Section 183: Driving at excessive speed, etc
 (1) Whoever, drives 1[or causes any person who is employed by him or subjects someone under his control to drive] a motor vehicle in contravention of the speed limits referred to in section 112 shall be punishable 2[in the following manner, namely:--
 
@@ -4168,9 +3564,6 @@ Provided that no person shall be convicted under this section if he proves that,
 
 (4) The publication of a time table under which, or the giving of any direction that, any journey or part of a journey is to be completed within a specified time shall, if in the opinion of the Court it is not practicable in the circumstances of the case for that journey or part of a journey to be completed in the specified time without contravening the speed limits referred to in section 112 be prima facie evidence that the person who published the time table or gave the direction has committed an offence punishable under 5[sub-section (1)].
 
----
-
-# Chapter: General
 ## Section 184: Driving dangerously
 Whoever, drives a motor vehicle at a speed or in a manner which is dangerous to the public 1[or which causes a sense of alarm or distress to the occupants of the vehicle,other road users, and persons near roads,] having regard to all the circumstances of case including the nature, condition and use of the place where the vehicle is driven and the amount of traffic which actually is at the time or which might reasonably be expected to be in the place, shall be punishable for the first offence with imprisonment for a term 2[which may extend to one year but shall not be less than six months or with fine which shall not be less than one thousand rupees but may extend to five thousand rupees, or with both], and for any second or subsequent offence if committed within three years of the commission of a previous similar offence with imprisonment for a term which may extend to two years, or with fine 3[of ten thousand rupees], or with both.
 
@@ -4188,9 +3581,6 @@ Whoever, drives a motor vehicle at a speed or in a manner which is dangerous to 
 
 (f) driving in any manner that falls far below what would be expected of a competent and careful driver and where it would be obvious to a competent and careful driver that driving in that manner would be dangerous, shall amount to driving in such manner which is dangerous to the public.]
 
----
-
-# Chapter: General
 ## Section 185: Driving by a drunken person or by a person under the influence of drugs
 Whoever, while driving, or attempting to drive, a motor vehicle,--
 
@@ -4202,33 +3592,18 @@ shall be punishable for the first offence with imprisonment for a term which may
 
 6[Explanation.-- For the purposes of this section, the expression drug means any intoxicant other than alcohol, natural or synthetic, or any natural material or any salt, or preparation of such substance or material as may be notified by the Central Government under this Act and includes a narcotic drug and psychotropic substance as defined in clause (xiv) and clause (xxiii) of section 2 of the Narcotic Drugs and Psychotropic Substances Act, 1985 (61 of 1985).]
 
----
-
-# Chapter: General
 ## Section 186: Driving when mentally or phycically unfit to drive
 Whoever drives a motor vehicle in any public place when he is to his knowledge suffering from any disease or disability calculated to cause his driving of the vehicle to be a source of danger to the public, shall be punishable for the first offence with fine which may extend to 1[one thousand rupees] and for a second or subsequent offence with fine which may extend to 2[two thousand rupees].
 
----
-
-# Chapter: General
 ## Section 187: Punishment for offences relating to accident
 Whoever fails to comply with the provisions of clause 1[(a)] of sub-section (1) of section 132 or section 133 or section 134 shall be punishable with imprisonment for a term which may extend to 2[six months], or with fine 3[of five thousand rupees], or with both or, if having been previously convicted of an offence under this section, he is again convicted of an offence under this section, with imprisonment for a term which may extend to 4[one year], or with fine 5[of ten thousand rupees], or with both.
 
----
-
-# Chapter: General
 ## Section 188: Punishment for abetment of certain offences
 Whoever abets the commission of an offence under section 184, section 185 or section 186 shall be punishable with the punishment provided for the offence.
 
----
-
-# Chapter: General
 ## Section 189: Racing and trials of speed
 Whoever without the written consent of the State Government permits or takes part in a race or trial of speed of any kind between motor vehicles in any public place shall be punishable with imprisonment for a term which may extend to 1[three months], or with fine 2[of five thousand rupees], or with both 3[and for a subsequent offence shall be punishable with imprisonment for a term which may extend to one year, or with fine of ten thousand rupees; or with both.]
 
----
-
-# Chapter: General
 ## Section 190: Using vehicle in unsafe condition
 (1) Any person who drives or causes or allows to be driven in any public place a motor vehicle or trailer while the vehicle or trailer has any defect, which such person knows of or could have discovered by the exercise of ordinary care and which is calculated to render the driving of the vehicle a source of danger to persons and vehicles using such place, shall be punishable with fine 1[of one thousand five hundred rupees] or, if as a result of such defect an accident is caused causing bodily injury or damage to property, with imprisonment for a term which may extend to three months or with fine 2[of five thousand rupees], or with both 3[and for a subsequent offence shall be punishable with imprisonment for a term which may extend to six months, or with a fine of ten thousand rupees for bodily injury or damage to property].
 
@@ -4236,15 +3611,9 @@ Whoever without the written consent of the State Government permits or takes par
 
 (3) Any person who drives or causes or allows to be driven, in any public place a motor vehicle which violates the provisions of this Act or the rules made thereunder relating to the carriage of goods which are of dangerous or hazardous nature to human life, shall be punishable for the first offence 6[with a fine of ten thousand rupees and he shall be disqualified for holding licence for a period of three months], or with imprisonment for a term which may extend to one year, or with both, and for any second or subsequent offence with fine 7[of twenty thousand rupees], or with imprisonment for a term which may extend to three years, or with both.
 
----
-
-# Chapter: General
 ## Section 191: Omitted
 [191. Sale of vehicle in or alteration of vehicle to condition contravening this Act.]--Omitted by Act The Motor Vehicles (Amendment) Act, 2019 (32 of 2019), s. 73 (w.e.f. 1-9-2019).
 
----
-
-# Chapter: General
 ## Section 192: Using vehicle without registration
 1[192. Using vehicle without registration.--(1) Whoever drives a motor vehicle or causes or allows
 a motor vehicle to be used in contravention of the provisions of section 39 shall be punishable for the first
@@ -4269,9 +3638,6 @@ that no appeal lies against the conviction in connection with which such order w
 deemed to be a contravention of the provisions of section 39 and shall be punishable in the same manner
 as provided in sub-section (1).]]
 
----
-
-# Chapter: General
 ## Section 192A: Using vehicle without permit
 1[192A. Using vehicle without permit-- (1) Whoever drives a motor vehicle or causes or allows a motor vehicle to be used in contravention of the provisions of sub-section (1) of section 66 or in contravention of any condition of a permit relating to the route on which or the area in which or the purpose for which the vehicle may be used, shall be punishable for the first offence with 2[imprisonment for a term which may extend to six months and] a fine 3[of ten thousand rupees] and for any subsequent offence with imprisonment which may extend to one year but shall not be less than 4[six months] or with fine 5[of ten thousand rupees] or with both:
 
@@ -4283,9 +3649,6 @@ Provided that the person using the vehicle reports about the same to the Regiona
 
 (3) The court to which an appeal lies from any conviction in respect of an offence of the nature specified in sub-section (1), may set aside or vary any order made by the court below, notwithstanding that no appeal lies against the conviction in connection with which such order was made.]
 
----
-
-# Chapter: General
 ## Section 192B: Offences relating to registration
 1[192B. Offences relating to registration.--(1) Whoever, being the owner of a motor vehicle, fails to make an application for registration of such motor vehicle under sub-section (1) of section 41 shall be punishable with fine of five times the annual road tax or one-third of the lifetime tax of the motor vehicle whichever is higher.
 
@@ -4295,9 +3658,6 @@ Provided that the person using the vehicle reports about the same to the Regiona
 
 (4) Whoever, being a dealer, obtains a certificate of registration for such vehicle on the basis of documents which were, or by representation of facts which was, false in any material particular, or the engine number or the chassis number embossed thereon are different from such number entered in the certificate of registration shall be punishable with imprisonment for a term which shall not be less than six months but may extend to one year and with fine equal to ten times the amount of annual road tax or twothird the lifetime tax of the motor vehicle, whichever is higher.]
 
----
-
-# Chapter: General
 ## Section 193: Punishment of agents, canvassers and aggregators without proper authority
 193. Punishment of 1[agents, canvassers and aggregators] without proper authority.--Whoever engages himself as an agent or canvasser in contravention of the provisions of section 93 or of any rules made thereunder shall be punishable for the first offence with fine 2[of one thousand rupees] and for any second or subsequent offence with imprisonment which may extend to six months, or with fine 3[of two thousand rupees], or with both.
 
@@ -4305,9 +3665,6 @@ Provided that the person using the vehicle reports about the same to the Regiona
 
 (3) Whoever, while operating as an aggregator contravenes a condition of the licence granted under sub-section (1) of section 93, not designated by the State Government as a material condition, shall be punishable with fine of five thousand rupees.]
 
----
-
-# Chapter: General
 ## Section 194: Driving vehicle exceeding permissible weight
 1[(1) Whoever drivers a motor vehicle or causes or allows a motor vehicle to be drives in contravention of the provisions of section 113 or section 114 or section 115 shall be punishable with 2*** fine 3[of twenty thousand rupees and an additional amount of two thousand rupees per tonne of excess load], together with the liability to pay charges for off-loading of the excess load.]
 
@@ -4321,17 +3678,11 @@ Provided further that nothing in this sub-section shall apply when such motor ve
 
 (2) Any driver of a vehicle who refuses to stop and submit his vehicle to weighing after being directed to do so by an officer authorised in this behalf under section 114 or removes or causes the removal of the load or part of it prior to weighing shall be punishable with fine 5 [of forty thousand rupees].
 
----
-
-# Chapter: General
 ## Section 194A: Carriage of excess passengers
 1[194A. Carriage of excess passengers.-- Whoever drives a transport vehicle or causes or allows a transport vehicle to be driven while carrying more passengers than is authorised in the registration certificate of such transport vehicle or the permit conditions applicable to such transport vehicle shall be punishable with a fine of two hundred rupees per excess passenger:
 
 Provided that such transport vehicle shall not be allowed to move before the excess passengers are off-loaded and an alternative transport is arranged for such passengers.]
 
----
-
-# Chapter: General
 ## Section 194B: Use of safety belts and the seating of children
 1[194B. Use of safety belts and the seating of children.-- (1) Whoever drives a motor vehicle without wearing a safety belt or carries passengers not wearing seat belts shall be punishable with a fine of one thousand rupees:
 
@@ -4339,27 +3690,15 @@ Provided that the State Government, may by notification in the Official Gazette,
 
 (2) Whoever drives a motor vehicle or causes or allows a motor vehicle to be driven with a child who, not having attained the age of fourteen years, is not secured by a safety belt or a child restraint system shall be punishable with a fine of one thousand rupees.]
 
----
-
-# Chapter: General
 ## Section 194C: Penalty for violation of safety measures for motor cycle drivers and pillion riders
 1[194C. Penalty for violation of safety measures for motor cycle drivers and pillion riders.-- Whoever drives a motor cycle or causes or allows a motor cycle to be driven in contravention of the provisions of section 128 or the rules or regulations made thereunder shall be punishable with a fine of one thousand rupees and he shall be disqualified for holding licence for a period of three months.]
 
----
-
-# Chapter: General
 ## Section 194D: Penalty for not wearing protective headgear
 1[194D. Penalty for not wearing protective headgear.-- Whoever drives a motor cycle or causes or allows a motor cycle to be driven in contravention of the provisions of section 129 or the rules or regulations made thereunder shall be punishable with a fine of one thousand rupees and he shall be disqualified for holding licence for a period of three months.]
 
----
-
-# Chapter: General
 ## Section 194E: Failure to allow free passage to emergency vehicles
 1[194E. Failure to allow free passage to emergency vehicles.-- Whoever while driving a motor vehicle fails to draw to the side of the road, on the approach of a fire service vehicle or of an ambulance or other emergency vehicle as may be specified by the State Government, shall be punishable with imprisonment for a term which may extend to six months, or with a fine of ten thousand rupees or with both.]
 
----
-
-# Chapter: General
 ## Section 194F: Use of horns and silence zones
 1[194F. Use of horns and silence zones.-- Whoever--
 
@@ -4373,21 +3712,12 @@ Provided that the State Government, may by notification in the Official Gazette,
 
 shall be punishable with a fine of one thousand rupees and for a second or subsequent offence with a fine of two thousand rupees.]
 
----
-
-# Chapter: General
 ## Section 195: Omitted
 195. [Imposition of minimum fine under certain circumstances.]--Omitted by Act The Motor Vehicles (Amendment) Act, 2019 (32 of 2019), s. 80 (w.e.f. 1-9-2019).
 
----
-
-# Chapter: General
 ## Section 196: Driving uninsured vehicle
 Whoever drives a motor vehicle or causes or allows a motor vehicle to be driven in contravention of the provisions of section 146 shall be punishable 1[for the first offence] with imprisonment which may extend to three months, or with fine 2[of two thousand rupees], or with both 1[, and for a subsequent offence shall be punishable with imprisonment for a term which may extend to three months, or with fine of four thousand rupees, or with both.]
 
----
-
-# Chapter: General
 ## Section 197: Taking vehicle without authority
 (1) Whoever takes and drives away any motor vehicle without having either the consent of the owner thereof or other lawful authority shall be punishable with imprisonment which may extend to three months or with fine 1[of five thousand rupees], or with both.
 
@@ -4397,15 +3727,9 @@ Provided that no person shall be convicted under this section if the Court is sa
 
 (3) Whoever attempts to commit any of the acts referred to in sub-section (1) or sub-section (2) in relation to any motor vehicle, or abets the commission of any such act, shall also be deemed to have committed an offence under sub-section (1) or, as the case may be, sub-section (2).
 
----
-
-# Chapter: General
 ## Section 198: Unauthorised interference with vehicle
 Whoever otherwise than with lawful authority or reasonable execuse enters or mounts any stationary motor vehicle or tampers with the brake or any part of the mechanism of a motor vehicle shall be punishable 1[with fine of one thousand rupees].
 
----
-
-# Chapter: General
 ## Section 198A: Failure to comply with standards for road design, construction and maintenance
 1[198A. Failure to comply with standards for road design, construction and maintenance.--(1) Any designated authority, contractor, consultant or concessionaire responsible for the design or construction or maintenance of the safety standards of the road shall follow such design, construction and maintenance standards, as may be prescribed by the Central Government from time to time.
 
@@ -4429,9 +3753,6 @@ Whoever otherwise than with lawful authority or reasonable execuse enters or mou
 
 Explanation.-- For the purposes of this section, the term “contractor” shall include sub-contractors and all such persons who are responsible for any stage in the design, construction and maintenance of a stretch of road.]
 
----
-
-# Chapter: General
 ## Section 199: Offences by companies
 (1) Where an offence under this Act has been committed by a company, every person who at the time the offence was committed, was in charge of, and was responsible to, the company, for the conduct of the business of the company, as well as the company, shall be deemed to be guilty of the contravention and shall be liable to be proceeded against and punished accordingly:
 
@@ -4445,9 +3766,6 @@ Explanation.--For the purposes of this section--
 
 (b) "director", in relation to a firm, means a partner in the firm.
 
----
-
-# Chapter: General
 ## Section 199A: Offences by juveniles
 1[199A. Offences by juveniles.--(1) Where an offence under this Act has been committed by a juvenile, the guardian of such juvenile or the owner of the motor vehicle shall be deemed to be guilty of the contravention and shall be liable to be proceeded against and punished accordingly:
 
@@ -4465,15 +3783,9 @@ Explanation.-- For the purposes of this section, the Court shall presume that th
 
 (6) Where an offence under this Act has been committed by a juvenile, then such juvenile shall be punishable with such fines as provided in the Act while any custodial sentence may be modified as per the provisions of the Juvenile Justice Act, 2000 (56 of 2000).]
 
----
-
-# Chapter: General
 ## Section 199B: Revision of fines
 1[199B. Revision of fines.-- The fines as provided in this Act shall be increased by such amount not exceeding ten per cent. in value of the existing fines, on an annual basis on 1st day of April of each year from the date of commencement of the Motor Vehicles (Amendment) Act, 2019(32 of 2018), as may be notified by the Central Government.]
 
----
-
-# Chapter: General
 ## Section 200: Composition of certain offences
 (1) Any offence whether committed before or after the commencement of this Act 1[punishable under section 177, section 178, section 179, section 180, section 181, section 182, sub-section (1) or sub-section (3) or sub-section (4) of section 182A, section 182B, subsection (1) or sub-section (2) of section 183, section 184 only to the extent of use of handheld communication devices, section 186, section 189, sub-section (2) of section 190, section 192, section 192A, section 194, section 194A, section 194B, section 194C, section 194D, section 194E, section 194F, section 196, section 198,] may either before or after the institution of the prosecution, be compounded by such officers or authorities and for such amount as the State Government may, by notification in the Official Gazette, specify in this behalf:
 
@@ -4485,9 +3797,6 @@ Explanation.-- For the purposes of this section, the Court shall presume that th
 
 Provided further that compounding of an offence will not discharge the offender from proceedings under sub-section (4) of section 206 or the obligation to complete a driver refresher training course, or the obligation to complete community service, if applicable.]
 
----
-
-# Chapter: General
 ## Section 201: Penalty for causing obstruction to free flow of traffic
 (1) Whoever keeps a 1*** vehicle on any public place, in such a manner, so as to cause impediment to the free flow of traffic, shall be liable for penalty up to 2[five hundred rupees], so long as it remains in that position:
 
@@ -4501,9 +3810,6 @@ Provided that the vehicle involved in accidents shall be liable for penalty only
 
 8[Explanation.--For the purposes of this section, “removal charges” includes any costs involved in the removal of the motor vehicle from one location to another and also includes any costs related to storage of such motor vehicle.]
 
----
-
-# Chapter: General
 ## Section 202: Power to arrest without warrant
 (1) A police officer in uniform may arrest without warrant any person who in his presence commits an offence punishable under section 184 or section 185 or section 197:
 
@@ -4513,9 +3819,6 @@ Provided that any person so arrested in connection with an offence punishable un
 
 (3) A police officer arresting without warrant the driver of a motor vehicle shall if the circumstances so require take or cause to be taken any steps he may consider proper for the temporary disposal of the vehicle.
 
----
-
-# Chapter: General
 ## Section 203: Breath tests
 1[(1) A police officer in uniform or an officer of the Motor Vehicles Department, as may be authorised in this behalf by that Department, may require any person driving or attempting to drive a motor vehicle in a public place to provide one or more specimens of breath for breath test there or nearby, if such police officer or officer has any reasonable cause to suspect him of having committed an offence under section 185:
 
@@ -4539,9 +3842,6 @@ Provided that a person shall not be required to provide such a specimen while at
 
 Explanation.-- For the purposes of this section, “breath test”, means a test for the purpose of obtaining an indication of the presence of alcohol in a person’s blood carried out, on one or more specimens of breath provided by that person, by means of a device of a type approved by the Central Government, by notification in the Official Gazette, for the purpose of such a test.
 
----
-
-# Chapter: General
 ## Section 204: Laboratory test
 (1) A person, who has been arrested under section 203 may, while at a police station, be required by a police officer to provide to such registered medical practitioner as may be produced by such police officer, a specimen of his blood for a Laboratory test,--
 
@@ -4563,15 +3863,9 @@ Provided that a person shall not be required to provide a specimen of his blood 
 
 Explanation.--For the purposes of this section, "laboratory test" means the analysis of a specimen of blood made at a laboratory established, maintained or recognised by the Central Government or a State Government.
 
----
-
-# Chapter: General
 ## Section 205: Presumption of unfitness to drive
 In any proceeding for an offence punishable under section 185 if it is proved that the accused, when requested by a police officer at any time so to do, had refused, omitted or failed to consent to the taking of or providing a specimen of his breath for a breath test or a specimen of his blood for a laboratory test, his refusal, omission or failure may, unless reasonable cause therefor is shown, be presumed to be a circumstance supporting any evidence given on behalf of the prosecution, or rebutting any evidence given on behalf of the defence, with respect to his condition at that time.
 
----
-
-# Chapter: General
 ## Section 206: Power of police officer to impound document
 (1) Any police officer or other person authorised in this behalf by the State Government may, if he has reason to believe that any identification mark carried on a motor vehicle or any licence, permit, certificate of registration, certificate of insurance or other document produced to him by the driver or person in charge of a motor vehicle is a false document within the meaning of section 464 of the Indian Penal Code (45 of 1860), seize the mark or document and call upon the driver or owner of the vehicle to account for his possession of or the presence in the vehicle of such mark or document.
 
@@ -4585,9 +3879,6 @@ Provided that if any magistrate, police officer or other person authorised by th
 
 Provided that the person seizing the licence shall give to the person surrendering the licence a temporary acknowledgement therefor, but such acknowledgement shall not authorise the holder to drive until the licence has been returned to him.]
 
----
-
-# Chapter: General
 ## Section 207: Power to detain vehicles used without certificate of registration permit, etc
 (1) Any police officer or other person authorised in this behalf by the State Government may, if he has reason to believe that a motor vehicle has been or is being used in contravention of the provisions of section 3 or section 4 or section 39 or without the permit required by sub-section (1) of section 66 or in contravention of any condition of such permit relating to the route on which or the area in which or the purpose for which the vehicle may be used, seize and detain the vehicle, in the prescribed manner and for this purpose take or cause to be taken any steps he may consider proper for the temporary safe custody of the vehicle:
 
@@ -4595,9 +3886,6 @@ Provided that where any such officer or person has reason to believe that a moto
 
 (2) Where a motor vehicle has been seized and detained under sub-section (1), the owner or person in charge of the motor vehicle may apply to the transport authority or any officer authorised in this behalf by the State Government together with the relevant documents for the release of the vehicle and such authority or officer may, after verification of such documents, by order release the vehicle subject to such conditions as the authority or officer may deem fit to impose.
 
----
-
-# Chapter: General
 ## Section 208: Summary disposal of cases
 (1) The Court taking cognizance of any offence (other than an offence which the Central Government may by rules specify in this behalf) under this Act,--
 
@@ -4617,9 +3905,6 @@ Provided that the Court shall, in the case of any of the offences referred to in
 
 (3) Where an accused person pleads guilty and remits the sum specified and has complied with the provisions of sub-section (1), or as the case may be, sub-sections (1) and (2), no further proceedings in respect of the offence shall be taken against him nor shall he be liable, notwithstanding anything to the contrary contained in this Act, to be disqualified for holding or obtaining a licence by reason of his having pleaded guilty.
 
----
-
-# Chapter: General
 ## Section 209: Restriction on conviction
 No person prosecuted for an offence punishable under section 183 or section 184 shall be convicted unless--
 
@@ -4635,9 +3920,6 @@ Provided that nothing, in this section shall apply where the Court is satisfied 
 
 (b) such failure was brought about by the conduct of the accused.
 
----
-
-# Chapter: General
 ## Section 210: Courts to send intimation about conviction
 Every Court by which any person holding a driving licence is convicted of an offence under this Act or of an offence in the commission of which a motor vehicle was used, shall send intimation to--
 
@@ -4647,21 +3929,12 @@ Every Court by which any person holding a driving licence is convicted of an off
 
 and every such intimation shall state the name and address of the holder of the licence, the licence number, the date of issue and renewal of the same, the nature of the offence, the punishment awarded for the same and such other particulars as may be prescribed.
 
----
-
-# Chapter: General
 ## Section 210A: Power of State Government to increase penalties
 1[210A. Power of State Government to increase penalties.--Subject to conditions made by the Central Government, a State Government, shall, by notification in the Official Gazette, specify a multiplier, not less than one and not greater than ten, to be applied to each fine under this Act and such modified fine, shall be in force in such State and different multipliers may be applied to different classes of motor vehicles as may be classified by the State Government for the purpose of this section.]
 
----
-
-# Chapter: General
 ## Section 210B: Penalty for offence committed by an enforcing authority
 1[210B. Penalty for offence committed by an enforcing authority.-- Any authority that is empowered to enforce the provisions of this Act shall, if such authority commits an offence under this Act, shall be liable for twice the penalty corresponding to that offence under this Act.]
 
----
-
-# Chapter: General
 ## Section 210C: Power of Central Government to make rules
 1[210C. Power of Central Government to make rules.--The Central Government may make rules for--
 
@@ -4671,23 +3944,14 @@ and every such intimation shall state the name and address of the holder of the 
 
 (c) any other matter which is, or has to be, prescribed by the Central Government.]
 
----
-
-# Chapter: General
 ## Section 210D: Power of State Government to make rules
 1[210D. Power of State Government to make rules.-- The State Government may make rules for design, construction and maintenance standards for roads other than national highways, and for any other matter which is, or may be, prescribed by the State Government.]
 
----
-
-# Chapter: General
 ## Section 211: Power to levy fee
 Any rule which the Central Government or the State Government is empowered to make under this Act may, notwithstanding the absence of any express provision to that effect, provide for the levy of such fees in respect of applications, amendment of documents, issue of certificates, licences, permits, tests, endorsements, badges, plates, countersignatures, authorisation, supply of statistics or copies of documents or orders and for any other purpose or matter involving the rendering of any service by the officers or authorities under this Act or any rule made thereunder as may be considered necessary:
 
 Provided that the Government may, if it considers necessary so to do, in the public interest, by general or special order, exempt any class of persons from the payment of any such fee either in part or in full.
 
----
-
-# Chapter: General
 ## Section 211A: Use of electronic forms and documents
 1[211A. Use of electronic forms and documents.--(1) Where any provision of this Act or the rules and regulations made there under provide for--
 
@@ -4703,9 +3967,6 @@ Provided that the Government may, if it considers necessary so to do, in the pub
 
 (b) the manner or method of payment of any fee or charges for filing, creation or issue of any electronic document under clause (a).]
 
----
-
-# Chapter: General
 ## Section 212: Publication, commencement and laying of rules and notifications
 (1) The power to make rules under this Act is subject to the condition of the rules being made after previous publication.
 
@@ -4717,9 +3978,6 @@ Provided that the Government may, if it considers necessary so to do, in the pub
 
 1[(5) Every notification issued by the State Government under section 210A shall be laid, as soon as may be after it is made, before each House of the State Legislature where it consists of two Houses, or where such Legislature consists of one House, before that House, while it is in session for a total period of thirty days which may be comprised in one session or in two or more successive sessions, and if, before the expiry of the session immediately following the session or the successive sessions aforesaid, the House agrees or both Houses agree, as the case may be, in making any modification in the notification or the House agrees or both Houses agree, as the case may be, that the notification should not be issued, the notification shall thereafter have effect only in such modified form or be of no effect as the case may be; so, however, that any such modification or annulment shall be without prejudice to the validity of anything previously done under that notification.]
 
----
-
-# Chapter: General
 ## Section 213: Appointment of motor vehicles officers
 (1) The State Government may, for the purpose of carrying into effect the provisions of this Act, establish a Motor Vehicles Department and appoint as officers thereof such persons as it thinks fit.
 
@@ -4755,9 +4013,6 @@ Provided that no person shall be compelled under this sub-section to answer any 
 
 (6) The provisions of the Code of Criminal Procedure, 1973 (2 of 1974) shall, so far as may be apply to any search or seizure under this section as they apply to any search or seizure under the authority of any warrant issued under section 94 of that Code.
 
----
-
-# Chapter: General
 ## Section 214: Effect of appeal and revision on orders passed by original authority
 (1) Where an appeal has been preferred or an application for revision has been made against any order passed by an original authority under this Act, the appeal or the application for revision shall not operate as a stay of the order passed by the original authority and such order shall remain in force pending the disposal of the appeal or the application for revision, as the case may be, unless the prescribed appellate authority or revisional authority otherwise directs.
 
@@ -4765,9 +4020,6 @@ Provided that no person shall be compelled under this sub-section to answer any 
 
 (3) No order made by a competent authority under this Act shall be reversed or altered on appeal or revision on account of any error, omission or irregularity in the proceedings, unless it appears to the prescribed appellate authority or revisional authority, as the case may be, that such error, omission or irregularity has, in fact, occasioned a failure of justice.
 
----
-
-# Chapter: General
 ## Section 215: Road Safety Councils and Committees
 (1) The Central Government may, by notification in the Official Gazette, constitute for the country a National Road Safety Council consisting of a Chairman and such other members as that Government considers necessary and on such terms and conditions as that Government may determine.
 
@@ -4777,9 +4029,6 @@ Provided that no person shall be compelled under this sub-section to answer any 
 
 (4) The Councils and Committees referred to in this section shall discharge such functions relating to the road safety programmes as the Central Government or the State Government, as the case may be, may, having regard to the objects of the Act, specify.
 
----
-
-# Chapter: General
 ## Section 215A: Power of Central Government and State Government to delegate
 1[215A. Power of Central Government and State Government to delegate.--Notwithstanding anything contained in this Act,--
 
@@ -4787,9 +4036,6 @@ Provided that no person shall be compelled under this sub-section to answer any 
 
 (b) the State Government shall have the power to delegate any power or functions that have been conferred upon it by the Act to any public servant or public authority and authorise such public servant or public authority to discharge any of its powers, functions and duties under this Act.]
 
----
-
-# Chapter: General
 ## Section 215B: National Road Safety Board
 1[215B. National Road Safety Board.--(1) The Central Government shall, by notification in the Official Gazette, constitute a National Road Safety Board consisting of a Chairman, such number of representatives from the State Governments, and such other members as it may consider necessary and on such terms and conditions as may be prescribed by the Central Government.]
 
@@ -4811,9 +4057,6 @@ Provided that no person shall be compelled under this sub-section to answer any 
 
 (h) such other functions as may be prescribed by the Central Government from time to time.]
 
----
-
-# Chapter: General
 ## Section 215C: Power of Central Government to make rules
 1[215C. Power of Central Government to make rules.--(1) The Central Government may make rules for the purposes of carrying into effect the provisions of this Chapter.
 
@@ -4827,9 +4070,6 @@ Provided that no person shall be compelled under this sub-section to answer any 
 
 (e) any other matter which is to be, or may be, prescribed, or in respect of which provision is to be made by rules by the Central Government.]
 
----
-
-# Chapter: General
 ## Section 215D: Power of State Government to make rules
 1[215D. Power of State Government to make rules.-- (1) The State Government may make rules for the purposes of carrying into effect, the provisions of this Chapter, other than the matters specified in section 215C.
 
@@ -4843,9 +4083,6 @@ Provided that no person shall be compelled under this sub-section to answer any 
 
 (d) any other matter which is to be, or may be, prescribed, or in respect of which provision is to be made by rules by the State Government.]
 
----
-
-# Chapter: General
 ## Section 216: Power to remove difficulties
 (1) If any difficulty arises in giving effect to the provisions of this Act, the Central Government may, by order published in the Official Gazette, make such provisions, not inconsistent with the provisions of this Act as appear to it to be necessary or expedient for removing the difficulty:
 
@@ -4853,9 +4090,6 @@ Provided that no such order shall be made after the expiry of a period of three 
 
 (2) Every order made under this section shall, as soon as may be after it is made, be laid before each House of Parliament.
 
----
-
-# Chapter: General
 ## Section 217: Repeal and savings
 (1) The Motor Vehicles Act, 1939 (4 of 1939) and any law corresponding to that Act in force in any State immediately before the commencement of this Act in that State (hereafter in this section referred to as the repealed enactments) are hereby repealed.
 
@@ -4876,6 +4110,4 @@ Provided that no such order shall be made after the expiry of a period of three 
 (3) Any penalty payable under any of the repealed enactments may be recovered in the manner provided by or under this Act, but without prejudice to any action already taken for the recovery of such penalty under the repealed enactments.
 
 (4) The mention of particular matters in this section shall not be held to prejudice or affect the general application of section 6 of the General Clauses Act, 1897 (10 of 1897), with regard to the effect of repeals.
-
----
 
