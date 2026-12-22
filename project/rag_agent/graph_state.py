@@ -1,30 +1,58 @@
-from typing import List, Annotated, Set
-from langgraph.graph import MessagesState
 import operator
+from typing import Annotated, List, Set
+
+from langgraph.graph import MessagesState
+
 
 def accumulate_or_reset(existing: List[dict], new: List[dict]) -> List[dict]:
-    if new and any(item.get('__reset__') for item in new):
+    """Append, unless a sentinel {'__reset__': True} is present — then clear.
+
+    The reset is emitted at the start of each user turn so answers from the
+    previous turn are not aggregated into the new one.
+    """
+    if new and any(item.get("__reset__") for item in new):
         return []
     return existing + new
+
 
 def set_union(a: Set[str], b: Set[str]) -> Set[str]:
     return a | b
 
+
 class State(MessagesState):
-    """State for main agent graph"""
+    """Top-level graph state (one user turn)."""
+
     questionIsClear: bool = False
     conversation_summary: str = ""
-    originalQuery: str = "" 
+    originalQuery: str = ""
     rewrittenQuestions: List[str] = []
     agent_answers: Annotated[List[dict], accumulate_or_reset] = []
 
+
 class AgentState(MessagesState):
-    """State for individual agent subgraph"""
+    """Subgraph state — one instance per rewritten sub-question."""
+
     question: str = ""
     question_index: int = 0
     context_summary: str = ""
+    # Raw tool output carried across a compression step, so the guardrail can
+    # still check the draft against source text rather than a lossy summary.
+    raw_evidence: List[str] = []
     retrieval_keys: Annotated[Set[str], set_union] = set()
+    # Parent IDs that search results actually offered. Tracked separately from
+    # retrieval_keys so the gate can distinguish "no parents retrieved because
+    # none were found" (legitimate) from "no parents retrieved because the
+    # agent skipped the step" (the failure this gate exists to catch).
+    offered_parent_ids: Annotated[Set[str], set_union] = set()
     final_answer: str = ""
     agent_answers: List[dict] = []
     tool_call_count: Annotated[int, operator.add] = 0
     iteration_count: Annotated[int, operator.add] = 0
+    # Counted separately from iteration_count so a guardrail retry loop cannot
+    # consume the agent's research budget.
+    guardrail_retries: Annotated[int, operator.add] = 0
+    parent_gate_retries: Annotated[int, operator.add] = 0
+    guardrail_report: dict = {}
+    # Set when a tool batch had to be trimmed to nothing: the model still wants
+    # tools but the budget is spent, so routing goes straight to the fallback.
+    tool_budget_exhausted: bool = False

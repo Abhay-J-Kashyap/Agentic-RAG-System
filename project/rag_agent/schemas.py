@@ -1,13 +1,19 @@
 from typing import List
+
 from pydantic import BaseModel, Field
 
+
 class QueryAnalysis(BaseModel):
+    """Structured output of the query-rewriting node."""
+
     is_clear: bool = Field(
-        description="Indicates if the user's question is clear and answerable."
+        description="True if the user's question is clear enough to research."
     )
     questions: List[str] = Field(
-        description="List of rewritten, self-contained questions."
+        default_factory=list,
+        description="One to three rewritten, self-contained retrieval queries.",
     )
     clarification_needed: str = Field(
-        description="Explanation if the question is unclear."
+        default="",
+        description="If is_clear is False, what the user needs to specify.",
     )
