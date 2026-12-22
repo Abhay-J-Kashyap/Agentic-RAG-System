@@ -32,13 +32,23 @@ IMPORT_TO_PACKAGE = {
     "PIL": "pillow",
 }
 
-# First-party modules and packages that live in this repo.
-LOCAL = {
-    "config", "utils", "document_chunker", "core", "db", "rag_agent", "ui",
-    "api", "app",
-}
-
 SEARCH_DIRS = ["project", "scripts", "evals", "tests"]
+
+
+def local_modules() -> set:
+    """First-party modules: every top-level .py file and package in SEARCH_DIRS.
+
+    Derived from the tree rather than listed by hand, so adding a module
+    (e.g. a test helper) cannot be misreported as a missing dependency.
+    """
+    names = set()
+    for directory in SEARCH_DIRS:
+        for entry in (_ROOT / directory).iterdir():
+            if entry.suffix == ".py":
+                names.add(entry.stem)
+            elif entry.is_dir() and (entry / "__init__.py").exists():
+                names.add(entry.name)
+    return names
 
 
 def top_level_imports(path: Path) -> set:
@@ -79,6 +89,7 @@ def declared_packages() -> set:
 def main() -> int:
     declared = declared_packages()
     stdlib = set(sys.stdlib_module_names)
+    local = local_modules()
 
     used, sources = set(), {}
     for directory in SEARCH_DIRS:
@@ -89,7 +100,7 @@ def main() -> int:
 
     missing = {}
     for name in sorted(used):
-        if name in stdlib or name in LOCAL or name.startswith("_"):
+        if name in stdlib or name in local or name.startswith("_"):
             continue
         package = IMPORT_TO_PACKAGE.get(name, name).lower().replace("_", "-")
         if package not in declared:
