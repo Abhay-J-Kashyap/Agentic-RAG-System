@@ -91,6 +91,10 @@ class QueryResponse(BaseModel):
             "next query with the same session_id to continue."
         ),
     )
+    metrics: dict = Field(
+        default={},
+        description="What the turn cost: seconds, llm_calls, tool_calls, sub_questions, guardrail.",
+    )
     notices: list = Field(
         default=[],
         description="Notes on the law the answer relies on, e.g. that a cited statute was repealed.",
@@ -134,6 +138,7 @@ def ask_agent(request: QueryRequest):
             guardrail=result.guardrail,
             awaiting_clarification=result.awaiting_clarification,
             notices=result.notices,
+            metrics=result.metrics,
         )
     except Exception as exc:
         logger.exception("Request failed for session %s", session_id)

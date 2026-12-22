@@ -1,4 +1,7 @@
+import json
 import logging
+import threading
+import time
 import uuid
 from dataclasses import dataclass, field
 from typing import Iterator, List
@@ -8,6 +11,7 @@ from core.conversations import open_conversations
 from core.knowledge_base import KnowledgeBase
 from core.observability import Observability
 from core.turn_stream import Notice, to_events
+from langchain_core.callbacks import BaseCallbackHandler
 from langchain_core.messages import HumanMessage
 from db.parent_store_manager import ParentStoreManager
 from db.vector_db_manager import VectorDbManager
@@ -17,6 +21,28 @@ from rag_agent.graph import create_agent_graph
 from rag_agent.tools import ToolFactory
 
 logger = logging.getLogger(__name__)
+# One JSON line per turn: what it cost and how review went.
+turn_logger = logging.getLogger("rag.turn")
+
+
+class _TurnCounter(BaseCallbackHandler):
+    """Counts LLM and tool calls across a turn, sub-agents included."""
+
+    def __init__(self):
+        self.llm_calls = self.tool_calls = 0
+        self._lock = threading.Lock()
+
+    def on_chat_model_start(self, serialized, messages, **kwargs):
+        with self._lock:
+            self.llm_calls += 1
+
+    def on_llm_start(self, serialized, prompts, **kwargs):
+        with self._lock:
+            self.llm_calls += 1
+
+    def on_tool_start(self, serialized, input_str, **kwargs):
+        with self._lock:
+            self.tool_calls += 1
 
 
 @dataclass
@@ -28,6 +54,8 @@ class TurnResult:
     guardrail: List[dict] = field(default_factory=list)
     # Shown beside the answer, e.g. that a statute it relies on was repealed.
     notices: List[str] = field(default_factory=list)
+    # seconds, llm_calls, tool_calls, sub_questions, guardrail verdicts.
+    metrics: dict = field(default_factory=dict)
 
 
 class RAGSystem:
@@ -110,8 +138,7 @@ class RAGSystem:
 
     def ask(self, question: str, thread_id: str = None) -> TurnResult:
         """Run one turn to completion."""
-        cfg = self.get_config(thread_id)
-        self.sessions.touch(cfg["configurable"]["thread_id"])
+        cfg, counter, started = self._start_turn(thread_id)
         result = self.agent_graph.invoke(self._turn_input(cfg, question), config=cfg)
         reports = [a["guardrail"] for a in result.get("agent_answers", []) if a.get("guardrail")]
         paused = bool(self.agent_graph.get_state(cfg).next)
@@ -120,13 +147,13 @@ class RAGSystem:
             awaiting_clarification=paused,
             guardrail=reports,
             notices=[] if paused else list(result.get("notices") or []),
+            metrics=self._finish_turn(cfg, counter, started, result, paused),
         )
 
     def stream(self, question: str, thread_id: str = None) -> Iterator[object]:
         """Run one turn, yielding Analysis / ToolStarted / ToolFinished /
         AnswerText events as they happen."""
-        cfg = self.get_config(thread_id)
-        self.sessions.touch(cfg["configurable"]["thread_id"])
+        cfg, counter, started = self._start_turn(thread_id)
         # subgraphs=True: the research agent is a subgraph, and without it only
         # its final state is streamed, after compression may have deleted tool
         # results and with never-run calls left dangling.
@@ -136,9 +163,32 @@ class RAGSystem:
             yield from to_events(namespace, chunk, metadata)
 
         final = self.agent_graph.get_state(cfg)
+        self._finish_turn(cfg, counter, started, final.values, bool(final.next))
         if not final.next:  # finished, not paused on a clarifying question
             for text in final.values.get("notices") or []:
                 yield Notice(text)
+
+    def _start_turn(self, thread_id):
+        cfg = self.get_config(thread_id)
+        counter = _TurnCounter()
+        cfg["callbacks"] = list(cfg.get("callbacks") or []) + [counter]
+        self.sessions.touch(cfg["configurable"]["thread_id"])
+        return cfg, counter, time.time()
+
+    @staticmethod
+    def _finish_turn(cfg, counter, started, values, paused) -> dict:
+        answers = [] if paused else list(values.get("agent_answers") or [])
+        metrics = {
+            "thread_id": cfg["configurable"]["thread_id"],
+            "seconds": round(time.time() - started, 2),
+            "llm_calls": counter.llm_calls,
+            "tool_calls": counter.tool_calls,
+            "sub_questions": len(answers),
+            "guardrail": [(a.get("guardrail") or {}).get("passed") for a in answers],
+            "awaiting_clarification": paused,
+        }
+        turn_logger.info(json.dumps(metrics))
+        return metrics
 
     def _turn_input(self, cfg: dict, question: str):
         """Graph input for a new turn, or None to resume a paused one.
