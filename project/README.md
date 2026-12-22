@@ -1,617 +1,247 @@
-# Agentic RAG System Documentation
+# Developer guide
 
-An **Agentic Retrieval-Augmented Generation (RAG)** system built with **LangGraph**, featuring **parent–child chunking**, **hybrid dense + sparse retrieval**, and **multi-LLM provider support**.
+Implementation notes for `project/`. For setup and evaluation, see the
+[root README](../README.md).
 
-
-## Table of Contents
-
-[Quick Start](#quick-start) | [Architecture Overview](#architecture-overview) | [Project Structure](#project-structure) | [Configuration Guide](#configuration-guide) | [Common Customizations](#common-customizations) | [Observability](#observability) | [Advanced Topics](#advanced-topics) | [Troubleshooting](#troubleshooting)
-
----
-
-## Quick Start
-
-### Installation
-
-Install all required dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-### Running the Application
-
-Start the Gradio interface locally:
-
-```bash
-python project/app.py
-```
-
-The application will be available at `http://localhost:7860` (default Gradio port).
-
-### Prerequisites
-
-- Python 3.10+
-- Ollama (local) or API keys for OpenAI, Anthropic, or Google
+The previous version of this file described hybrid dense+sparse retrieval and
+"multi-provider support" for Ollama, OpenAI and Anthropic. Neither existed in
+the code. This file documents what is actually implemented, and flags the
+extension points where those features *would* go.
 
 ---
 
-## Architecture Overview
+## Module map
 
-This system implements an advanced RAG pipeline with the following key features:
-
-- **Parent-Child Chunking**: Documents are split into small child chunks (for precise retrieval) linked to larger parent chunks (for rich context)
-- **Hybrid Search**: Combines dense embeddings and sparse (BM25) retrieval for optimal results
-- **LangGraph Agent**: Orchestrates query rewriting, retrieval, and response generation
-- **Multi-Provider Support**: Seamlessly switch between Ollama, OpenAI GPT, Google Gemini, and Anthropic Claude
-- **Vector Storage**: Uses Qdrant for efficient similarity search
-
-### Data Flow
-
-```
-PDF → Markdown Conversion → Parent/Child Chunking → Vector Indexing → Agent Retrieval → LLM Response
-```
-
----
-
-## Project Structure
-
-### Entry Point & Configuration
-
-| File | Purpose |
-|------|---------|
-| `project/app.py` | Application entry point, launches Gradio UI |
-| `project/config.py` | **Central configuration hub** - edit this for provider/model/chunking changes |
-| `project/utils.py` | PDF to Markdown conversion and context token estimation |
-| `project/document_chunker.py` | Parent/child splitting logic with cleaning and merging rules |
-| `project/Dockerfile` | Dockerfile with Ollama for local deployment |
-
-### Core System
-
-| File | Purpose |
-|------|---------|
-| `project/core/rag_system.py` | System bootstrap - creates managers and compiles LangGraph agent |
-| `project/core/document_manager.py` | Document ingestion pipeline (convert, chunk, index) |
-| `project/core/chat_interface.py` | Thin wrapper for agent graph interaction |
-| `project/core/observability.py` | Optional Langfuse tracing — callback handler lifecycle |
-
-### Database Layer
-
-| File | Purpose |
-|------|---------|
-| `project/db/vector_db_manager.py` | Qdrant client wrapper with embedding initialization |
-| `project/db/parent_store_manager.py` | File-backed storage for parent chunks |
-
-### RAG Agent (LangGraph)
-
-| File | Purpose |
-|------|---------|
-| `project/rag_agent/graph.py` | Graph builder and compilation logic |
-| `project/rag_agent/graph_state.py` | Shared and per-agent graph state definitions and answer accumulation/reset logic|
-| `project/rag_agent/nodes.py` | Node implementations (summarize, rewrite, agent execution, aggregate) |
-| `project/rag_agent/edges.py` | Conditional edge routing logic (e.g., routing based on query clarity) |
-| `project/rag_agent/tools.py` | Retrieval tools (`search_child_chunks`, `retrieve_parent_chunks`) |
-| `project/rag_agent/prompts.py` | System prompts for agent behavior |
-| `project/rag_agent/schemas.py` | Structured output schemas (Pydantic models) |
-
-### User Interface
-
-| File | Purpose |
-|------|---------|
-| `project/ui/css.py` | Custom CSS styling for the Gradio interface |
-| `project/ui/gradio_app.py` | Gradio UI implementation with document upload and chat |
+| Module | Responsibility |
+|---|---|
+| `config.py` | Every tunable value. Nothing configurable lives elsewhere. |
+| `core/llm_factory.py` | Builds every chat and embedding model. The only place a provider is instantiated. |
+| `app.py` | Gradio entry point. Loads `.env`, builds `RAGSystem`, launches. |
+| `api.py` | FastAPI entry point. One conversation thread per `session_id`. |
+| `core/rag_system.py` | Composition root — models, stores, compiled graph. |
+| `core/chat_interface.py` | Turns the LangGraph event stream into a Markdown transcript. |
+| `core/document_manager.py` | Add / list / clear documents at runtime. |
+| `db/vector_db_manager.py` | Qdrant client + Google embeddings. |
+| `db/parent_store_manager.py` | Flat-file parent store with ID validation. |
+| `document_chunker.py` | Header-aware parent chunks, recursive child chunks. |
+| `rag_agent/graph.py` | Graph wiring only — no business logic. |
+| `rag_agent/nodes.py` | Node implementations. |
+| `rag_agent/edges.py` | Routing predicates. |
+| `rag_agent/guardrail.py` | NLI grounding check, independently testable. |
+| `rag_agent/tools.py` | The two tools exposed to the LLM. |
 
 ---
 
-## Configuration Guide
+## State
 
-All primary settings are in `project/config.py`. Key parameters:
+Two `MessagesState` subclasses in `graph_state.py`.
 
-### Directory Configuration
+**`State`** — one user turn:
 
-```python
-MARKDOWN_DIR = "markdown_docs"        # Storage for converted PDF → Markdown files
-PARENT_STORE_PATH = "parent_store"    # File-backed storage for parent chunks
-QDRANT_DB_PATH = "qdrant_db"          # Local Qdrant vector database path
-```
+| Field | Reducer | Purpose |
+|---|---|---|
+| `questionIsClear` | replace | Gate for the clarification interrupt |
+| `conversation_summary` | replace | Rolling summary of prior turns |
+| `originalQuery` | replace | Preserved for the aggregation step |
+| `rewrittenQuestions` | replace | Fanned out via `Send` |
+| `agent_answers` | `accumulate_or_reset` | Collects subgraph results |
 
-### Qdrant Configuration
+`accumulate_or_reset` clears on a `{"__reset__": True}` sentinel, emitted by
+`summarize_history` at the start of each turn. Without it, answers from the
+previous turn leak into the current aggregation.
 
-```python
-CHILD_COLLECTION = "document_child_chunks"  # Collection name for child chunks
-SPARSE_VECTOR_NAME = "sparse"               # Named sparse vector field (BM25)
-```
+**`AgentState`** — one instance per sub-question:
 
-### Model Configuration
+| Field | Reducer | Purpose |
+|---|---|---|
+| `retrieval_keys` | `set_union` | Do-not-repeat ledger |
+| `raw_evidence` | replace | Source text preserved across compression, for the guardrail |
+| `tool_call_count` / `iteration_count` | `operator.add` | Research budget |
+| `guardrail_retries` | `operator.add` | Rewrite budget, deliberately separate |
+| `guardrail_report` | replace | Surfaced in the API response |
 
-```python
-# Default: single model configuration
-DENSE_MODEL = "sentence-transformers/all-mpnet-base-v2"
-SPARSE_MODEL = "Qdrant/bm25"
-LLM_MODEL = "qwen3:4b-instruct-2507-q4_K_M"
-LLM_TEMPERATURE = 0  # 0 = deterministic, 1 = creative
-```
-
-### Agent Configuration
-```python
-# Hard limits to prevent infinite loops
-MAX_TOOL_CALLS = 8       # Maximum tool calls per agent run
-MAX_ITERATIONS = 10      # Maximum agent loop iterations
-GRAPH_RECURSION_LIMIT = 50 # Maximum number of steps before hitting a stop condition
-
-# Context compression thresholds
-BASE_TOKEN_THRESHOLD = 2000     # Initial token threshold for compression
-TOKEN_GROWTH_FACTOR = 0.9       # Multiplier applied after each compression
-```
-
-### Text Splitter Configuration
-
-```python
-CHILD_CHUNK_SIZE = 500              # Size of chunks used for retrieval
-CHILD_CHUNK_OVERLAP = 100           # Overlap between chunks (prevents context loss)
-MIN_PARENT_SIZE = 2000              # Minimum parent chunk size
-MAX_PARENT_SIZE = 4000             # Maximum parent chunk size
-
-# Markdown header splitting strategy
-HEADERS_TO_SPLIT_ON = [
-    ("#", "H1"),
-    ("##", "H2"),
-    ("###", "H3")
-]
-```
-
-### Langfuse Observability (Optional)
-
-```python
-LANGFUSE_ENABLED = False               # Set to True via LANGFUSE_ENABLED env var
-LANGFUSE_PUBLIC_KEY = ""               # From your Langfuse project settings
-LANGFUSE_SECRET_KEY = ""               # From your Langfuse project settings
-LANGFUSE_BASE_URL = "http://localhost:3000"  # Langfuse Cloud or self-hosted URL
-```
+`raw_evidence` exists because `compress_context` deletes the raw `ToolMessage`
+objects. Checking a draft against a *summary* would hide exactly the omissions
+the guardrail is looking for, so the source text is carried forward explicitly.
 
 ---
 
-## Common Customizations
+## Control flow
 
-### 1. Switching LLM Provider (Single Provider)
+`route_after_orchestrator_call` returns one of three things:
 
-> **Performance Note:** LLMs with 7B+ parameters typically offer superior reasoning, context comprehension, and response quality compared to smaller models. This applies to both proprietary and open-source models, as long as they **support native tool/function calling,** which is required for agentic RAG workflows.
+- `fallback_response` — budget exhausted (`MAX_ITERATIONS` or `MAX_TOOL_CALLS`)
+- `tools` — the model requested tool calls
+- `integrity_check` — the model produced a final answer
 
-If you want to permanently switch from one provider to another (e.g., Ollama → Google Gemini), follow this steps:
+`route_after_integrity_check` inspects the last message: if the guardrail
+appended feedback containing `GUARDRAIL_MARKER`, it routes back to the
+orchestrator for a rewrite; otherwise to `collect_answer`. The retry cap is
+enforced inside `integrity_check` rather than in the router, so the state update
+and the limit check stay in one place.
 
-**Step 1:** Install the provider's SDK
+---
 
-```bash
-pip install langchain-google-genai
-```
-
-**Step 2:** Set environment variable
-
-```bash
-export GOOGLE_API_KEY="your-google-key"
-```
-
-**Step 3:** Update `project/config.py`
+## Adding a tool
 
 ```python
-LLM_MODEL = "gemini-2.5-pro"
-LLM_TEMPERATURE = 0
+# rag_agent/tools.py
+def _lookup_section(self, statute: str, section: str) -> str:
+    """Fetch a specific section by number.
+
+    Args:
+        statute: Short statute code, e.g. 'ipc'.
+        section: Section number, e.g. '378'.
+    """
+    ...
+
+def create_tools(self):
+    return [
+        tool("search_child_chunks")(self._search_child_chunks),
+        tool("retrieve_parent_chunks")(self._retrieve_parent_chunks),
+        tool("lookup_section")(self._lookup_section),
+    ]
 ```
 
-**Step 4:** Modify `project/core/rag_system.py`
+Two things to update alongside it:
 
-Replace:
+1. `should_compress_context` in `nodes.py` reads tool-call args to build the
+   do-not-repeat ledger. A retrieval tool absent from that block will be
+   re-invoked with identical arguments after compression.
+2. `get_orchestrator_prompt()` in `prompts.py` describes the workflow. The model
+   follows that description far more reliably than it infers usage from the
+   schema alone.
 
-```python
-llm = ChatOllama(model=config.LLM_MODEL, temperature=config.LLM_TEMPERATURE)
-```
+Tools return **strings**, never raise. An exception inside a tool becomes an
+opaque graph failure; a returned `RETRIEVAL_ERROR: ...` string lets the model
+recover on its own.
 
-With:
+---
 
-```python
-from langchain_google_genai import ChatGoogleGenerativeAI
+## Swapping the LLM provider
 
-llm = ChatGoogleGenerativeAI(model=config.LLM_MODEL, temperature=config.LLM_TEMPERATURE)
-```
-
-### 2. Multi-Provider Configuration
-
-This approach allows you to maintain multiple provider configurations and switch between them easily.
-
-**Step 1:** Install required SDKs
+Set two variables in `.env`, then verify:
 
 ```bash
-pip install langchain-openai langchain-anthropic langchain-google-genai
+LLM_PROVIDER=groq
+LLM_MODEL=llama-3.3-70b-versatile
+python scripts/check_provider.py
 ```
 
-**Step 2:** Set environment variables
+No code changes. `core/llm_factory.py` is the only module that instantiates a
+provider; `rag_system.py` calls `build_chat_model()` and knows nothing about
+which backend it got.
 
-```bash
-export OPENAI_API_KEY="your-openai-key"
-export ANTHROPIC_API_KEY="your-anthropic-key"
-export GOOGLE_API_KEY="your-google-key"
-```
+### Adding a provider
 
-**Step 3:** Update `project/config.py` with multi-provider configuration
+Providers are declared as data, not code, so requirements can be validated
+*before* the import is attempted — otherwise a missing package masks a missing
+API key and the user sees `ModuleNotFoundError` when the real problem is an
+unset variable:
 
 ```python
-# --- Multi-Provider LLM Configuration ---
-LLM_CONFIGS = {
-    "ollama": {
-        "model": "ministral-3:14b-instruct-2512-q4_K_M",
-        "url":"http://localhost:11434",
-        "temperature": 0
-    },
-    "openai": {
-        "model": "gpt-5.2",
-        "temperature": 0
-    },
-    "anthropic": {
-        "model": "claude-sonnet-4-6",
-        "temperature": 0
-    },
-    "google": {
-        "model": "gemini-2.5-flash",
-        "temperature": 0
-    }
+CHAT_PROVIDERS["anthropic"] = {
+    "package": "langchain-anthropic",
+    "module": "langchain_anthropic",
+    "attr": "ChatAnthropic",
+    "required_env": ["ANTHROPIC_API_KEY"],
+    "key_arg": "api_key",
+    "key_env": "ANTHROPIC_API_KEY",
 }
-
-# Switch providers by changing this single line
-ACTIVE_LLM_CONFIG = "ollama"
 ```
 
-**Step 4:** Modify `project/core/rag_system.py` in the `initialize()` method
+Add a default model to `_DEFAULT_MODELS` in `config.py` and the package to
+`requirements.txt`. `test_every_provider_spec_is_complete` will fail if the spec
+is missing a field.
 
-Replace the existing LLM initialization with:
+**Hard requirements.** The model must support `.bind_tools()`,
+`.with_structured_output()` and streaming. `rewrite_query` depends on structured
+output; the entire research loop depends on tool binding; the Gradio transcript
+depends on streaming. Many small or heavily-quantised models via Ollama support
+none of them reliably. `scripts/check_provider.py` exercises all three plus a
+tool round-trip, which is the step most models actually fail — they emit one
+tool call, then return empty when handed the `ToolMessage` back.
 
-```python
-def initialize(self):
-    self.vector_db.create_collection(self.collection_name)
-    collection = self.vector_db.get_collection(self.collection_name)
-    
-    # Load active configuration
-    active_config = config.LLM_CONFIGS[config.ACTIVE_LLM_CONFIG]
-    model = active_config["model"]
-    temperature = active_config["temperature"]
-    
-    if config.ACTIVE_LLM_CONFIG == "ollama":
-        from langchain_ollama import ChatOllama
-        llm = ChatOllama(model=model, temperature=temperature, base_url=active_config["url"])
-        
-    elif config.ACTIVE_LLM_CONFIG == "openai":
-        from langchain_openai import ChatOpenAI
-        llm = ChatOpenAI(model=model, temperature=temperature)
-        
-    elif config.ACTIVE_LLM_CONFIG == "anthropic":
-        from langchain_anthropic import ChatAnthropic
-        llm = ChatAnthropic(model=model, temperature=temperature)
-        
-    elif config.ACTIVE_LLM_CONFIG == "google":
-        from langchain_google_genai import ChatGoogleGenerativeAI
-        llm = ChatGoogleGenerativeAI(model=model, temperature=temperature)
-        
-    else:
-        raise ValueError(f"Unsupported LLM provider: {config.ACTIVE_LLM_CONFIG}")
-    
-    # Continue with tool and graph initialization
-    tools = ToolFactory(collection).create_tools()
-    self.agent_graph = create_agent_graph(llm, tools)
-```
+### Rate limiting
 
-**Switching Providers:** Simply change `ACTIVE_LLM_CONFIG` in `config.py`:
+Free tiers are typically ~1 request/second, and a single user turn fans out one
+subgraph per sub-question, so the bursts are concurrent. `build_chat_model()`
+attaches a shared `InMemoryRateLimiter` at `LLM_REQUESTS_PER_SECOND` (default
+0.9). Raise it on a paid tier, or set it to 0 to disable.
 
-```python
-ACTIVE_LLM_CONFIG = "google"  # Switch to Gemini Pro
-# ACTIVE_LLM_CONFIG = "anthropic"  # Or Claude Sonnet
-# ACTIVE_LLM_CONFIG = "openai"  # Or GPT-4o
-```
+### Swapping embeddings
+
+`EMBEDDING_PROVIDER` is `local` by default: `all-mpnet-base-v2` on CPU through
+`sentence-transformers`, which is already installed for the guardrail. No key,
+no rate limit, no quota — which matters most at ingestion, where a hosted API
+would embed tens of thousands of chunks and can fail halfway on a free tier,
+leaving a partial index.
+
+Changing it changes the vector space:
+
+1. `EMBEDDING_DIM` is derived automatically from the provider defaults; set it
+   explicitly only for a non-default model
+2. `python scripts/ingest.py --rebuild` — vectors of a different dimension
+   cannot join an existing collection
+3. `python scripts/check_provider.py` detects a dimension mismatch against an
+   existing collection and tells you before you hit a runtime error
 
 ---
 
-**Provider Reference Table:**
+## Adding hybrid retrieval
 
-| Provider | Environment Variable | Import Statement | Example Models |
-|----------|---------------------|------------------|----------------|
-| OpenAI | `OPENAI_API_KEY` | `from langchain_openai import ChatOpenAI` | `gpt-5.2`, `ggpt-5-mini` |
-| Anthropic | `ANTHROPIC_API_KEY` | `from langchain_anthropic import ChatAnthropic` | `claude-opus-4-6`, `claude-sonnet-4-6` |
-| Google | `GOOGLE_API_KEY` | `from langchain_google_genai import ChatGoogleGenerativeAI` | `gemini-2.5-pro`, `gemini-2.5-flash` |
-| Ollama | None (local) | `from langchain_ollama import ChatOllama` | `qwen3:4b-instruct-2507-q4_K_M`, `ministral-3:8b-instruct-2512-q4_K_M`, `llama3.1:8b-instruct-q6_K` |
+Currently dense-only. To add BM25 sparse vectors:
 
----
+1. Add `FastEmbedSparse(model_name="Qdrant/bm25")` in `VectorDbManager.__init__`
+2. Declare `sparse_vectors_config` in `create_collection`
+3. Switch `RetrievalMode.DENSE` to `RetrievalMode.HYBRID` and pass
+   `sparse_embedding` / `sparse_vector_name` to `QdrantVectorStore`
+4. `python scripts/ingest.py --rebuild`
 
-### 3. Changing Embedding Models
-
-**Why change?** Trade-offs between speed, cost, and quality.
-
-**Step 1:** Update `project/config.py`
-
-```python
-# Example: Faster, smaller model
-DENSE_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
-
-# Example: Higher quality, slower model
-# DENSE_MODEL = "sentence-transformers/all-mpnet-base-v2"
-
-# Example: Gemma embeddings (Google's open model)
-# DENSE_MODEL = "google/embeddinggemma-300m"
-
-# Example: Qwen embeddings (Alibaba's multilingual model)
-# DENSE_MODEL = "Qwen/Qwen3-Embedding-8B"
-
-SPARSE_MODEL = "Qdrant/bm25"  # Usually no need to change
-```
-
-**Step 2:** Re-index your documents
-
-⚠️ **Important:** Changing embeddings requires re-indexing all documents through the Gradio UI.
-
-**Implementation Details** (in `project/db/vector_db_manager.py`):
-
-```python
-from langchain_huggingface import HuggingFaceEmbeddings
-from langchain_qdrant import FastEmbedSparse
-import config
-
-self.__dense_embeddings = HuggingFaceEmbeddings(model_name=config.DENSE_MODEL)
-self.__sparse_embeddings = FastEmbedSparse(model_name=config.SPARSE_MODEL)
-```
-
-**Popular Embedding Models:**
-
-| Model | Context Size | Vector Dimension | Speed | Quality | Use Case |
-|-------|--------------|------------------|-------|---------|----------|
-| all-MiniLM-L6-v2 | 256 tokens | 384 | Fast | Good | General purpose, quick semantic similarity |
-| all-mpnet-base-v2 | 512 tokens | 768 | Medium | Excellent | High-accuracy semantic search |
-| bge-large-en-v1.5 | 512 tokens | 1024 | Slow | Best | Production-grade retrieval on GPU |
-| google/embeddinggemma-300m | 2048 tokens | 768 | Fast | Very Good | Lightweight, efficient multilingual retrieval |
-| Qwen/Qwen3-Embedding-8B | 32768 tokens | 4096 | Slow | Excellent / SOTA | Large-scale multilingual embeddings, long-context RAG |
+Worth doing: section-number lookups ("section 302") are precisely where lexical
+matching beats embeddings, and this corpus is full of them. Measure it with
+`evals/run_eval.py retrieval` before and after.
 
 ---
 
-### 4. Adjusting Chunking Strategy
+## Testing
 
-**Why adjust?** Balance between retrieval precision and context richness.
-
-> **💡 Validation Tool:** To avoid trial-and-error, you can use 🐿️[**Chunky**](https://github.com/GiovanniPasq/chunky) to visually inspect how different strategies affect your documents.
-
-**Step 1:** Update chunk sizes in `project/config.py`
-
-```python
-# For short, factual queries (e.g., technical documentation)
-CHILD_CHUNK_SIZE = 300
-CHILD_CHUNK_OVERLAP = 60
-MIN_PARENT_SIZE = 1500
-MAX_PARENT_SIZE = 8000
-
-# For narrative or contextual queries (e.g., legal documents)
-# CHILD_CHUNK_SIZE = 800
-# CHILD_CHUNK_OVERLAP = 150
-# MIN_PARENT_SIZE = 3000
-# MAX_PARENT_SIZE = 15000
+```bash
+pytest                       # 56 tests, no network, no API key
+pytest tests/test_guardrail.py -v
+python scripts/check_deps.py
 ```
 
-**Step 2 (Optional):** Replace the splitter in `project/document_chunker.py`
+The guardrail tests stub the cross-encoder with fixed logits, so they assert the
+*decision rule* rather than model behaviour. `get_model()` is `lru_cache`d and
+loaded lazily precisely so tests can bypass it.
 
-**Default (Character-based):**
-```python
-from langchain_text_splitters import RecursiveCharacterTextSplitter
-
-self.__child_splitter = RecursiveCharacterTextSplitter(
-    chunk_size=config.CHILD_CHUNK_SIZE,
-    chunk_overlap=config.CHILD_CHUNK_OVERLAP
-)
-```
-
-**Alternative (Sentence-aware):**
-```python
-from langchain_text_splitters import SentenceTransformersTokenTextSplitter
-
-self.__child_splitter = SentenceTransformersTokenTextSplitter(
-    chunk_size=config.CHILD_CHUNK_SIZE,
-    chunk_overlap=config.CHILD_CHUNK_OVERLAP
-)
-```
-
-**Step 3:** Re-run ingestion pipeline
-
-Upload documents again through the Gradio interface to apply new chunking.
-
-**Chunking Guidelines:**
-
-> ⚠️ **Disclaimer:** These are empirical guidelines. Optimal sizes depend on:
-> - **Child chunk** → embedding model's context window (e.g. 256 tokens for all-MiniLM-L6-v2, 512 for bge-large-en-v1.5): child size should not exceed it
-> - **Parent chunk** → generative model's context window (e.g. 8K, 32K, 128K tokens): parent must fit within the context sent to the LLM alongside the query
->
-> Always validate values empirically on your own corpus.
-
-| Document Type | Child Size | Parent Size | Reasoning |
-|---------------|-----------|-------------|-----------|
-| Technical Docs | 300-500 | 2000-4000 | Precise lookups, code snippets |
-| Legal Contracts | 600-1000 | 5000-15000 | Context-heavy, definitions |
-| Research Papers | 400-600 | 3000-8000 | Balance of precision and context |
-| FAQs / Knowledge Base | 200-400 | 1500-4000 | Short, focused answers |
-
----
-
-### 5. Agent Configuration
-
-Tune agent behavior in `project/config.py`:
-```python
-# Hard limits to prevent infinite loops
-MAX_TOOL_CALLS = 8       # Maximum tool calls per agent run
-MAX_ITERATIONS = 10      # Maximum agent loop iterations
-GRAPH_RECURSION_LIMIT = 50 # Maximum number of steps before hitting a stop condition
-
-# Context compression thresholds
-BASE_TOKEN_THRESHOLD = 2000     # Initial token threshold for compression
-TOKEN_GROWTH_FACTOR = 0.9       # Multiplier applied after each compression
-```
-
-| Parameter | Effect |
-|-----------|--------|
-| `MAX_TOOL_CALLS` | Increase for complex queries, decrease to speed up simple ones |
-| `MAX_ITERATIONS` | Controls how many reasoning loops the agent can run |
-| `GRAPH_RECURSION_LIMIT` | Increase for complex [graphs](https://docs.langchain.com/oss/python/langgraph/errors/GRAPH_RECURSION_LIMIT) |
-| `BASE_TOKEN_THRESHOLD` | Delay compression by increasing this value |
-| `TOKEN_GROWTH_FACTOR` | Lower values compress more aggressively |
+Not covered by tests, because they need a live API key: `rag_system.initialize()`,
+the graph end-to-end, and embedding calls. `evals/run_eval.py` covers those.
 
 ---
 
 ## Observability
 
-Optional tracing with [Langfuse](https://langfuse.com) captures every LLM call, tool invocation, and graph transition  useful for debugging agent behavior, tracking costs, and evaluating retrieval quality.
-
-### Enabling Langfuse
-
-1. Sign up on [Langfuse Cloud](https://cloud.langfuse.com/), create an organization, then create a project and generate API keys from the project settings.
-2. Set environment variables (or copy `.env.example` to `.env`):
-
-```bash
-export LANGFUSE_ENABLED=true
-export LANGFUSE_PUBLIC_KEY=pk-lf-...
-export LANGFUSE_SECRET_KEY=sk-lf-...
-export LANGFUSE_BASE_URL=https://cloud.langfuse.com   # or your self-hosted URL
-```
-
-4. Run the app normally. Traces appear in your [Langfuse dashboard](https://cloud.langfuse.com/).
-
-To disable tracing, set `LANGFUSE_ENABLED=false` or leave the variables unset. The application runs identically either way.
-
-### What gets traced
-
-| Component | Traced operations |
-|-----------|-------------------|
-| Graph nodes | `summarize_history`, `rewrite_query`, `orchestrator`, `compress_context`, `fallback_response`, `aggregate_answers` |
-| Tools | `search_child_chunks`, `retrieve_parent_chunks` (arguments + results) |
-| Structured output | `QueryAnalysis` parsing in the rewrite step |
-| Subgraph fan-out | Parallel agent invocations via `Send()` |
-
-### Hosting options
-
-- **Langfuse Cloud** — sign up at [cloud.langfuse.com](https://cloud.langfuse.com), free up to 50K observations/month.
-- **Self-hosted** — MIT-licensed, deploy with Docker Compose. See the [official self-hosting docs](https://langfuse.com/self-hosting).
-
-For a detailed comparison of observability platforms (LangSmith, Arize Phoenix, AgentOps, Braintrust, Helicone) and the full self-hosting setup, see [`Observability_Guide.ipynb`](../Observability_Guide.ipynb).
-
----
-
-## Advanced Topics
-
-### Customizing the RAG Agent
-
-**Location:** `project/rag_agent/`
-
-**Add/Remove Nodes:** Edit `graph.py` and `nodes.py`
-
-Example: Adding a fact-checking node
-```python
-# In nodes.py
-def fact_check_node(state):
-    # Your fact-checking logic
-    return {"fact_checked": True}
-
-# In graph.py
-builder.add_node("fact_check", fact_check_node)
-builder.add_edge("retrieve", "fact_check")
-```
-
-**Modify Conditional Routing:** Edit `edges.py` to change graph flow logic
-
-Example from the system - routing based on query clarity:
-```python
-def route_after_rewrite(state: State) -> Literal["request_clarification", "agent"]:
-    """Routes to human input if question unclear, otherwise processes all rewritten queries"""
-    if not state.get("questionIsClear", False):
-        return "request_clarification"
-    else:
-        # Fan-out: send each rewritten question to parallel processing
-        return [
-            Send("agent", {"question": query, "question_index": idx, "messages": []})
-            for idx, query in enumerate(state["rewrittenQuestions"])
-        ]
-```
-
-This pattern allows the agent to either request clarification from the user or fan-out multiple query variations for parallel retrieval.
-
-**Modify Prompts:** Edit `prompts.py` to change agent behavior and response style
-
-**Add Custom Tools:** Extend `tools.py` with new retrieval strategies or external integrations
-
-### Replacing Storage Backends
-
-**Vector Database:**
-- Default: Local Qdrant
-- Alternatives: Remote Qdrant Cloud, Pinecone, Weaviate
-- Edit: `project/db/vector_db_manager.py`
-
-**Parent Store:**
-- Default: JSON file
-- Alternatives: PostgreSQL, MongoDB, S3
-- Edit: `project/db/parent_store_manager.py`
-
-### Extending the UI
-
-**Location:** `project/ui/gradio_app.py`
-
-Add runtime settings, admin panels, or analytics:
-```python
-with gr.Accordion("Advanced Settings", open=False):
-    provider_dropdown = gr.Dropdown(
-        choices=["openai", "anthropic", "google", "ollama"],
-        label="LLM Provider"
-    )
-```
-
-### Docker Deployment
-
-> ⚠️ **System Requirements**: At least 8GB of RAM allocated to Docker. The default Ollama model needs approximately 3.3GB to run.
-
-#### Build and Run
-```bash
-# Build image
-docker build -t agentic-rag -f project/Dockerfile .
-
-# Run container
-docker run --name rag-assistant -p 7860:7860 agentic-rag
-```
-
-**Optional: GPU acceleration** (NVIDIA only):
-```bash
-docker run --gpus all --name rag-assistant -p 7860:7860 agentic-rag
-```
-
-**Common commands:**
-```bash
-docker stop rag-assistant      # Stop
-docker start rag-assistant     # Restart
-docker logs -f rag-assistant   # View logs
-docker rm -f rag-assistant     # Remove
-```
-
-> ⚠️ **Performance Note**: On Windows/Mac, Docker runs via a Linux VM which may slow down I/O operations like document indexing. LLM inference speed is largely unaffected. On Linux, performance is comparable to running locally.
-
-Once running, open `http://localhost:7860`.
-
-### Performance Optimization
-
-**Tips:**
-- Use GPU-enabled embeddings for large document sets
-- Implement caching for frequently retrieved chunks
-- Tune `top_k` retrieval parameters in tools.py
-- Consider async processing for multi-document ingestion
-- Monitor Qdrant memory usage and tune collection parameters
+Set `LANGFUSE_ENABLED=true` plus keys in `.env`. The handler is attached in
+`RAGSystem.get_config()`, so every node, tool call and LLM invocation is traced
+under one trace per turn. Missing keys or a missing package degrade to a no-op
+with a warning — tracing never blocks a request.
 
 ---
 
 ## Troubleshooting
 
-| Issue | Cause | Solution |
-|-------|-------|----------|
-| "Model not found" error | Incorrect model name for provider | Verify `LLM_MODEL` matches provider's API (e.g., `gpt-4o-mini` not `gpt4-mini`) |
-| Low-quality retrieval results | Poor embedding model or chunk configuration | Re-index with better embeddings (e.g., all-mpnet-base-v2) or adjust chunk sizes |
-| Slow response times | Large embedding model or high `top_k` value | Use smaller embedding models (e.g., all-MiniLM-L6-v2) or reduce `top_k` in retrieval tools |
-| API rate limits exceeded | Too many requests to external provider | Add retry logic with exponential backoff or switch to local Ollama models |
-| Out of memory errors | Large document set or embedding model | Use smaller embeddings, reduce batch size, or enable GPU acceleration |
-| Empty retrieval results | Collection not indexed or wrong collection name | Verify documents are uploaded and `CHILD_COLLECTION` name matches in config |
-| Import errors after provider switch | Missing SDK installation | Install required package: `pip install langchain-{provider}` |
-| Inconsistent answers across runs | High temperature setting | Set `LLM_TEMPERATURE = 0` in config for deterministic responses |
+| Symptom | Cause |
+|---|---|
+| `MISTRAL_API_KEY is not set` | No `.env`, or `app.py` run from a directory where `../.env` doesn't resolve |
+| `ModuleNotFoundError: langchain_mistralai` | `pip install -r requirements.txt`, or you switched provider without installing its package |
+| Frequent `429` errors | Lower `LLM_REQUESTS_PER_SECOND`. Groq's tokens-per-minute cap in particular is hit long before its request cap |
+| `model returned no tool_calls` from check_provider | That model cannot run this agent. Use a larger one |
+| Vector dimension mismatch | You changed `EMBEDDING_PROVIDER`. Run `scripts/ingest.py --rebuild` |
+| `Collection ... is empty` warning | Run `python scripts/ingest.py` |
+| `NO_RELEVANT_CHUNKS` on every query | Empty index, or `SEARCH_SCORE_THRESHOLD` too high |
+| `INVALID_PARENT_ID` in the transcript | The model invented an ID. Harmless — it recovers. Frequent occurrences suggest the orchestrator prompt needs tightening |
+| Guardrail fails everything | `GUARDRAIL_MIN_ENTAILMENT` too high for your corpus. Calibrate in the Grounding Check tab before changing it |
+| First request very slow | The cross-encoder downloads on first use. The Docker image pre-fetches it |
+| Qdrant "already accessed by another instance" | Local Qdrant is single-process. Don't run `app.py` and `api.py` against the same `qdrant_db/` |

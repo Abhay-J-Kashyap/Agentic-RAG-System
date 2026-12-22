@@ -1,28 +1,63 @@
-# --- Core Web Framework ---
+# Verified working by the project owner. Do not "upgrade" this file casually —
+# the pins below resolve cleanly together; earlier attempts to bump them did not.
+#
+# The code supports gradio 5 and 6 (see project/ui/compat.py, which resolves the
+# css / Chatbot(type=) differences by signature introspection), and
+# sentence-transformers 5 and 6.
+#
+# Regenerating: unpin, resolve in a clean venv, then run BOTH
+#   python scripts/check_deps.py
+#   pytest
+# before committing. A clean `pip install` is necessary but not sufficient —
+# gradio 6 changes API shapes that install fine and then fail at startup.
+
+# --- Web / API ---
 fastapi==0.128.0
 uvicorn==0.40.0
 python-multipart==0.0.21
 python-dotenv==1.2.2
+gradio==5.49.1
 
-# --- LangChain & AI Logic ---
-langchain==1.2.3
-langchain-core==1.3.3
-langchain-google-genai
-langchain-qdrant==1.1.0
+# --- LangChain / agent orchestration ---
+langchain==1.3.15
+langchain-core==1.6.0
 langchain-text-splitters==1.1.0
-tiktoken>=0.7.0
+langchain-qdrant==1.1.0
 
-# --- Graph & Logic ---
-langgraph==1.0.5
-langgraph-checkpoint==3.0.1
-langgraph-prebuilt==1.0.5
+# --- Providers ---
+# Default stack: Mistral for chat (free "Experiment" tier, ~1B tokens/month)
+# + local embeddings via langchain-huggingface (no key, no rate limit).
+langchain-mistralai==1.1.6
+langchain-huggingface==1.2.2
 
-# --- Database & Utilities ---
+# Optional providers. Safe to remove any you do not use — nothing imports them
+# unless LLM_PROVIDER selects them (see project/core/llm_factory.py).
+langchain-google-genai==4.3.4
+langchain-groq==1.1.3
+langchain-openai==1.4.1
+
+# --- LangGraph ---
+langgraph==1.2.11
+langgraph-prebuilt==1.1.0
+langgraph-checkpoint==4.2.0
+
+# --- Tokenization ---
+tiktoken>=0.7.0,<1.0.0
+
+# --- Vector store ---
 qdrant-client==1.16.2
-pydantic==2.12.5
+pydantic>=2.7.4,<3.0.0
+
+# --- Guardrail cross-encoder + local embeddings (both CPU) ---
+sentence-transformers==5.2.0
+torch>=2.2.0
+numpy>=1.26,<3
+
+# --- Document ingestion ---
 PyMuPDF>=1.24.2
 pymupdf4llm==0.0.17
-pandas==2.3.3
 
-# --- Observability ---
+# --- Observability (optional; inactive unless LANGFUSE_ENABLED=true) ---
 langfuse==4.0.0
+
+fastembed
