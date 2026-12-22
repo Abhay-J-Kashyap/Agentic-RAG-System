@@ -9,7 +9,7 @@ import json
 import logging
 import re
 
-from core.turn_stream import Analysis, AnswerText, ToolFinished, ToolStarted
+from core.turn_stream import Analysis, AnswerText, Notice, ToolFinished, ToolStarted
 
 logger = logging.getLogger(__name__)
 
@@ -128,6 +128,9 @@ class _Transcript:
             preview = event.output[:TOOL_PREVIEW_CHARS]
             suffix = "\n..." if len(event.output) > TOOL_PREVIEW_CHARS else ""
             self.messages[idx]["content"] = f"```\n{preview}{suffix}\n```"
+            return True
+        if isinstance(event, Notice):
+            self.messages.append(make_message(f"⚖️ {event.text}", node="notice"))
             return True
         if isinstance(event, AnswerText):
             last = self.messages[-1] if self.messages else None

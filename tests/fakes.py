@@ -67,7 +67,7 @@ class ScriptedLLM(BaseChatModel):
             msg = AIMessage(content=f"SUMMARY<{last.content}>")
         else:  # aggregation: the user-facing final answer
             question = last.content.splitlines()[0].replace("Original user question: ", "")
-            msg = AIMessage(content=f"FINAL ANSWER to {question}")
+            msg = AIMessage(content=f"FINAL ANSWER to {question}\n\nSources: ipc.pdf")
         return ChatResult(generations=[ChatGeneration(message=msg)])
 
 

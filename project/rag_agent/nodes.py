@@ -1,4 +1,5 @@
 import logging
+import re
 from typing import Literal
 
 import config
@@ -10,6 +11,7 @@ from langchain_core.messages import (
     ToolMessage,
 )
 from langgraph.types import Command
+from statutes import repeal_notices
 from utils import estimate_context_tokens
 
 from .graph_state import AgentState, State
@@ -24,6 +26,8 @@ from .prompts import (
     get_rewrite_query_prompt,
 )
 from .schemas import QueryAnalysis
+
+_CITED_SOURCE_RE = re.compile(r"\b([A-Za-z0-9_-]+)\.pdf\b")
 
 logger = logging.getLogger(__name__)
 
@@ -41,7 +45,7 @@ def summarize_history(state: State, llm):
     summary is merged with the last question and final answer, which
     aggregate_answers records in `last_exchange`.
     """
-    start_of_turn = {"agent_answers": [{"__reset__": True}], "last_exchange": {}}
+    start_of_turn = {"agent_answers": [{"__reset__": True}], "last_exchange": {}, "notices": []}
     previous = (state.get("conversation_summary") or "").strip()
     exchange = state.get("last_exchange") or {}
 
@@ -330,9 +334,22 @@ def aggregate_answers(state: State, llm):
     )
     return {
         "messages": [AIMessage(content=synthesis_response.content)],
+        "notices": repeal_notices(_statutes_relied_on(sorted_answers, synthesis_response.content)),
         # Read by summarize_history at the start of the next turn.
         "last_exchange": {
             "question": state["originalQuery"],
             "answer": synthesis_response.content,
         },
     }
+
+
+def _statutes_relied_on(answers, final_text: str) -> set:
+    """Documents behind a turn's answer: parents its research retrieved, plus
+    source files the final answer cites (e.g. 'ipc.pdf')."""
+    stems = {
+        pid.rsplit("_parent_", 1)[0]
+        for answer in answers
+        for pid in answer.get("parents_retrieved", [])
+    }
+    stems.update(_CITED_SOURCE_RE.findall(final_text or ""))
+    return stems

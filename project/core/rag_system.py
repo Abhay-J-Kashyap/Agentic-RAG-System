@@ -7,7 +7,7 @@ import config
 from core.conversations import open_conversations
 from core.knowledge_base import KnowledgeBase
 from core.observability import Observability
-from core.turn_stream import to_events
+from core.turn_stream import Notice, to_events
 from langchain_core.messages import HumanMessage
 from db.parent_store_manager import ParentStoreManager
 from db.vector_db_manager import VectorDbManager
@@ -26,6 +26,8 @@ class TurnResult:
     # message in the same session is taken as the reply.
     awaiting_clarification: bool = False
     guardrail: List[dict] = field(default_factory=list)
+    # Shown beside the answer, e.g. that a statute it relies on was repealed.
+    notices: List[str] = field(default_factory=list)
 
 
 class RAGSystem:
@@ -112,10 +114,12 @@ class RAGSystem:
         self.sessions.touch(cfg["configurable"]["thread_id"])
         result = self.agent_graph.invoke(self._turn_input(cfg, question), config=cfg)
         reports = [a["guardrail"] for a in result.get("agent_answers", []) if a.get("guardrail")]
+        paused = bool(self.agent_graph.get_state(cfg).next)
         return TurnResult(
             answer=result["messages"][-1].content,
-            awaiting_clarification=bool(self.agent_graph.get_state(cfg).next),
+            awaiting_clarification=paused,
             guardrail=reports,
+            notices=[] if paused else list(result.get("notices") or []),
         )
 
     def stream(self, question: str, thread_id: str = None) -> Iterator[object]:
@@ -130,6 +134,11 @@ class RAGSystem:
             self._turn_input(cfg, question), config=cfg, stream_mode="messages", subgraphs=True
         ):
             yield from to_events(namespace, chunk, metadata)
+
+        final = self.agent_graph.get_state(cfg)
+        if not final.next:  # finished, not paused on a clarifying question
+            for text in final.values.get("notices") or []:
+                yield Notice(text)
 
     def _turn_input(self, cfg: dict, question: str):
         """Graph input for a new turn, or None to resume a paused one.

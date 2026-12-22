@@ -91,6 +91,10 @@ class QueryResponse(BaseModel):
             "next query with the same session_id to continue."
         ),
     )
+    notices: list = Field(
+        default=[],
+        description="Notes on the law the answer relies on, e.g. that a cited statute was repealed.",
+    )
 
 
 @app.get("/health")
@@ -129,6 +133,7 @@ def ask_agent(request: QueryRequest):
             session_id=session_id,
             guardrail=result.guardrail,
             awaiting_clarification=result.awaiting_clarification,
+            notices=result.notices,
         )
     except Exception as exc:
         logger.exception("Request failed for session %s", session_id)

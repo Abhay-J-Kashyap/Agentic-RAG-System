@@ -31,6 +31,9 @@ class State(MessagesState):
     # aggregate_answers, folded into conversation_summary and cleared by
     # summarize_history at the start of the next turn.
     last_exchange: dict = {}
+    # Notices about the law the answer relies on (e.g. a repealed statute).
+    # Set by aggregate_answers, cleared by summarize_history; never in the answer.
+    notices: List[str] = []
 
 
 class AgentState(MessagesState):

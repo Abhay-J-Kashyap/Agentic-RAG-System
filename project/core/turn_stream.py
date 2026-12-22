@@ -37,6 +37,14 @@ class ToolFinished:
 
 
 @dataclass(frozen=True)
+class Notice:
+    """A note shown after the answer, e.g. that the statute it relies on was
+    repealed. Emitted once the turn has finished."""
+
+    text: str
+
+
+@dataclass(frozen=True)
 class AnswerText:
     """A token of the user-facing answer."""
 
