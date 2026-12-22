@@ -205,7 +205,8 @@ def test_real_tools_produce_the_artifacts_the_ledger_reads():
                                   metadata={"source": "ipc.pdf", "parent_id": "ipc_parent_1"})])
     parents = ParentStoreManager(store_path=tempfile.mkdtemp())
     parents.save("ipc_parent_1", "Section 378: Theft ...", {"source": "ipc.pdf"})
-    search, retrieve = ToolFactory(store, parent_store=parents, statutes=["ipc"]).create_tools()
+    tools = {t.name: t for t in ToolFactory(store, parent_store=parents, statutes=["ipc"]).create_tools()}
+    search, retrieve = tools["search_child_chunks"], tools["retrieve_parent_chunks"]
 
     # Invoked with a tool call, exactly as ToolNode does inside the graph.
     searched = search.invoke({"type": "tool_call", "id": "s1", "name": search.name,

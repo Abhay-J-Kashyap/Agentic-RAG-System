@@ -116,6 +116,15 @@ class ParentStoreManager:
                 removed += 1
         return removed
 
+    def iter_metadata(self):
+        """(parent_id, metadata) for every stored parent."""
+        for path in self._store_path.glob("*.json"):
+            try:
+                data = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            yield path.stem, data.get("metadata", {})
+
     def clear_store(self) -> None:
         if self._store_path.exists():
             shutil.rmtree(self._store_path)

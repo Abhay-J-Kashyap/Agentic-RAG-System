@@ -33,6 +33,11 @@ class CorpusSearch:
         self._collection = collection
         self.statutes = sorted(statutes or [])
 
+    def resolve_statute(self, name: str) -> Optional[str]:
+        """A document name as the corpus spells it ('IPC.pdf' -> 'ipc'), or None."""
+        valid, _ = self._normalise([name])
+        return valid[0] if valid else None
+
     def search(self, query: str, limit: int = 5, statutes=None) -> SearchResult:
         """Hits at or above the configured score threshold, best first.
 

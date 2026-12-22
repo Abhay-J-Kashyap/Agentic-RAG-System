@@ -7,8 +7,9 @@ import config
 from db.parent_store_manager import InvalidParentIdError, ParentStoreManager
 from langchain_core.tools import tool
 from langgraph.prebuilt import InjectedState
-from rag_agent.ledger import ResearchLedger, fetch_artifact, search_artifact
+from rag_agent.ledger import ResearchLedger, fetch_artifact, lookup_artifact, search_artifact
 from rag_agent.search import CorpusSearch
+from rag_agent.sections import SectionIndex
 
 logger = logging.getLogger(__name__)
 
@@ -24,6 +25,7 @@ class ToolFactory:
         # `is not None`: an empty knowledge base is a real answer, not "unknown".
         self.statutes = sorted(statutes) if statutes is not None else self._discover_statutes()
         self._search = CorpusSearch(collection, self.statutes)
+        self._sections = SectionIndex(self.parent_store_manager)
 
     @staticmethod
     def _discover_statutes() -> List[str]:
@@ -91,6 +93,32 @@ class ToolFactory:
         )
         return text, fetch_artifact(parent.get("parent_id") or parent_id)
 
+    def _lookup_section(self, statute: str, section: str):
+        """Fetch one section of a statute by its number, in full.
+
+        Use this whenever the question names a specific section (e.g. 's.379
+        IPC', 'section 41 CrPC'). Faster and more reliable than searching.
+
+        Args:
+            statute: The document, e.g. 'ipc', 'crpc', 'cpc', 'MVA', 'ida'.
+            section: The section number, e.g. '379' or '498A'.
+        """
+        name = self._search.resolve_statute(statute)
+        if name is None:
+            return (
+                f"UNKNOWN_STATUTE: '{statute}' is not in the corpus. "
+                f"Available: {', '.join(self.statutes)}"
+            ), lookup_artifact([])
+        ids = self._sections.find(name, section)
+        if not ids:
+            return (
+                f"SECTION_NOT_FOUND: no section '{section}' in {name}. Check the number, "
+                "or use search_child_chunks to find the provision by its subject."
+            ), lookup_artifact([])
+        source = self.parent_store_manager.load_content(ids[0])["metadata"].get("source", name)
+        text = f"Parent ID: {ids[0]}\nFile Name: {source}\nContent: {self._sections.text(name, section)}"
+        return text, lookup_artifact(ids)
+
     def _search_description(self) -> str:
         available = ", ".join(self.statutes) if self.statutes else "(none indexed)"
         return (
@@ -99,7 +127,8 @@ class ToolFactory:
             "    query: SHORT keyword query — two to five content words. Prefer\n"
             "        the statutory term itself ('dishonestly', 'wrongful gain')\n"
             "        over a sentence. Do NOT include the statute name, the word\n"
-            "        'definition', or a bare section number: matching is partly\n"
+            "        'definition', or a bare section number (use lookup_section for a\n"
+            "        named section): matching is partly\n"
             "        lexical, so those common words outrank the term you want\n"
             "        and pull in cross-references from other statutes. Scope with\n"
             "        the `statutes` argument instead of naming the Act in the\n"
@@ -131,4 +160,7 @@ class ToolFactory:
         retrieve_tool = tool(
             "retrieve_parent_chunks", response_format="content_and_artifact"
         )(self._retrieve_parent_chunks)
-        return [search_tool, retrieve_tool]
+        lookup_tool = tool(
+            "lookup_section", response_format="content_and_artifact"
+        )(self._lookup_section)
+        return [search_tool, retrieve_tool, lookup_tool]

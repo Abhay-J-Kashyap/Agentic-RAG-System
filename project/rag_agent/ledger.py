@@ -6,7 +6,9 @@ else reads or writes the keys:
 
 - `record(messages)` turns tool results into a state update. It reads the
   tools' structured artifacts, never their printed text, so rewording a tool's
-  output cannot silently break the parent-retrieval gate.
+  output cannot silently break the parent-retrieval gate. Any tool can feed
+  it: `parent_ids` are offered, `retrieved` (or the retrieve tool's
+  `parent_id`) are read.
 - A parent counts as retrieved only when the fetch succeeded. A refused or
   missing fetch does not satisfy the gate.
 - `check_fetch` is the one rule for which parent IDs may be fetched, used by
@@ -41,6 +43,12 @@ def fetch_artifact(parent_id: Optional[str]) -> dict:
     return {"parent_id": parent_id} if parent_id else {}
 
 
+def lookup_artifact(parent_ids) -> dict:
+    """What an exact-lookup tool attaches: parents both offered and read."""
+    ids = list(parent_ids)
+    return {"parent_ids": ids, "retrieved": ids}
+
+
 @dataclass(frozen=True)
 class ResearchLedger:
     searches: FrozenSet[str] = field(default_factory=frozenset)
@@ -64,11 +72,11 @@ class ResearchLedger:
             if not isinstance(msg, ToolMessage):
                 continue
             artifact = msg.artifact if isinstance(msg.artifact, dict) else {}
-            if msg.name == SEARCH_TOOL:
-                if artifact.get("query"):
-                    searches.add(artifact["query"])
-                offered.update(artifact.get("parent_ids") or ())
-            elif msg.name == RETRIEVE_TOOL and artifact.get("parent_id"):
+            if msg.name == SEARCH_TOOL and artifact.get("query"):
+                searches.add(artifact["query"])
+            offered.update(artifact.get("parent_ids") or ())
+            retrieved.update(artifact.get("retrieved") or ())
+            if msg.name == RETRIEVE_TOOL and artifact.get("parent_id"):
                 retrieved.add(artifact["parent_id"])
         return {SEARCHES: searches, OFFERED: offered, RETRIEVED: retrieved}
 

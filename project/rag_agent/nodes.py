@@ -151,7 +151,10 @@ def orchestrator(state: AgentState, llm_with_tools):
     if first_turn:
         human_msg = HumanMessage(content=state["question"])
         force_search = HumanMessage(
-            content="YOU MUST CALL 'search_child_chunks' AS THE FIRST STEP TO ANSWER THIS QUESTION."
+            content=(
+                "YOU MUST CALL 'search_child_chunks' AS THE FIRST STEP TO ANSWER THIS "
+                "QUESTION, or 'lookup_section' if it names a specific section."
+            )
         )
         response = llm_with_tools.invoke(
             [sys_msg] + summary_injection + [human_msg, force_search]

@@ -120,6 +120,9 @@ Act as a researcher: search the documents first, analyse what you find, then
 answer using ONLY the retrieved information.
 
 Rules:
+0. If the question names a specific section (e.g. "s.379 IPC", "section 41
+   CrPC"), call 'lookup_section' with the statute and section number first: it
+   returns the full section directly. Search for anything else.
 1. Call 'search_child_chunks' before answering, unless the
    [COMPRESSED CONTEXT FROM PRIOR RESEARCH] already contains enough information.
 2. Ground every claim in retrieved text. If context is insufficient, state what
