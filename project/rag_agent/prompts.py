@@ -12,6 +12,11 @@ def get_conversation_summary_prompt() -> str:
 
 Your task is to create a brief 1-2 sentence summary of the conversation (max 30-50 words).
 
+You receive the summary of the conversation so far (if any) and the latest
+exchange. Merge them into one updated summary: keep earlier topics the user may
+still refer back to ("it", "that section"), and add what the latest exchange
+established.
+
 Include:
 - Main topics discussed
 - Statutes, sections or entities mentioned

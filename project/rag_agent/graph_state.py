@@ -27,6 +27,10 @@ class State(MessagesState):
     originalQuery: str = ""
     rewrittenQuestions: List[str] = []
     agent_answers: Annotated[List[dict], accumulate_or_reset] = []
+    # {"question", "answer"} of the turn that just finished. Written by
+    # aggregate_answers, folded into conversation_summary and cleared by
+    # summarize_history at the start of the next turn.
+    last_exchange: dict = {}
 
 
 class AgentState(MessagesState):

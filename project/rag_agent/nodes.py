@@ -39,32 +39,34 @@ _OFFERED_PARENT_RE = re.compile(r"Parent ID:\s*(\S+)")
 
 # --- Top-level nodes ---------------------------------------------------------
 def summarize_history(state: State, llm):
-    if len(state["messages"]) < 4:
-        return {"conversation_summary": ""}
+    """Start a turn: clear last turn's answers and fold its exchange into memory.
 
-    relevant_msgs = [
-        msg
-        for msg in state["messages"][:-1]
-        if isinstance(msg, (HumanMessage, AIMessage)) and not getattr(msg, "tool_calls", None)
-    ]
-    if not relevant_msgs:
-        return {"conversation_summary": ""}
+    Memory lives in `conversation_summary`, not the message list: rewrite_query
+    wipes the messages every turn, and what remains of them is the research
+    subgraph's scratch work (tool calls, unreviewed drafts). Rebuilding the
+    summary from those messages alone limited memory to the previous turn, so
+    a follow-up two turns later lost its referent. Instead, the previous
+    summary is merged with the last question and final answer, which
+    aggregate_answers records in `last_exchange`.
+    """
+    start_of_turn = {"agent_answers": [{"__reset__": True}], "last_exchange": {}}
+    previous = (state.get("conversation_summary") or "").strip()
+    exchange = state.get("last_exchange") or {}
 
-    conversation = "Conversation history:\n"
-    for msg in relevant_msgs[-6:]:
-        role = "User" if isinstance(msg, HumanMessage) else "Assistant"
-        conversation += f"{role}: {msg.content}\n"
+    if not (exchange.get("question") and exchange.get("answer")):
+        return {"conversation_summary": previous, **start_of_turn}
 
+    parts = [f"Summary of the conversation so far:\n{previous}"] if previous else []
+    parts.append(
+        f"Latest exchange:\nUser: {exchange['question']}\nAssistant: {exchange['answer']}"
+    )
     summary_response = llm.with_config(temperature=0.2).invoke(
         [
             SystemMessage(content=get_conversation_summary_prompt()),
-            HumanMessage(content=conversation),
+            HumanMessage(content="\n\n".join(parts)),
         ]
     )
-    return {
-        "conversation_summary": summary_response.content,
-        "agent_answers": [{"__reset__": True}],
-    }
+    return {"conversation_summary": summary_response.content, **start_of_turn}
 
 
 def rewrite_query(state: State, llm):
@@ -448,7 +450,14 @@ def aggregate_answers(state: State, llm):
     synthesis_response = llm.invoke(
         [SystemMessage(content=get_aggregation_prompt()), user_message]
     )
-    return {"messages": [AIMessage(content=synthesis_response.content)]}
+    return {
+        "messages": [AIMessage(content=synthesis_response.content)],
+        # Read by summarize_history at the start of the next turn.
+        "last_exchange": {
+            "question": state["originalQuery"],
+            "answer": synthesis_response.content,
+        },
+    }
 
 
 # --- Helpers -----------------------------------------------------------------
