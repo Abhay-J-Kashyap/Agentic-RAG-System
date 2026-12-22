@@ -532,3 +532,13 @@ Free models allow ~50 requests/day without credit (a handful of questions at
 10-20 calls each), are sometimes rate-limited upstream (429), and are withdrawn
 without notice. Existing `openai_compatible` setups pointing at OpenRouter keep
 working unchanged.
+
+## Model fallbacks
+
+Each free OpenRouter model is served by a single upstream host, and at peak
+times that host returns 429 ("temporarily rate-limited upstream ... overloaded")
+for every free user at once, failing the question at its first LLM call.
+`LLM_FALLBACK_MODELS` (OpenRouter only) sends OpenRouter's `models` list, so a
+busy model falls through to the next. Duplicates are dropped, other providers
+never receive the field, and a paid fallback behind a free model is warned
+about because it would be billed.

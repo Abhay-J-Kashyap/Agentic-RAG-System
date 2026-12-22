@@ -190,3 +190,43 @@ class _HttpxStyleError(Exception):
 def test_provider_errors_are_classified(factory, exc, expected):
     llm_factory, _ = factory()
     assert llm_factory.classify_provider_error(exc) == expected
+
+
+def _openrouter(factory, monkeypatch, fallbacks, model="nvidia/nemotron-3.5-super-vl:free", provider="openrouter"):
+    pytest.importorskip("langchain_openai")
+    monkeypatch.setenv("OPENAI_BASE_URL", "http://localhost:1234/v1")
+    llm_factory, config = factory(
+        LLM_PROVIDER=provider,
+        LLM_MODEL=model,
+        LLM_FALLBACK_MODELS=fallbacks,
+        OPENROUTER_API_KEY="sk-or-test",
+    )
+    return llm_factory.build_chat_model(), config
+
+
+def test_fallback_models_are_sent_in_priority_order(factory, monkeypatch):
+    model, _ = _openrouter(factory, monkeypatch, " z-ai/glm-5.3:free , other/m:free ")
+    assert model.extra_body == {
+        "models": ["nvidia/nemotron-3.5-super-vl:free", "z-ai/glm-5.3:free", "other/m:free"]
+    }
+
+
+def test_fallbacks_skip_duplicates_of_the_primary(factory, monkeypatch):
+    model, _ = _openrouter(factory, monkeypatch, "nvidia/nemotron-3.5-super-vl:free,z-ai/glm-5.3:free")
+    assert model.extra_body["models"] == ["nvidia/nemotron-3.5-super-vl:free", "z-ai/glm-5.3:free"]
+
+
+def test_no_fallbacks_means_no_models_field(factory, monkeypatch):
+    model, _ = _openrouter(factory, monkeypatch, "")
+    assert not (model.extra_body or {}).get("models")
+
+
+def test_fallbacks_are_not_sent_to_providers_that_do_not_support_them(factory, monkeypatch):
+    model, _ = _openrouter(factory, monkeypatch, "z-ai/glm-5.3:free", provider="openai_compatible")
+    assert not (model.extra_body or {}).get("models")
+
+
+def test_paid_fallback_behind_a_free_model_is_warned_about(factory, monkeypatch, caplog):
+    with caplog.at_level("WARNING"):
+        _openrouter(factory, monkeypatch, "mistralai/mistral-5-flash")
+    assert "billed" in caplog.text and "mistralai/mistral-5-flash" in caplog.text

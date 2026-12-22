@@ -58,6 +58,14 @@ _DEFAULT_MODELS = {
     "openai_compatible": "",  # no sensible default; set LLM_MODEL explicitly
 }
 LLM_MODEL = os.environ.get("LLM_MODEL") or _DEFAULT_MODELS.get(LLM_PROVIDER, "")
+
+# OpenRouter only: comma-separated models tried in order when LLM_MODEL is
+# rate-limited or down (OpenRouter's `models` routing). A free model's single
+# upstream host is often overloaded at peak times, so list another ':free'
+# model here; a paid fallback would be billed at its paid rate.
+LLM_FALLBACK_MODELS = [
+    m.strip() for m in os.environ.get("LLM_FALLBACK_MODELS", "").split(",") if m.strip()
+]
 LLM_TEMPERATURE = 0  # Keep at 0: this is factual retrieval, not creative writing.
 LLM_MAX_RETRIES = int(os.environ.get("LLM_MAX_RETRIES", "4"))
 

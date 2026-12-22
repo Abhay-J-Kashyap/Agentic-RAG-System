@@ -101,6 +101,7 @@ CHAT_PROVIDERS = {
         "key_arg": "api_key",
         "key_env": "OPENROUTER_API_KEY",
         "fixed": {"base_url": "https://openrouter.ai/api/v1"},
+        "supports_fallbacks": True,
     },
     "mistral": {
         "package": "langchain-mistralai",
@@ -154,6 +155,36 @@ def _load(spec):
     return getattr(module, spec["attr"])
 
 
+def _model_chain(provider: str, spec: dict) -> list:
+    """LLM_MODEL followed by LLM_FALLBACK_MODELS, deduplicated, in priority order.
+
+    Only providers that implement model fallbacks get more than one entry; any
+    other server would reject the extra `models` field.
+    """
+    chain = [config.LLM_MODEL]
+    if not config.LLM_FALLBACK_MODELS:
+        return chain
+    if not spec.get("supports_fallbacks"):
+        logger.warning(
+            "LLM_FALLBACK_MODELS is ignored: provider '%s' does not support model fallbacks.",
+            provider,
+        )
+        return chain
+
+    for model in config.LLM_FALLBACK_MODELS:
+        if model not in chain:
+            chain.append(model)
+    if config.LLM_MODEL.endswith(":free"):
+        paid = [m for m in chain[1:] if not m.endswith(":free")]
+        if paid:
+            logger.warning(
+                "Paid fallback model(s) %s behind a free LLM_MODEL: requests that fall "
+                "back to them are billed at their paid rate.",
+                ", ".join(paid),
+            )
+    return chain
+
+
 def build_chat_model(streaming: bool = True, temperature: float = None):
     provider = config.LLM_PROVIDER
     spec = CHAT_PROVIDERS.get(provider)
@@ -184,12 +215,16 @@ def build_chat_model(streaming: bool = True, temperature: float = None):
         kwargs[arg] = os.getenv(env_var)
     kwargs.update(spec.get("fixed", {}))
 
+    models = _model_chain(provider, spec)
+    if len(models) > 1:
+        kwargs["extra_body"] = {"models": models}
+
     limiter = _rate_limiter()
     if limiter is not None:
         kwargs["rate_limiter"] = limiter
 
     cls = _load(spec)
-    logger.info("Chat model: %s / %s", provider, config.LLM_MODEL)
+    logger.info("Chat model: %s / %s", provider, " -> ".join(models))
     return cls(**kwargs)
 
 

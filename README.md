@@ -36,7 +36,7 @@ December 2026:
 
 | Provider | Free tier | Tool calling | Notes |
 |---|---|---|---|
-| **OpenRouter** (default) | `:free` models: ~20 req/min, ~50 req/day without credit | Yes, on many free models | `LLM_PROVIDER=openrouter`, `OPENROUTER_API_KEY`. Default model `z-ai/glm-5.3:free`. Free models are sometimes rate-limited upstream (429) or withdrawn: switch `LLM_MODEL` |
+| **OpenRouter** (default) | `:free` models: ~20 req/min, ~50 req/day without credit | Yes, on many free models | `LLM_PROVIDER=openrouter`, `OPENROUTER_API_KEY`. Default model `z-ai/glm-5.3:free`. Each free model has one upstream host, often overloaded at peak times (429): set `LLM_FALLBACK_MODELS` to other `:free` models and OpenRouter tries them in order |
 | Mistral | **None for the API** | Yes | The free plan no longer includes API access (HTTP 402, code 2314). Needs a paid plan or pay-as-you-go |
 | Google Gemini | Daily request cap, shown in AI Studio | Yes | Free-tier prompts may be used to improve Google products |
 | Groq | ~30 req/min, but only ~6-12K **tokens/min** | Yes | Extremely fast. The TPM ceiling is the problem here: one retrieval-heavy prompt can consume a full minute's budget |
