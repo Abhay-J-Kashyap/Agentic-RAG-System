@@ -34,19 +34,24 @@ def active_score_threshold() -> float:
         else SEARCH_SCORE_THRESHOLD
     )
 
-# Retrieval is dense-only. Hybrid (dense + BM25 sparse) is a known future
-# improvement, not a current feature — see README "Roadmap".
+# "hybrid" (dense + BM25 sparse, the default) or "dense". Switching modes needs
+# `python scripts/ingest.py --rebuild`: the collection layouts differ.
 
 # --- LLM provider ------------------------------------------------------------
-# One of: mistral | google | groq | openai_compatible
+# One of: openrouter | mistral | google | groq | openai_compatible
 #
-# Default is Mistral: its free "Experiment" tier allows roughly 1B tokens per
-# month per model, versus Gemini's far tighter free daily request cap, and it
-# supports the two things this agent cannot run without — tool calling and
-# structured output. Verify any provider with scripts/check_provider.py.
-LLM_PROVIDER = os.environ.get("LLM_PROVIDER", "mistral")
+# Default is OpenRouter, because it offers free models (":free" suffix) that
+# support the two things this agent cannot run without: tool calling and
+# structured output. Free models allow ~20 requests/minute and ~50/day
+# without credit, and individual free models come and go, so override
+# LLM_MODEL if the default disappears.
+#
+# Mistral is no longer a free option: as of Dec 2026 its free plan excludes API
+# access (HTTP 402, code 2314). Verify any provider with scripts/check_provider.py.
+LLM_PROVIDER = os.environ.get("LLM_PROVIDER", "openrouter")
 
 _DEFAULT_MODELS = {
+    "openrouter": "z-ai/glm-5.3:free",
     "mistral": "mistral-large-latest",
     "google": "gemini-2.5-flash",
     "groq": "llama-3.3-70b-versatile",
@@ -57,9 +62,11 @@ LLM_TEMPERATURE = 0  # Keep at 0: this is factual retrieval, not creative writin
 LLM_MAX_RETRIES = int(os.environ.get("LLM_MAX_RETRIES", "4"))
 
 # Client-side throttle. A single user turn fans out one subgraph per
-# sub-question, so bursts are concurrent; free tiers are typically ~1 RPS.
+# sub-question, so bursts are concurrent. OpenRouter's ":free" models allow 20
+# requests/minute, hence 0.3/s for them; most paid tiers tolerate ~1/s.
 # Set to 0 to disable.
-LLM_REQUESTS_PER_SECOND = float(os.environ.get("LLM_REQUESTS_PER_SECOND", "0.9"))
+_DEFAULT_RPS = "0.3" if LLM_MODEL.endswith(":free") else "0.9"
+LLM_REQUESTS_PER_SECOND = float(os.environ.get("LLM_REQUESTS_PER_SECOND", _DEFAULT_RPS))
 LLM_RATE_LIMIT_BURST = int(os.environ.get("LLM_RATE_LIMIT_BURST", "3"))
 
 # --- Embeddings --------------------------------------------------------------

@@ -234,8 +234,10 @@ with a warning — tracing never blocks a request.
 
 | Symptom | Cause |
 |---|---|
-| `MISTRAL_API_KEY is not set` | No `.env`, or `app.py` run from a directory where `../.env` doesn't resolve |
-| `ModuleNotFoundError: langchain_mistralai` | `pip install -r requirements.txt`, or you switched provider without installing its package |
+| `OPENROUTER_API_KEY is not set` (or another provider's key) | No `.env`, or `app.py` run from a directory where `../.env` doesn't resolve |
+| `402` with code `2314` from Mistral | Mistral's free plan has no API access. Use OpenRouter, or enable a paid Mistral plan |
+| `429 ... temporarily rate-limited upstream` | A free OpenRouter model is busy. Retry later, or switch `LLM_MODEL` to another `:free` model |
+| `ModuleNotFoundError: langchain_openai` / `langchain_mistralai` | `pip install -r requirements.txt`, or you switched provider without installing its package |
 | Frequent `429` errors | Lower `LLM_REQUESTS_PER_SECOND`. Groq's tokens-per-minute cap in particular is hit long before its request cap |
 | `model returned no tool_calls` from check_provider | That model cannot run this agent. Use a larger one |
 | Vector dimension mismatch | You changed `EMBEDDING_PROVIDER`. Run `scripts/ingest.py --rebuild` |

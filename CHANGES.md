@@ -502,3 +502,33 @@ turn: identical code, all 7 passing under each.
 A clean `pip install` is necessary but not sufficient. Anything that changes a
 major version of gradio, sentence-transformers or langgraph needs
 `scripts/check_deps.py` **and** `pytest` before it is trusted.
+
+---
+
+# Update: OpenRouter becomes the default provider (Dec 2026)
+
+## Why
+
+Mistral's free plan no longer includes API access: every chat request from a
+free account fails with HTTP 402, code 2314 (`billing_no_api_budget_configured`),
+on every model. The "Experiment tier, ~1B tokens/month" reasoning above no
+longer holds, so a fresh clone defaulted to a provider it could not use.
+
+## What changed
+
+- New `openrouter` provider in `core/llm_factory.py`: `LLM_PROVIDER=openrouter`
+  with `OPENROUTER_API_KEY`; the base URL is built in, so an OpenRouter key no
+  longer has to go into `OPENAI_API_KEY` via `openai_compatible`.
+- It is the default, with `z-ai/glm-5.3:free`, which supports tool calling and
+  structured output.
+- `LLM_REQUESTS_PER_SECOND` now defaults to 0.3 for `:free` models (OpenRouter
+  allows 20 requests/minute on them) and 0.9 otherwise.
+- README, `.env.example` and troubleshooting updated; Mistral is documented as
+  paid-only for API use.
+
+## Caveats
+
+Free models allow ~50 requests/day without credit (a handful of questions at
+10-20 calls each), are sometimes rate-limited upstream (429), and are withdrawn
+without notice. Existing `openai_compatible` setups pointing at OpenRouter keep
+working unchanged.

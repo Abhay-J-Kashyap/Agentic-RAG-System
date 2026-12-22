@@ -24,12 +24,12 @@ def factory(monkeypatch):
     return _load
 
 
-def test_default_provider_is_mistral(factory):
-    monkey_free = {}
-    _, config = factory(**monkey_free)
-    # Only assert the default when the env does not override it.
-    if "LLM_PROVIDER" not in __import__("os").environ:
-        assert config.LLM_PROVIDER == "mistral"
+def test_default_provider_is_openrouter(factory, monkeypatch):
+    # Mistral's free plan stopped including API access (402, code 2314), so a
+    # fresh clone defaults to a provider that has free models.
+    monkeypatch.delenv("LLM_PROVIDER", raising=False)
+    _, config = factory()
+    assert config.LLM_PROVIDER == "openrouter"
 
 
 def test_each_provider_has_a_default_model(factory):
@@ -121,3 +121,33 @@ def test_unknown_embedding_provider_rejected(factory):
 def test_embeddings_are_cached(factory):
     llm_factory, _ = factory()
     assert hasattr(llm_factory.build_embeddings, "cache_clear")
+
+
+def test_openrouter_needs_only_its_own_key(factory, monkeypatch):
+    pytest.importorskip("langchain_openai")
+    monkeypatch.delenv("LLM_MODEL", raising=False)
+    monkeypatch.delenv("OPENAI_BASE_URL", raising=False)
+    llm_factory, config = factory(LLM_PROVIDER="openrouter", OPENROUTER_API_KEY="sk-or-test")
+    model = llm_factory.build_chat_model()
+    assert str(model.openai_api_base).rstrip("/") == "https://openrouter.ai/api/v1"
+    assert model.model_name == config.LLM_MODEL == "z-ai/glm-5.3:free"
+    assert model.openai_api_key.get_secret_value() == "sk-or-test"
+
+
+def test_openrouter_missing_key_names_the_variable(factory, monkeypatch):
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    llm_factory, _ = factory(LLM_PROVIDER="openrouter")
+    with pytest.raises(llm_factory.ProviderError) as exc:
+        llm_factory.build_chat_model()
+    assert "OPENROUTER_API_KEY" in str(exc.value)
+
+
+@pytest.mark.parametrize(
+    "model, expected_rps",
+    [("z-ai/glm-5.3:free", 0.3), ("mistralai/mistral-5-flash", 0.9)],
+)
+def test_free_models_get_the_free_tier_throttle_by_default(factory, monkeypatch, model, expected_rps):
+    # OpenRouter allows 20 requests/minute on :free models; 0.9 req/s would exceed it.
+    monkeypatch.delenv("LLM_REQUESTS_PER_SECOND", raising=False)
+    _, config = factory(LLM_PROVIDER="openrouter", LLM_MODEL=model)
+    assert config.LLM_REQUESTS_PER_SECOND == expected_rps

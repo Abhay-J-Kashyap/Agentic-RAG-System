@@ -44,9 +44,9 @@ def _rate_limiter():
     """Throttle outbound requests to stay under a free tier's RPS ceiling.
 
     The agent fans out one subgraph per sub-question via `Send`, so a single
-    user turn can burst several concurrent requests. Mistral's free tier is
-    roughly 1 request/second; without a limiter that burst returns 429 and the
-    turn fails. Shared process-wide so the whole fan-out draws on one bucket.
+    user turn can burst several concurrent requests. Free tiers allow roughly
+    one request every 1-3 seconds; without a limiter that burst returns 429 and
+    the turn fails. Shared process-wide so the whole fan-out draws on one bucket.
     """
     if not config.LLM_REQUESTS_PER_SECOND:
         return None
@@ -65,6 +65,17 @@ def _rate_limiter():
 # attempted: otherwise a missing package masks a missing API key, and the user
 # sees ModuleNotFoundError when the real problem is an unset variable.
 CHAT_PROVIDERS = {
+    # OpenAI-shaped API with free models; its own key name, so an OpenRouter
+    # key never has to be pasted into OPENAI_API_KEY.
+    "openrouter": {
+        "package": "langchain-openai",
+        "module": "langchain_openai",
+        "attr": "ChatOpenAI",
+        "required_env": ["OPENROUTER_API_KEY"],
+        "key_arg": "api_key",
+        "key_env": "OPENROUTER_API_KEY",
+        "fixed": {"base_url": "https://openrouter.ai/api/v1"},
+    },
     "mistral": {
         "package": "langchain-mistralai",
         "module": "langchain_mistralai",
@@ -145,6 +156,7 @@ def build_chat_model(streaming: bool = True, temperature: float = None):
     }
     for arg, env_var in spec.get("extra", {}).items():
         kwargs[arg] = os.getenv(env_var)
+    kwargs.update(spec.get("fixed", {}))
 
     limiter = _rate_limiter()
     if limiter is not None:

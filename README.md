@@ -32,19 +32,21 @@ ran Gemini. Providers are now selected in one place (`core/llm_factory.py`) from
 ### Choosing a provider
 
 Free-tier limits move constantly — **verify before relying on these**. As of
-August 2026:
+December 2026:
 
 | Provider | Free tier | Tool calling | Notes |
 |---|---|---|---|
-| **Mistral** (default) | "Experiment" plan, ~1B tokens/month *per model*, ~1 req/sec | Yes | Phone verification, no card. Free tier requires opting into data-training; fine for public statute text, think twice for anything private |
-| Google Gemini | Tight daily request cap | Yes | Generous context, but the request cap is the binding constraint for an agent that makes 5-15 calls per question |
+| **OpenRouter** (default) | `:free` models: ~20 req/min, ~50 req/day without credit | Yes, on many free models | `LLM_PROVIDER=openrouter`, `OPENROUTER_API_KEY`. Default model `z-ai/glm-5.3:free`. Free models are sometimes rate-limited upstream (429) or withdrawn: switch `LLM_MODEL` |
+| Mistral | **None for the API** | Yes | The free plan no longer includes API access (HTTP 402, code 2314). Needs a paid plan or pay-as-you-go |
+| Google Gemini | Daily request cap, shown in AI Studio | Yes | Free-tier prompts may be used to improve Google products |
 | Groq | ~30 req/min, but only ~6-12K **tokens/min** | Yes | Extremely fast. The TPM ceiling is the problem here: one retrieval-heavy prompt can consume a full minute's budget |
-| OpenAI-compatible | Varies | Varies | Covers OpenRouter, Together, Cerebras, DeepSeek, vLLM and Ollama. Set `OPENAI_BASE_URL` |
+| OpenAI-compatible | Varies | Varies | Together, DeepSeek, vLLM, Ollama, LM Studio. Set `OPENAI_BASE_URL` |
 
-Why Mistral is the default for *this* workload: a single user question fans out
-into several sub-questions, each running an orchestrator loop with tool calls,
-compression and a guardrail retry. That is 5-15 LLM calls per question. A
-token-per-month budget absorbs that; a requests-per-day budget does not.
+Budget for 10-20 LLM calls per question: a question fans out into
+sub-questions, each running an orchestrator loop with tool calls, compression
+and possibly a guardrail retry. On OpenRouter's free allowance of ~50
+requests/day, that is a handful of questions a day; check models with
+`python scripts/check_provider.py` before relying on one.
 
 Switching is one line in `.env`:
 
@@ -87,15 +89,14 @@ git clone <your-repo-url> && cd Agentic-RAG-System
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
-cp .env.example .env             # then set MISTRAL_API_KEY
+cp .env.example .env             # then set OPENROUTER_API_KEY
 
 python scripts/check_provider.py # confirm the provider can run the agent
 python scripts/ingest.py         # builds parent_store/ and qdrant_db/
 python project/app.py            # http://127.0.0.1:7860
 ```
 
-Get a Mistral key at console.mistral.ai — free, no credit card, phone
-verification only.
+Get an OpenRouter key at openrouter.ai (Keys) — free, no credit card.
 
 `parent_store/` and `qdrant_db/` are **generated artefacts** and are gitignored.
 `scripts/ingest.py` rebuilds both from `markdown_docs/`. If you are upgrading from
