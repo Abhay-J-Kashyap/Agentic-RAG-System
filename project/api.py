@@ -14,10 +14,6 @@ from typing import Optional
 _PROJECT_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(_PROJECT_DIR))
 
-from dotenv import load_dotenv  # noqa: E402
-
-load_dotenv(_PROJECT_DIR.parent / ".env")
-
 import config  # noqa: E402
 from core.rag_system import RAGSystem  # noqa: E402
 from fastapi import FastAPI, HTTPException  # noqa: E402

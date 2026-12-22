@@ -27,10 +27,6 @@ from pathlib import Path
 _ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_ROOT / "project"))
 
-from dotenv import load_dotenv  # noqa: E402
-
-load_dotenv(_ROOT / ".env")
-
 import config  # noqa: E402
 
 PASS, FAIL, SKIP = "PASS", "FAIL", "SKIP"

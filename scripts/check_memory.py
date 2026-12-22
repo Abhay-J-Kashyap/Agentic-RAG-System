@@ -21,10 +21,6 @@ from pathlib import Path
 _ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_ROOT / "project"))
 
-from dotenv import load_dotenv  # noqa: E402
-
-load_dotenv(_ROOT / ".env")
-
 from core.rag_system import RAGSystem  # noqa: E402
 from utils import configure_logging  # noqa: E402
 

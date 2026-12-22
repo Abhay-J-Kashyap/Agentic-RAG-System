@@ -22,10 +22,6 @@ from pathlib import Path
 _ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_ROOT / "project"))
 
-from dotenv import load_dotenv  # noqa: E402
-
-load_dotenv(_ROOT / ".env")
-
 import config  # noqa: E402
 from db.vector_db_manager import VectorDbManager  # noqa: E402
 from document_chunker import source_name  # noqa: E402

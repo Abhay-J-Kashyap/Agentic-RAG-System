@@ -14,9 +14,6 @@ from pathlib import Path
 _PROJECT_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(_PROJECT_DIR))
 
-from dotenv import load_dotenv  # noqa: E402
-
-load_dotenv(_PROJECT_DIR.parent / ".env")
 os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS", "1")
 
 from core.rag_system import RAGSystem  # noqa: E402

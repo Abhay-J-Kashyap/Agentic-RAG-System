@@ -3,13 +3,25 @@
 Everything the system actually uses is declared here. If a setting is not
 referenced by the code, it does not belong in this file.
 
-Environment variables are read once, at import. Copy `.env.example` to `.env`
-and fill it in before running anything.
+Environment variables are read once, at import, after loading `.env` from the
+repo root (see below). Copy `.env.example` to `.env` and fill it in.
 """
 
 import os
 
 _BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# Load .env here, before anything below reads the environment, so no entry
+# point can import config "too early" and silently run on defaults. Real
+# environment variables win over the file. RAG_LOAD_DOTENV=0 disables this
+# (the test suite does); RAG_DOTENV_PATH points at a different file.
+if os.environ.get("RAG_LOAD_DOTENV", "1") != "0":
+    try:
+        from dotenv import load_dotenv
+
+        load_dotenv(os.environ.get("RAG_DOTENV_PATH") or os.path.join(_BASE_DIR, ".env"))
+    except ImportError:  # pragma: no cover - python-dotenv is in requirements.txt
+        pass
 
 # --- Paths -------------------------------------------------------------------
 MARKDOWN_DIR = os.path.join(_BASE_DIR, "markdown_docs")

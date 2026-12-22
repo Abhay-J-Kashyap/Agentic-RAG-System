@@ -77,9 +77,6 @@ def test_unknown_statutes_are_ignored_with_a_note(store):
 def test_retrieval_eval_uses_the_same_search(store, monkeypatch):
     """The eval used collection.similarity_search directly, skipping the
     threshold: below-threshold chunks counted as retrieved."""
-    dotenv = pytest.importorskip("dotenv")
-    # Never load the developer's real .env into the test process.
-    monkeypatch.setattr(dotenv, "load_dotenv", lambda *a, **k: False)
     monkeypatch.syspath_prepend(str(Path(__file__).resolve().parent.parent / "evals"))
     import run_eval
 

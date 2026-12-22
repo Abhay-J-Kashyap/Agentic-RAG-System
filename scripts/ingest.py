@@ -23,10 +23,6 @@ from pathlib import Path
 _ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_ROOT / "project"))
 
-from dotenv import load_dotenv  # noqa: E402
-
-load_dotenv(_ROOT / ".env")
-
 import config  # noqa: E402
 from document_chunker import DocumentChunker  # noqa: E402
 from utils import configure_logging, pdfs_to_markdowns  # noqa: E402
