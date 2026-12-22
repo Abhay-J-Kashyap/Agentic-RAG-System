@@ -73,3 +73,36 @@ def scripted_llm() -> ScriptedLLM:
 def search_child_chunks(query: str) -> str:
     """Search."""
     return "Parent ID: ipc_parent_1\nFile Name: ipc.pdf\nContent: section text"
+
+
+class StreamingScriptedLLM(ScriptedLLM):
+    """ScriptedLLM that streams like a real provider: tool calls as tool-call
+    chunks, text word by word. Needed wherever token streaming matters, e.g.
+    the Gradio transcript."""
+
+    def _stream(self, messages, stop=None, run_manager=None, **kwargs):
+        from langchain_core.messages import AIMessageChunk
+        from langchain_core.outputs import ChatGenerationChunk
+
+        msg = self._generate(messages).generations[0].message
+        if msg.tool_calls:
+            pieces = [
+                AIMessageChunk(
+                    content="",
+                    tool_call_chunks=[
+                        {"name": tc["name"], "args": '{"query": "q"}', "id": tc["id"], "index": i}
+                    ],
+                )
+                for i, tc in enumerate(msg.tool_calls)
+            ]
+        else:
+            pieces = [AIMessageChunk(content=word + " ") for word in msg.content.split(" ")]
+        for piece in pieces:
+            chunk = ChatGenerationChunk(message=piece)
+            if run_manager:
+                run_manager.on_llm_new_token(piece.content, chunk=chunk)
+            yield chunk
+
+
+def streaming_scripted_llm() -> StreamingScriptedLLM:
+    return StreamingScriptedLLM(rewrite_inputs=[], summary_inputs=[], research_calls=[])

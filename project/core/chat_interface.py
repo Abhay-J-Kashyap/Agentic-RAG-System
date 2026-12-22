@@ -15,6 +15,7 @@ SYSTEM_NODE_CONFIG = {
 }
 
 TOOL_PREVIEW_CHARS = 300
+NOT_RUN_NOTICE = "⏭️ Not run: the research budget ran out before this call."
 
 
 def make_message(content, *, title=None, node=None):
@@ -139,6 +140,21 @@ class ChatInterface:
             suffix = "\n..." if len(text) > TOOL_PREVIEW_CHARS else ""
             response_messages[idx]["content"] = f"```\n{preview}{suffix}\n```"
 
+    @staticmethod
+    def _mark_unrun_calls(response_messages, active_tool_calls) -> bool:
+        """After the turn, label calls that never produced a result.
+
+        The model can request tool calls the agent then declines to run: a
+        batch trimmed to the remaining budget, or a final batch routed to the
+        fallback answer once the budget is spent. Returns True if any changed.
+        """
+        changed = False
+        for idx in active_tool_calls.values():
+            if response_messages[idx]["content"].startswith("Running "):
+                response_messages[idx]["content"] = NOT_RUN_NOTICE
+                changed = True
+        return changed
+
     def _handle_llm_token(self, chunk, response_messages):
         last = response_messages[-1] if response_messages else None
         if not (last and last.get("role") == "assistant" and "metadata" not in last):
@@ -167,10 +183,16 @@ class ChatInterface:
 
             response_messages, active_tool_calls, system_node_buffer = [], {}, {}
 
-            for chunk, metadata in self.rag_system.agent_graph.stream(
-                stream_input, config=cfg, stream_mode="messages"
+            # subgraphs=True: the research agent is a subgraph, and without it
+            # only the subgraph's *final* state is streamed. Tool calls and
+            # results that compression deleted mid-research never appeared,
+            # and calls left over when the budget ran out showed "Running..."
+            # forever. Now each step is streamed as it happens.
+            for namespace, (chunk, metadata) in self.rag_system.agent_graph.stream(
+                stream_input, config=cfg, stream_mode="messages", subgraphs=True
             ):
                 node = metadata.get("langgraph_node", "")
+                in_research_agent = bool(namespace)
                 dirty = True
 
                 if node in SYSTEM_NODES:
@@ -189,6 +211,10 @@ class ChatInterface:
                     isinstance(chunk, AIMessageChunk)
                     and chunk.content
                     and node not in SILENT_NODES
+                    # Drafts, compression summaries and fallback text from the
+                    # research agent are working notes; only the top-level
+                    # aggregated answer is shown as the reply.
+                    and not in_research_agent
                 ):
                     self._handle_llm_token(chunk, response_messages)
                 else:
@@ -198,6 +224,9 @@ class ChatInterface:
                     text = render(response_messages)
                     if text:
                         yield text
+
+            if self._mark_unrun_calls(response_messages, active_tool_calls):
+                yield render(response_messages)
 
         except Exception as exc:
             logger.exception("Chat turn failed")
