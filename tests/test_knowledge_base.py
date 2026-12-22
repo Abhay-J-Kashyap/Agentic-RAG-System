@@ -61,7 +61,8 @@ def setup(tmp_path, monkeypatch):
     parent_store = ParentStoreManager(store_path=tmp_path / "parent_store")
     md_dir = tmp_path / "markdown_docs"
     kb = KnowledgeBase(
-        vector_db, parent_store, DocumentChunker(), collection_name="t", markdown_dir=md_dir
+        vector_db, parent_store, DocumentChunker(), collection_name="t", markdown_dir=md_dir,
+        manifest_path=tmp_path / "index_manifest.json",
     )
     uploads = tmp_path / "uploads"
     uploads.mkdir()
@@ -235,3 +236,88 @@ def test_clear_empties_everything(setup):
     kb.clear()
     assert kb.stats() == {"documents": [], "vectors": 0, "parents": 0}
     assert kb.statutes() == []
+
+
+# --- Index lifecycle: content hashes and the settings manifest ---------------
+def test_an_edited_document_is_reindexed_without_rebuild(setup):
+    kb, md_dir, *_ = setup
+    _write(md_dir, "ipc", IPC)
+    kb.index()
+
+    path = _write(md_dir, "ipc", IPC.split("## 379.")[0])
+    report = kb.index()
+    assert report.indexed == ["ipc"]
+    parents, children = DocumentChunker().create_chunks_single(path)
+    assert (kb.stats()["parents"], kb.stats()["vectors"]) == (len(parents), len(children))
+
+
+def test_unchanged_documents_are_skipped(setup):
+    kb, md_dir, *_ = setup
+    _write(md_dir, "ipc", IPC)
+    kb.index()
+    assert kb.index().skipped == ["ipc"]
+
+
+def test_a_deleted_document_is_removed_from_the_index(setup):
+    kb, md_dir, *_ = setup
+    _write(md_dir, "ipc", IPC)
+    _write(md_dir, "crpc", CRPC)
+    kb.index()
+
+    (md_dir / "crpc.md").unlink()
+    report = kb.index()
+    assert report.removed == ["crpc"]
+    parents, children = DocumentChunker().create_chunks_single(md_dir / "ipc.md")
+    assert (kb.stats()["parents"], kb.stats()["vectors"]) == (len(parents), len(children))
+
+
+def test_changed_index_settings_stop_ingest_until_rebuild(setup, monkeypatch):
+    from core.knowledge_base import IndexSettingsChanged
+
+    kb, md_dir, *_ = setup
+    _write(md_dir, "ipc", IPC)
+    kb.index()
+
+    monkeypatch.setattr(config, "CHILD_CHUNK_SIZE", config.CHILD_CHUNK_SIZE + 100)
+    assert any("CHILD_CHUNK_SIZE" in reason for reason in kb.staleness())
+    with pytest.raises(IndexSettingsChanged) as exc:
+        kb.index()
+    assert "CHILD_CHUNK_SIZE" in str(exc.value) and "--rebuild" in str(exc.value)
+
+    kb.index(rebuild=True)
+    assert kb.staleness() == []
+
+
+def test_staleness_reports_new_changed_and_missing_documents(setup):
+    kb, md_dir, *_ = setup
+    _write(md_dir, "ipc", IPC)
+    _write(md_dir, "crpc", CRPC)
+    kb.index()
+    assert kb.staleness() == []
+
+    _write(md_dir, "ipc", IPC + "\nAmended.")
+    _write(md_dir, "cpc", "# Chapter I\n\n## 1. Short title\nThis Act may be called the CPC.\n")
+    (md_dir / "crpc.md").unlink()
+    reasons = " | ".join(kb.staleness())
+    assert "ipc" in reasons and "cpc" in reasons and "crpc" in reasons
+
+
+def test_an_existing_index_without_a_manifest_is_adopted(setup, tmp_path):
+    kb, md_dir, _, vector_db, parent_store = setup
+    _write(md_dir, "ipc", IPC)
+    kb.index()
+    before = kb.stats()
+    (tmp_path / "index_manifest.json").unlink()  # an index built before manifests existed
+
+    fresh = KnowledgeBase(vector_db, parent_store, DocumentChunker(), collection_name="t",
+                          markdown_dir=md_dir, manifest_path=tmp_path / "index_manifest.json")
+    assert fresh.index().skipped == ["ipc"]
+    assert fresh.stats() == before
+    assert fresh.staleness() == []
+
+
+def test_uploads_are_recorded_in_the_manifest(setup):
+    kb, _, uploads, *_ = setup
+    kb.add_files([str(_write(uploads, "ipc", IPC))])
+    assert kb.staleness() == []
+    assert kb.index().skipped == ["ipc"]

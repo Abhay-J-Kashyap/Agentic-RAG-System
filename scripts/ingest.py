@@ -5,13 +5,15 @@ This replaces committing `parent_store/` (2,200+ generated JSON files) and
 `qdrant_db/` to git: both are derived artefacts and are rebuilt from
 `markdown_docs/` in a few minutes.
 
-    python scripts/ingest.py                  # index documents not yet indexed
+    python scripts/ingest.py                  # index new or edited documents
     python scripts/ingest.py --rebuild        # wipe the index and re-index everything
     python scripts/ingest.py --pdfs 'docs/*.pdf'
     python scripts/ingest.py --dry-run        # report chunk counts, index nothing
 
-Safe to re-run: a document that is already indexed is skipped, and one that is
-indexed again replaces its old vectors rather than adding duplicates.
+Safe to re-run: unchanged documents are skipped, edited ones re-indexed (never
+duplicated), and documents whose markdown was deleted are removed. If the index
+was built with different settings (embedding model, chunk sizes, ...), it stops
+and asks for --rebuild.
 """
 
 import argparse
@@ -65,7 +67,7 @@ def main():
         return dry_run(md_files)
 
     # Imported here so --dry-run never loads the embedding model.
-    from core.knowledge_base import KnowledgeBase
+    from core.knowledge_base import IndexSettingsChanged, KnowledgeBase
     from db.parent_store_manager import ParentStoreManager
     from db.vector_db_manager import VectorDbManager
 
@@ -74,18 +76,23 @@ def main():
         logger.info("Rebuilding the index from scratch")
 
     started = time.time()
-    report = kb.index(
-        rebuild=args.rebuild,
-        progress=lambda frac, msg: logger.info("[%3.0f%%] %s (%.0fs)", frac * 100, msg, time.time() - started),
-    )
+    try:
+        report = kb.index(
+            rebuild=args.rebuild,
+            progress=lambda frac, msg: logger.info("[%3.0f%%] %s (%.0fs)", frac * 100, msg, time.time() - started),
+        )
+    except IndexSettingsChanged as exc:
+        logger.error("%s", exc)
+        return 1
 
     stats = kb.stats()
     logger.info(
-        "Done in %.0fs. Indexed %s, skipped %s (already indexed), failed %s. "
+        "Done in %.0fs. Indexed %s, skipped %s (unchanged), removed %s, failed %s. "
         "Collection '%s' holds %s vectors; parent store holds %s sections.",
         time.time() - started,
         len(report.indexed),
         len(report.skipped),
+        len(report.removed),
         len(report.failed),
         config.CHILD_COLLECTION,
         stats["vectors"],

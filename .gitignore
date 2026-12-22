@@ -19,6 +19,7 @@ htmlcov/
 # (They previously were: ~2,200 JSON files, ~8 MB, all derivable in minutes.)
 qdrant_db/
 parent_store/
+index_manifest.json
 
 # Conversation state (core/conversations.py)
 conversations.sqlite

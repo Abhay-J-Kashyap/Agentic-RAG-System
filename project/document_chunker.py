@@ -10,6 +10,12 @@ from langchain_text_splitters import (
 )
 
 
+# Bump when the chunking logic changes in a way that alters chunk boundaries or
+# metadata. It is part of the index manifest, so existing indexes are flagged
+# as stale and ingestion asks for --rebuild instead of mixing old and new chunks.
+CHUNKER_VERSION = 1
+
+
 def source_name(doc_stem: str) -> str:
     """The `source` metadata value for a document, e.g. 'ipc' -> 'ipc.pdf'.
 

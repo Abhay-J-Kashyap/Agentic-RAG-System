@@ -79,6 +79,13 @@ class RAGSystem:
             )
         else:
             logger.info("Collection '%s' holds %s child chunks", self.collection_name, indexed)
+        stale = self.knowledge_base.staleness()
+        if stale:
+            logger.warning(
+                "The index is out of date — run `python scripts/ingest.py` "
+                "(add --rebuild if settings changed):\n  %s",
+                "\n  ".join(stale),
+            )
 
         if self._llm is None:
             self._llm = build_chat_model(streaming=True)
